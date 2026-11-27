@@ -237,7 +237,9 @@ const nearImg = new IntersectionObserver(es => es.forEach(e => { if (e.isInterse
 document.querySelectorAll('img.still').forEach(img => {
   nearImg.observe(img);
   const card = img.closest('.task');
-  card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') card.classList.add('play'); });
+  card.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return;
+    document.querySelectorAll('.task.kept').forEach(c => c.stopClip && c.stopClip());   // a still hovered is the next hover too
+    card.classList.add('play'); });
   card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') card.classList.remove('play'); });
   card.addEventListener('click', e => { if (e.pointerType && e.pointerType !== 'mouse') card.classList.toggle('play'); });
 });
@@ -250,8 +252,8 @@ document.querySelectorAll('video[data-clip]').forEach(v => {
   v.addEventListener('loadeddata', show);
   const play = () => { want = true; arm(v); if (v.readyState >= 2) show(); v.play().catch(() => {}); };
   const stop = () => { want = false; card.classList.remove('play', 'held', 'tap', 'kept'); v.pause(); };
-  // the last clip stays on when the mouse leaves the window (to the game, another app), until another card is hovered
-  // (author 2026-10-13); leaving the card inside the page still stops it
+  // the last clip stays on after the mouse leaves it, until another card is hovered (author 2026-10-13, for leaving the
+  // window; 2026-11-27, inside the page too: "Yes, until next hover")
   card.addEventListener('pointerenter', e => {
     if (e.pointerType !== 'mouse') return;
     document.querySelectorAll('.task.kept').forEach(c => c !== card && c.stopClip());
@@ -259,7 +261,7 @@ document.querySelectorAll('video[data-clip]').forEach(v => {
   });
   card.addEventListener('pointerleave', e => {
     if (e.pointerType !== 'mouse') return;
-    if (!e.relatedTarget) card.classList.add('kept'); else stop();
+    card.classList.add('kept');
   });
   // click (mouse) pauses on the current frame and clicks again to go on (author 2026-10-13); leaving the card resets it
   card.querySelector('.media').addEventListener('click', e => {
