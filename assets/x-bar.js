@@ -65,7 +65,7 @@
     let name = a.textContent;
     try { for (const [, ps] of TAGS) for (const [lab, f] of ps) if (f === href) name = lab; } catch (err) {}
     const ld = document.createElement('div');
-    ld.className = 'ld on f'; ld.setAttribute('aria-hidden', 'true');
+    ld.className = 'ld on f jump'; ld.setAttribute('aria-hidden', 'true');
     ld.innerHTML = '<div class="box"><div class="bar"><i></i></div><div class="row"><span>LOADING // <span></span></span><b><span>0</span> %</b></div></div>';
     ld.querySelector('.row span span').textContent = name.toUpperCase();
     const l = list.getBoundingClientRect(), h = Math.max(240, innerHeight - l.top, l.height);
@@ -75,6 +75,9 @@
     const b = ld.firstElementChild; b.style.marginTop = Math.max(0, (Math.max(240, innerHeight - l.top) - b.offsetHeight) / 2) + 'px';
     if (l.top < 0) scrollTo(0, Math.max(0, l.top + scrollY - 120));   // scrolled down the cards: bring the loader into view
     try { sessionStorage.setItem('x-jump', href); } catch (err) {}
+    // the enemy bubble as it looks now, for the next page to show until its own is built (the template)
+    const enp = document.getElementById('enp');
+    try { if (enp && !enp.hidden) sessionStorage.setItem('x-enp-snap', JSON.stringify({to: href, html: enp.outerHTML})); } catch (err) {}
     undo = () => { ld.remove(); for (const [el, k, v] of saved.reverse()) { if (k === 'aria') { v ? el.setAttribute('aria-current', v) : el.removeAttribute('aria-current'); } else el[k] = v; } undo = null; };
   }, true);
   addEventListener('pageshow', e => { if (e.persisted && undo) undo(); });

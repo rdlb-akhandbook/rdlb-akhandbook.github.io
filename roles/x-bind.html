@@ -901,7 +901,7 @@ body:has(.ld.done) .enp{animation:enpin .5s ease both}
   // first frame here too and never blinks (author, 2026-11-27: "jump to stall but playing the loading screen")
   let JUMP = false;
   try { JUMP = sessionStorage.getItem('x-jump') === location.pathname.split('/').pop(); sessionStorage.removeItem('x-jump'); } catch (e) {}
-  if (SLOW || JUMP) { ld.classList.add('on', 'f'); ld.style.animation = 'none'; ld.style.opacity = 1; ld.style.pointerEvents = 'auto'; }
+  if (SLOW || JUMP) { ld.classList.add('on', 'f', 'jump'); ld.style.animation = 'none'; ld.style.opacity = 1; ld.style.pointerEvents = 'auto'; }
   else setTimeout(() => { if (document.getElementById('list')?.children.length) ld.remove(); else ld.classList.add('on'); }, 300);
   // placed the moment the list exists (a script right after it), before any card can be painted, and again once drawn
   // (author, 2026-10-28: "now it's p1 into p2 then into p3")
@@ -913,9 +913,12 @@ body:has(.ld.done) .enp{animation:enpin .5s ease both}
     // (author, 2026-10-28: "shouldn't dark loading screen covers the whole scroll beneath it?")
     const b = ld.firstElementChild; b.style.marginTop = Math.max(0, (Math.max(240, innerHeight - l.top) - b.offsetHeight) / 2) + 'px'; };
   dom.then(ld.place);
-  const imgs = dom.then(() => Promise.race([Promise.all([...document.images].filter(i => i.getBoundingClientRect().top < innerHeight)
-      .map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))),
-    new Promise(r => setTimeout(r, CAP))]));
+  // only pictures really drawn on the first screen: a lazy picture in a hidden card has a zero box and never loads, so
+  // counting it held the loader its full 4s (author, 2026-11-27: "too long loading time for whats looking so minimal")
+  // a card may swap a picture for its already-loaded copy: the one taken out never loads, so it counts as done
+  const imgs = dom.then(() => { const first = [...document.images].filter(i => { const r = i.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; });
+    return Promise.race([new Promise(res => { const t = () => first.every(i => i.complete || !i.isConnected) ? res() : setTimeout(t, 50); t(); }),
+      new Promise(r => setTimeout(r, CAP))]); });
   [fonts, dom, imgs].forEach(p => p.then(tick));
   Promise.all([fonts, dom, imgs]).then(() => setTimeout(() => {
     if (performance.now() - t0 < 300 && !JUMP) { ld.remove(); return; }
@@ -999,6 +1002,16 @@ if (PAGE_TAG) { const n = 11; document.getElementById('ctl').hidden = false;
   </div>
   <button type="button" class="enp-dot" id="enp-dot" aria-label="Open the enemy panel" hidden></button>
 </aside>
+<script>
+// the enemy bubble stays up across a role jump (author, 2026-11-27: "the bubble shouldnt disappear while pages jumping"):
+// the page jumped from saved a copy of its bubble (assets/x-bar.js); it stands where it stood until this page's own
+// bubble is built (the panel's script removes it), so the bubble never leaves the screen. A copy only: no buttons work.
+try { const s = JSON.parse(sessionStorage.getItem('x-enp-snap') || 'null'); sessionStorage.removeItem('x-enp-snap');
+  if (s && s.to === location.pathname.split('/').pop()) {
+    const g = document.createElement('div'); g.innerHTML = s.html.replace(/ id="(?!enp-ring-path")[^"]*"/g, '');
+    const a = g.firstElementChild; a.hidden = false; a.id = 'enp-ghost'; a.setAttribute('aria-hidden', 'true'); a.inert = true; a.style.pointerEvents = 'none';
+    document.getElementById('enp').before(a); } } catch (e) {}
+</script>
 <script src="x-bind.data-1.js"></script>
 </body>
 </html>

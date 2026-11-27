@@ -3113,6 +3113,7 @@ CARDS.forEach(mount);
 // only whether it is folded is remembered (folded at first on narrow screens, where it would cover the cards)
 (() => {
   const P = document.getElementById('enp');
+  document.getElementById('enp-ghost')?.remove();   // the last page's copy, in the same frame the real one shows
   if (BAKING || !ENEMY || !ENEMY.some(Boolean)) return;
   P.hidden = false;
   const box = document.getElementById('enp-box'), dot = document.getElementById('enp-dot');
