@@ -89,6 +89,12 @@ a{color:inherit;text-decoration:none;}
 .panel.layer{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.22,.61,.36,1);
   background:radial-gradient(1200px 600px at 70% -10%,#1e2026 0%,transparent 60%) fixed,var(--bg);}
 .panel.layer.gone{clip-path:inset(0 0 100% 0);pointer-events:none;}
+/* A screen wiped away is also hidden outright once its wipe has ended (class at-rest, script): in the author's Brave the
+   clip was dropped for one frame about 0.2s after a wipe, drawing the whole wiped-away screen over the current one
+   (found on the STATUS page's copy of this wipe, recording 2026-11-26 23-50-28; same fix, STATUS commit 33ea337f).
+   The clip alone is not trusted at rest. at-rest goes in the same frame a wipe starts, while the clip still hides the
+   screen whole. */
+.panel.layer.gone.at-rest{visibility:hidden;}
 /* A screen taller than the window scrolls inside itself (STATUS, 2026-11-26); the script turns the screen only at its edge. */
 .panel.scrolls{overflow-y:auto;overscroll-behavior:contain;}
 .panel.scrolls > *{flex-shrink:0;}   /* its parts keep their height: the screen grows past the window instead of squeezing them */
@@ -103,6 +109,8 @@ a{color:inherit;text-decoration:none;}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .72s var(--ease-soft),transform .72s var(--ease-soft);transition-delay:var(--d,0s);}
 .reveal-x{opacity:0;transform:translateX(46px);transition:opacity .9s var(--ease-soft),transform .9s var(--ease-soft);transition-delay:var(--d,0s);}
 .panel.show .reveal,.panel.show .reveal-x{opacity:1;transform:none;}
+/* a screen reached by a wipe is already finished when the wipe uncovers it: no entrance plays under the wipe */
+.panel.instant .reveal,.panel.instant .reveal-x{transition:none !important;}
 
 /* right-edge rail: dots keep their original centred position; gold arrow hangs below */
 .railnav{position:absolute;right:13px;top:50%;transform:translateY(-50%);z-index:25;}
@@ -428,7 +436,7 @@ dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
 const cueNext=()=>idx<N-1?idx+1:0;   // the gold arrow: down to the next screen, from the last back to the top
 function paint(){
   const d=desktop();
-  panels.forEach((p,i)=>{ p.classList.toggle('gone',d&&i<idx); p.classList.toggle('active',i===idx); });
+  panels.forEach((p,i)=>{ p.classList.remove('at-rest'); p.classList.toggle('gone',d&&i<idx); p.classList.toggle('active',i===idx); });
   reveal();
   dots.forEach((dt,i)=>dt.classList.toggle('on',i===idx));
   const up=cueNext()<idx;
@@ -441,13 +449,22 @@ const wiping=()=>panels.some(p=>p.getAnimations().some(a=>a.playState==='running
 const busy=()=>pending||wiping();
 // A screen plays its reveal the first time it is reached and stays finished after: taking .show away again made
 // a screen come back empty under the wipe, its pictures blinking in one by one (author, 2026-11-26: "brief image
-// flashing ... when transit between landing pages"; AUTHOR-DECISIONS #7). The reveal waits until the wipe has
-// really ended, read live each frame, so it never plays under the wipe (author, 2026-11-26: "make sure content
-// animation don't start palying while its obstructed by transit animation"). With nothing moving (first load,
-// phone width) it is added at once, so the first frame is the finished page.
+// flashing ... when transit between landing pages"; AUTHOR-DECISIONS #7).
+// A screen first reached by a wipe is shown finished at once, its entrances skipped ('instant' for two frames), so the
+// wipe uncovers a finished screen and no entrance plays under it (the author had reported entrances seen playing under
+// the wipe, 2026-11-26). With nothing moving (first load, phone width) its entrances play as usual.
 function reveal(){
-  if(busy()){ requestAnimationFrame(reveal); return; }
-  panels[idx].classList.add('show');
+  const p=panels[idx];
+  if(p.classList.contains('show'))return;
+  if(busy()){
+    p.classList.add('instant','show');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('instant')));
+  } else p.classList.add('show');
+}
+// Once nothing moves, the wiped-away screens are hidden outright (at-rest, see the CSS).
+function rest(){
+  if(busy()){ requestAnimationFrame(rest); return; }
+  panels.forEach(p=>{ if(p.classList.contains('gone')) p.classList.add('at-rest'); });
 }
 function go(i){
   i=Math.max(0,Math.min(N-1,i));
@@ -455,6 +472,7 @@ function go(i){
   idx=i; pending=true; paint();
   const done=()=>{pending=false;};
   requestAnimationFrame(()=>requestAnimationFrame(done)); setTimeout(done,50);
+  requestAnimationFrame(rest);
 }
 
 paint(); // sets initial stacked positions (no animation: matches CSS defaults)
@@ -497,7 +515,7 @@ viewport.addEventListener('touchend',e=>{
 });
 
 cue.addEventListener('click',()=>go(cueNext()));
-window.addEventListener('resize',paint);
+window.addEventListener('resize',()=>{ paint(); requestAnimationFrame(rest); });   // at-rest back on after a resize
 
 const sb=document.getElementById('sidebar'),sc=document.getElementById('scrim');
 const toggle=o=>{sb.classList.toggle('open',o);sc.classList.toggle('show',o);};

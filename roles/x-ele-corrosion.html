@@ -897,7 +897,11 @@ body:has(.ld.done) .enp{animation:enpin .5s ease both}
   // at 300ms: cards already on screen -> the loader never comes up over them (late pictures just appear); none yet -> it
   // fades in (author, 2026-10-28: "so when f5 it goes into p1 then p2 then back to p1?")
   // ?slow: shown at once and fully, the way a real slow load looks (nothing drawn yet), never over drawn cards
-  if (SLOW) { ld.classList.add('on'); ld.style.animation = 'none'; ld.style.opacity = 1; ld.style.pointerEvents = 'auto'; }
+  // reached from the header of another X page (assets/x-bar.js): that page already showed this loader, so it is up from the
+  // first frame here too and never blinks (author, 2026-11-27: "jump to stall but playing the loading screen")
+  let JUMP = false;
+  try { JUMP = sessionStorage.getItem('x-jump') === location.pathname.split('/').pop(); sessionStorage.removeItem('x-jump'); } catch (e) {}
+  if (SLOW || JUMP) { ld.classList.add('on', 'f'); ld.style.animation = 'none'; ld.style.opacity = 1; ld.style.pointerEvents = 'auto'; }
   else setTimeout(() => { if (document.getElementById('list')?.children.length) ld.remove(); else ld.classList.add('on'); }, 300);
   // placed the moment the list exists (a script right after it), before any card can be painted, and again once drawn
   // (author, 2026-10-28: "now it's p1 into p2 then into p3")
@@ -914,7 +918,7 @@ body:has(.ld.done) .enp{animation:enpin .5s ease both}
     new Promise(r => setTimeout(r, CAP))]));
   [fonts, dom, imgs].forEach(p => p.then(tick));
   Promise.all([fonts, dom, imgs]).then(() => setTimeout(() => {
-    if (performance.now() - t0 < 300) { ld.remove(); return; }
+    if (performance.now() - t0 < 300 && !JUMP) { ld.remove(); return; }
     // fade out from wherever the fade-in got to
     const o = +getComputedStyle(ld).opacity; ld.getAnimations().forEach(a => a.cancel()); ld.classList.add('done');
     ld.animate([{ opacity: o }, { opacity: 0 }], { duration: 500 * o, easing: 'ease', fill: 'forwards' }).finished.then(() => ld.remove());

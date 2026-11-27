@@ -897,7 +897,11 @@ body:has(.ld.done) .enp{animation:enpin .5s ease both}
   // at 300ms: cards already on screen -> the loader never comes up over them (late pictures just appear); none yet -> it
   // fades in (author, 2026-10-28: "so when f5 it goes into p1 then p2 then back to p1?")
   // ?slow: shown at once and fully, the way a real slow load looks (nothing drawn yet), never over drawn cards
-  if (SLOW) { ld.classList.add('on'); ld.style.animation = 'none'; ld.style.opacity = 1; ld.style.pointerEvents = 'auto'; }
+  // reached from the header of another X page (assets/x-bar.js): that page already showed this loader, so it is up from the
+  // first frame here too and never blinks (author, 2026-11-27: "jump to stall but playing the loading screen")
+  let JUMP = false;
+  try { JUMP = sessionStorage.getItem('x-jump') === location.pathname.split('/').pop(); sessionStorage.removeItem('x-jump'); } catch (e) {}
+  if (SLOW || JUMP) { ld.classList.add('on', 'f'); ld.style.animation = 'none'; ld.style.opacity = 1; ld.style.pointerEvents = 'auto'; }
   else setTimeout(() => { if (document.getElementById('list')?.children.length) ld.remove(); else ld.classList.add('on'); }, 300);
   // placed the moment the list exists (a script right after it), before any card can be painted, and again once drawn
   // (author, 2026-10-28: "now it's p1 into p2 then into p3")
@@ -914,7 +918,7 @@ body:has(.ld.done) .enp{animation:enpin .5s ease both}
     new Promise(r => setTimeout(r, CAP))]));
   [fonts, dom, imgs].forEach(p => p.then(tick));
   Promise.all([fonts, dom, imgs]).then(() => setTimeout(() => {
-    if (performance.now() - t0 < 300) { ld.remove(); return; }
+    if (performance.now() - t0 < 300 && !JUMP) { ld.remove(); return; }
     // fade out from wherever the fade-in got to
     const o = +getComputedStyle(ld).opacity; ld.getAnimations().forEach(a => a.cancel()); ld.classList.add('done');
     ld.animate([{ opacity: o }, { opacity: 0 }], { duration: 500 * o, easing: 'ease', fill: 'forwards' }).finished.then(() => ld.remove());
@@ -3789,7 +3793,7 @@ function mount(D, ci) {
         `<p><span class="src-${src}">${x > 0 && l !== parts[k][0][0] ? '+' : ''}${x}</span> <span class="dim">${esc(l)}</span></p>`).join('') +
         // the skill's own (author, 2026-10-29): the stat above plus its flat ones, times its percentages (flat first, 17 Nov); her talents' and
         // trait's after them (author, 2026-11-17), a conditional one marked IF, and the stat without it
-        (ss.length ? `<p class="dim">= ${v[k]} without the ${own.length ? 'skill, talents and trait' : 'skill'}</p>` + ss.map(x => `<p><span class="src-${own.includes(x) ? (x.label.includes('trait') ? 'trait' : 'talent') : 'skill'}">${x.v > 0 ? '+' : ''}${x.pct ? Math.round(x.v * 100) + '%' : x.v}</span> ` +
+        (ss.length ? `<p class="dim">= ${v[k]} without the ${own.length ? 'skill, talents and trait' : 'skill'}</p>` + [...ss.filter(x => !x.pct), ...ss.filter(x => x.pct)].map(x => `<p><span class="src-${own.includes(x) ? (x.label.includes('trait') ? 'trait' : 'talent') : 'skill'}">${x.v > 0 ? '+' : ''}${x.pct ? Math.round(x.v * 100) + '%' : x.v}</span> ` +
           `<span class="dim">${esc(own.includes(x) ? x.label.replace(/, .*/, '') : x.label)}</span>${x.cond ? ` <span class="if">IF ${esc(x.cond)}</span>` : ''}</p>`).join('') +
           (nc !== null ? `<p>${k.toUpperCase()} = <b>${nc}</b> <span class="dim">without ${esc(ss.filter(x => x.cond).map(x => 'the ' + x.label.replace(/[,:] .*/, '')).join(' and '))}</span></p>` : '') : '') +
         (fc ? `<p><span class="src-talent">${fc}</span> <span class="dim">talent: first deployment, ${Math.max(0, v[k] + fc)} DP</span></p>` : '');

@@ -213,13 +213,25 @@ document.getElementById('board').innerHTML = P.map(p => `
 // holds it, and pause again on leaving or lifting; while not playing the reward preview covers them. A finger that starts scrolling cancels (pointercancel), so scrolling
 // never starts a clip. Sources are set when a card comes within a screen of view (preload: metadata only).
 // AV1 first, H.264 for devices without AV1.
-const near = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const v = e.target, id = v.dataset.clip;
-  v.preload = 'metadata';   // no poster: the reward preview covers the clip until it plays
-  v.innerHTML = `<source src="../clips/${id}.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="../clips/${id}.h264.mp4" type="video/mp4">`;
-  v.load(); near.unobserve(v);
-}), { rootMargin: '100% 0px' });
+// At most 3 clips hold their file at once (author 2026-11-26: "cap at 3"; scrolling the board used to load 45 clips,
+// each keeping its decoded frames: 246 MB at the peak). A clip takes its sources when it is first played (hover, tap
+// or the seek bar); when a fourth one loads, the one used longest ago lets go and the reward preview covers it again.
+// (Before: sources were set when a card came within a screen of view.)
+const LOADED = [], CAP = 3;
+const arm = v => {
+  const i = LOADED.indexOf(v); if (i >= 0) LOADED.splice(i, 1); LOADED.push(v);
+  if (!v.firstElementChild) {
+    const id = v.dataset.clip;
+    v.innerHTML = `<source src="../clips/${id}.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="../clips/${id}.h264.mp4" type="video/mp4">`;
+    v.load();
+  }
+  while (LOADED.length > CAP) {
+    const old = LOADED.find(x => x.paused && !x.closest('.task').classList.contains('play'));
+    if (!old) break;
+    LOADED.splice(LOADED.indexOf(old), 1);
+    old.innerHTML = ''; old.removeAttribute('src'); old.load();
+  }
+};
 // stills (a screenshot where there is no clip): loaded when near, shown on hover, or toggled by a tap, like the clips
 const nearImg = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = `../clips/${e.target.dataset.still}.webp`; nearImg.unobserve(e.target); } }), { rootMargin: '100% 0px' });
 document.querySelectorAll('img.still').forEach(img => {
@@ -231,10 +243,13 @@ document.querySelectorAll('img.still').forEach(img => {
 });
 const off = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && e.target.classList.contains('tap')) e.target.stopClip(); }));
 document.querySelectorAll('video[data-clip]').forEach(v => {
-  near.observe(v);
   const card = v.closest('.task');
-  const play = () => { card.classList.add('play'); v.play().catch(() => {}); };
-  const stop = () => { card.classList.remove('play', 'held', 'tap', 'kept'); v.pause(); };
+  // the card shows the clip once it has a frame, so a clip still loading never shows blank over the preview
+  let want = false;
+  const show = () => { if (want) card.classList.add('play'); };
+  v.addEventListener('loadeddata', show);
+  const play = () => { want = true; arm(v); if (v.readyState >= 2) show(); v.play().catch(() => {}); };
+  const stop = () => { want = false; card.classList.remove('play', 'held', 'tap', 'kept'); v.pause(); };
   // the last clip stays on when the mouse leaves the window (to the game, another app), until another card is hovered
   // (author 2026-10-13); leaving the card inside the page still stops it
   card.addEventListener('pointerenter', e => {
@@ -249,7 +264,7 @@ document.querySelectorAll('video[data-clip]').forEach(v => {
   // click (mouse) pauses on the current frame and clicks again to go on (author 2026-10-13); leaving the card resets it
   card.querySelector('.media').addEventListener('click', e => {
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    if (v.paused) { card.classList.remove('held'); v.play().catch(() => {}); } else { card.classList.add('held'); v.pause(); }
+    if (v.paused) { card.classList.remove('held'); arm(v); v.play().catch(() => {}); } else { card.classList.add('held'); v.pause(); }
   });
   // finger (author 2026-10-13): a tap toggles (plays on, a second tap stops); holding plays only while held.
   // A finger that starts scrolling cancels and stops nothing that was tapped on. Starting one card stops the others.
@@ -276,7 +291,7 @@ document.querySelectorAll('video[data-clip]').forEach(v => {
   bar.addEventListener('pointerdown', e => {
     e.stopPropagation(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag');
     if (e.pointerType !== 'mouse') { card.classList.add('play'); v.pause(); }
-    if (v.readyState === 0) v.load();
+    arm(v);
     seek(e);
   });
   bar.addEventListener('pointermove', e => { if (bar.hasPointerCapture(e.pointerId)) seek(e); });
