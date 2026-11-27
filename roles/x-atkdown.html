@@ -972,6 +972,13 @@ if (PAGE_TAG) {
   <select id="sort" aria-label="Sort"></select>
   <span class="count" id="count"></span>
 </div>
+<script>
+// the search row from the first frame on a role page (author, 2026-11-27: "this too shouldn't disappear when jumping
+// roles"): its first sort and the count of the cards the page opens with (set by build_x_card.py), before the cards are in
+if (PAGE_TAG) { const n = 8; document.getElementById('ctl').hidden = false;
+  document.getElementById('sort').innerHTML = '<option value="0">Sheet order</option>';
+  document.getElementById('count').textContent = `${n} / ${n} SHOWN`; }
+</script>
 <main class="list" id="list"></main>
 <script>document.querySelector('.ld')?.place()</script>
 <p class="empty" id="empty" hidden>No operator matches.</p>

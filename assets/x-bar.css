@@ -9,3 +9,7 @@ html::after{content:"";position:fixed;top:0;right:0;bottom:0;width:8px;z-index:3
 /* a browser that cannot tie this to the scroll shows the empty bar, not a full one */
 @supports (animation-timeline:scroll()){html::after{animation:x-bar linear both;animation-timeline:scroll(root)}}
 @keyframes x-bar{to{background-size:100% 100%}}
+/* The enemy bubble stays put through a role change (author, 2026-11-27: "bubble shouldn't reload when changing role").
+   The template fades it out under a loader and back in with the cards; a loader that is up at once (the header jump of
+   x-bar.js on this page, x-jump or ?slow on the next: the ones with an inline animation:none) leaves it as it is. */
+body:has(.ld[style*="animation: none"]) .enp{animation:none !important}

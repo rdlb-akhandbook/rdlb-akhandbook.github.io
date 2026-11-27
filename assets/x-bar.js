@@ -17,8 +17,15 @@
 // keeps showing this page until the next one has arrived, so this page itself turns its header to the clicked role and
 // covers the cards with the loader. The next page reads 'x-jump' and starts with its loader already up (the template),
 // so the loader never blinks between the two. Coming back with the browser's Back puts this page as it was.
+// The clicked role's own page and branch rows are drawn at once too (author, 2026-11-27: "this looks weird since it
+// initially loads no sub roles"): the pages from the header's TAGS, the branches from roles/x-branches.js (the build
+// keeps it), so the header and the loader stand where the next page will have them.
 (() => {
   let undo = null;
+  if (document.getElementById('sh-tags') && !window.X_BRANCHES) {
+    const s = document.createElement('script'); s.src = 'x-branches.js'; s.async = true; document.head.append(s);
+  }
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('#sh-tags a, #subpages a');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -28,18 +35,32 @@
     const $ = id => document.getElementById(id), saved = [];
     const keep = (el, k) => saved.push([el, k, el[k]]);
     const keepAttr = el => saved.push([el, 'aria', el.getAttribute('aria-current')]);
-    // the header: the clicked role marked, its name and number; the old role's page and branch rows hidden in place
+    // the header: the clicked role marked, its name and number, its page row and branch row
     if (a.closest('#sh-tags')) {
       const tags = [...document.querySelectorAll('#sh-tags a')], n = tags.indexOf(a) + 1, two = x => String(x).padStart(2, '0');
       tags.forEach(t => { keepAttr(t); t.removeAttribute('aria-current'); });
       a.setAttribute('aria-current', 'page');
       if ($('sh-tag')) { keep($('sh-tag'), 'textContent'); $('sh-tag').textContent = a.textContent; }
       if ($('sh-idx')) { keep($('sh-idx'), 'textContent'); $('sh-idx').textContent = `${two(n)} // ${two(tags.length)}`; }
-      for (const id of ['subpages', 'branches']) if ($(id)) { keep($(id).style, 'visibility'); $(id).style.visibility = 'hidden'; }
+      let pages = null;
+      try { pages = (TAGS.find(t => t[0] === a.textContent) || [])[1]; } catch (err) {}
+      if ($('subpages')) {
+        keep($('subpages'), 'innerHTML'); keep($('subpages').style, 'visibility');
+        if (pages) $('subpages').innerHTML = pages.map(([lab, f]) => `<a href="${esc(f)}"${f === href ? ' aria-current="page"' : ''}>${esc(lab)}</a>`).join('');
+        else $('subpages').style.visibility = 'hidden';
+      }
     } else {
       document.querySelectorAll('#subpages a').forEach(t => { keepAttr(t); t.removeAttribute('aria-current'); });
       a.setAttribute('aria-current', 'page');
     }
+    if ($('branches')) {
+      const br = (window.X_BRANCHES || {})[href];
+      keep($('branches'), 'innerHTML'); keep($('branches').style, 'visibility');
+      if (br) $('branches').innerHTML = ['', ...br].map(b => `<button type="button" data-b="${esc(b)}" aria-pressed="${b === ''}">${esc(b || 'ALL')}</button>`).join('');
+      else $('branches').style.visibility = 'hidden';
+    }
+    const n = (window.X_COUNTS || {})[href];   // the next page's opening count; the bar itself stays
+    if ($('count') && n != null) { keep($('count'), 'textContent'); $('count').textContent = `${n} / ${n} SHOWN`; }
     // the loader over the cards, as the page's own (.ld in the template), shown at once
     let name = a.textContent;
     try { for (const [, ps] of TAGS) for (const [lab, f] of ps) if (f === href) name = lab; } catch (err) {}
