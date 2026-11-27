@@ -335,11 +335,12 @@ a{color:inherit;text-decoration:none;}
 </div>
 
 <script>
-// on the site the address reads .../landing, not this file's name (author, 2026-11-27: "could we change it to landing,
-// wihtout html text?"); the site has a landing.html copy, which GitHub Pages serves at /landing, so a reload works.
-// The site's front page (/) and a page opened from disk keep their address.
-if (/^https?:$/.test(location.protocol) && /\/redalurks-handbook-landing_30\.html$/.test(location.pathname))
-  history.replaceState(history.state, '', location.pathname.replace(/redalurks-handbook-landing_30\.html$/, 'landing') + location.search + location.hash);
+// on the site the address is the front page's, .../ , not this file's name (author, 2026-11-27: "could we change it to
+// landing, wihtout html text?", then of / and /landing: "i like the first one"). The site serves this page as index.html
+// at /, and keeps a landing.html copy so an address with /landing still opens it. A page opened from disk keeps its address.
+const FRONT = /\/(redalurks-handbook-landing_30\.html|landing(\.html)?|index\.html)$/;
+if (/^https?:$/.test(location.protocol) && FRONT.test(location.pathname))
+  history.replaceState(history.state, '', location.pathname.replace(FRONT, '/') + location.search + location.hash);
 const LINKS = [
   { text:"Terra Wiki",           href:"https://arknights.wiki.gg/wiki/Arknights_Terra_Wiki" },
   { text:"Closure Wiki",         href:"https://closure.wiki/" },
