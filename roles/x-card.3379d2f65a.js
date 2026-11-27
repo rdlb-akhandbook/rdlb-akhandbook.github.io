@@ -1,3 +1,5 @@
+window.X_PAGE = function (X_SIG, X_NOW) {
+const {PAGE, PAGE_TAG, BRANCHES} = X_NOW, {CARDS, ENEMY, ENEMY_ALT, BUF_PT, BUF_EVERY, IX_BAKED, BAKED, BUF_LIST_ALL} = window.X_DATA;
 
 
 // ---- enemy panel (author, 2026-10-14): DEF / RES / DR of the enemy hit; every calculated figure follows it.
@@ -60,7 +62,7 @@ let PAGE_BUFS = [];
 const BUF_KEY = 'x-buffers:' + PAGE, BUFSET = [];
 // the page's buffers as the cards list them (names, pictures, ids), from the first card that lists them all; kept in the
 // tab by id, so a rebuild that adds or moves one never turns on another
-const BUF_LIST = (() => { for (const D of CARDS || []) for (const x of Object.values(D.dmg || {}))
+const BUF_LIST = (typeof BUF_LIST_ALL !== 'undefined' && BUF_LIST_ALL) || (() => { for (const D of CARDS || []) for (const x of Object.values(D.dmg || {}))
   if (x && x.buffers && x.buffers.length && x.buffers.length === BUF_PT.length) return x.buffers; return []; })();
 if (location.hash !== '#bake') try { const v = JSON.parse(sessionStorage.getItem(BUF_KEY) || 'null');
   if (Array.isArray(v)) PAGE_BUFS = BUF_LIST.map((b, i) => v.includes(b.id) ? i : -1).filter(i => i >= 0); } catch (e) {}
@@ -1064,6 +1066,9 @@ const NEAR = typeof IntersectionObserver === 'function' && new IntersectionObser
   const r = [...STALE].find(x => x.el === e.target);
   if (r) { STALE.delete(r); r.fn(); }
 }), {rootMargin: '100% 0px'});
+// X_SIG: this run of the page's code ends when another role is swapped in (assets/x-bar.js, AUTHOR-DECISIONS #32): every
+// listener on the page as a whole, every observer and the warm-up stop with it, so nothing of this role stays behind
+if (NEAR) X_SIG.addEventListener('abort', () => NEAR.disconnect());
 const rerenderAll = () => RERENDER.forEach(r => {
   if (!NEAR || IN_NEAR.has(r.el)) { STALE.delete(r); r.fn(); }
   else STALE.add(r);
@@ -1276,7 +1281,7 @@ function blockMeasure(card) {
   tvs.forEach((e, i) => { const cap = e.querySelector(':scope > .cap'); if (!cap) return; const b = cap.getBoundingClientRect().bottom, f = snap(b) - b;
     const cur = parseFloat((e.style.translate || '0 0').split(' ')[1]) || 0; nudge(e, 0, cur + f); nudge(tis[i], 0, cur + f); });
 }
-addEventListener('resize', () => { clearTimeout(blockFit.t); blockFit.t = setTimeout(() => document.querySelectorAll('.card').forEach(blockFit), 120); });
+addEventListener('resize', () => { clearTimeout(blockFit.t); blockFit.t = setTimeout(() => document.querySelectorAll('.card').forEach(blockFit), 120); }, {signal: X_SIG});
 function bounds(cells) {
   const all = [...cells, [0, 0]];   // the operator's tile is always drawn
   const rs = all.map(c => c[0]), cs = all.map(c => c[1]);
@@ -1397,7 +1402,7 @@ function fitBar(i) {
   if (tight()) [...i.children].slice(1).forEach(x => x.remove());
   if (tight()) i.textContent = '';
 }
-if (document.fonts) document.fonts.addEventListener('loadingdone', () => setTimeout(() => document.querySelectorAll('.ix .ixb i').forEach(fitBar), 60));
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => setTimeout(() => document.querySelectorAll('.ix .ixb i').forEach(fitBar), 60), {signal: X_SIG});
 // the ASPD buttons worked out ahead while the page is idle, a card at a time, so the first click is instant too
 // every switch combination of every card: card x module x stage x ASPD x SP/s x SP/ATK x DP/s
 function ixJobs() {
@@ -1420,11 +1425,12 @@ function ixJobs() {
 }
 function ixWarm() {
   const jobs = ixJobs();
-  const step = dl => { while (jobs.length && (!dl || dl.timeRemaining() > 8)) jobs.shift()(); if (jobs.length) idle(step); };
+  const step = dl => { if (X_SIG.aborted) return; while (jobs.length && (!dl || dl.timeRemaining() > 8)) jobs.shift()(); if (jobs.length) idle(step); };
   const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, {timeout: 2000}) : setTimeout(() => f(null), 50));
   idle(step);
 }
-if (location.hash !== '#bake') window.addEventListener('load', () => setTimeout(ixWarm, 1500));
+const onLoad = f => document.readyState === 'complete' ? f() : window.addEventListener('load', f, {signal: X_SIG});   // a swapped-in role: the page has loaded already
+if (location.hash !== '#bake') onLoad(() => setTimeout(ixWarm, 1500));
 function fixChipGaps() { document.querySelectorAll('.dpchips').forEach(fixChips); }
 function fixChips(cc) {
   {
@@ -1465,9 +1471,10 @@ function fixChips(cc) {
   }
 }
 let chipT = 0;
-new MutationObserver(() => { clearTimeout(chipT); chipT = setTimeout(fixChipGaps, 60); }).observe(document.documentElement, {childList: true, subtree: true});
-if (document.fonts) document.fonts.addEventListener('loadingdone', () => setTimeout(fixChipGaps, 60));
-window.addEventListener('load', () => setTimeout(fixChipGaps, 60));
+const chipMO = new MutationObserver(() => { clearTimeout(chipT); chipT = setTimeout(fixChipGaps, 60); });
+chipMO.observe(document.documentElement, {childList: true, subtree: true}); X_SIG.addEventListener('abort', () => { chipMO.disconnect(); clearTimeout(chipT); });
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => setTimeout(fixChipGaps, 60), {signal: X_SIG});
+onLoad(() => setTimeout(fixChipGaps, 60));
 
 // y of the text baseline (the last line's, when it wraps). In a flex box a marker would be a flex
 // item at the box's edge, so the text is wrapped in an inline span for the measurement.
@@ -1516,10 +1523,10 @@ function noteParagraphs(lines, el, card) {
   if (!noteMax) {
     const per = CARDS.map(c => full(c.author.notes.map(t => noteWidth(t, el))));
     const med = [...per].sort((a, b) => a - b)[Math.floor(per.length / 2)] || 1;
-    wideCards = new Set(CARDS.filter((c, i) => per[i] > 1.25 * med));
-    noteMax = full(CARDS.filter(c => !wideCards.has(c)).flatMap(c => c.author.notes).map(t => noteWidth(t, el)));
+    wideCards = new Set(CARDS.filter((c, i) => per[i] > 1.25 * med).map(c => c.id));   // by id: a card's data can be swapped for its full file
+    noteMax = full(CARDS.filter(c => !wideCards.has(c.id)).flatMap(c => c.author.notes).map(t => noteWidth(t, el)));
   }
-  const fullRow = wideCards.has(card) ? full(lines.map(t => noteWidth(t, el))) : noteMax;
+  const fullRow = wideCards.has(card.id) ? full(lines.map(t => noteWidth(t, el))) : noteMax;
   const out = [];
   let open = false;                                   // the last row filled its cell and was plain text
   lines.forEach((t, i) => {
@@ -1617,14 +1624,14 @@ function morph(a, b) {
   }
 }
 // ---- one card ----
-function mount(D, ci) {
-  const wrap = document.createElement('section');
+function mount(D, ci, held) {
+  const wrap = held || document.createElement('section');   // held: the place a card kept while its data was on its way
   wrap.className = 'wrap';
   wrap.innerHTML = `<div class="card"></div><div class="xrows"></div><div class="notes"></div><div class="pop" role="tooltip"></div>`;
-  document.getElementById('list').appendChild(wrap);
+  if (!held) document.getElementById('list').appendChild(wrap);
   // the skill switch (FLY): one card an operator shows at first, its first skill; the others wait hidden (not while baking)
   WRAPS[ci] = wrap;
-  if (D.skill_pick && !BAKING && (D.skill_def ?? D.skill_pick[0].ci) !== ci) { wrap.hidden = true; wrap.dataset.skoff = '1'; }   // skoff: the search leaves it hidden
+  if (!held && D.skill_pick && !BAKING && (D.skill_def ?? D.skill_pick[0].ci) !== ci) { wrap.hidden = true; wrap.dataset.skoff = '1'; }   // skoff: the search leaves it hidden (a held card keeps the state the switch gave it)
   let built = false;
   const build = () => {
     if (built) return; built = true; wrap.classList.remove('unbuilt'); render();
@@ -1814,9 +1821,12 @@ function mount(D, ci) {
   // pictures load when near the screen, and a portrait at the size it is shown (AUTHOR-DECISIONS #32): the site keeps
   // 48 and 96 px WebP copies of every portrait (operator/avatars/w48, w96); the browser picks the one its box needs and
   // falls back to the PNG if a copy is missing. Not while baking: the bake waits for every picture and measures every card
+  // sizes is a plain 96px, not "auto": Chromium keeps every picture with sizes="auto" on the page's viewport listeners after
+  // it has left the page, and with it its whole card (measured 2026-11-28: 3,000 page parts kept per role swap, and per
+  // redraw of the cards on screen)
   const lightImgs = h => BAKING || typeof h !== 'string' ? h : h.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ')
     .replace(/<img ([^>]*?)src="(https:\/\/lemonwait\.github\.io\/operator\/avatars\/)([^"\/]+)\.png"/g, (m, pre, base, id) =>
-      `<img ${pre}src="${base}${id}.png" srcset="${base}w48/${id}.webp 48w, ${base}w96/${id}.webp 96w, ${base}${id}.png 180w" sizes="auto, 96px" onerror="if(this.srcset)this.removeAttribute('srcset')"`);
+      `<img ${pre}src="${base}${id}.png" srcset="${base}w48/${id}.webp 48w, ${base}w96/${id}.webp 96w, ${base}${id}.png 180w" sizes="96px" onerror="if(this.srcset)this.removeAttribute('srcset')"`);
   // area in sheet cells: rows 3.., columns V=1 .. AT=25 (AI, the narrow column, is skipped)
   let IMG_KEEP = new Map();
   function cell(r1, c1, r2, c2, cls, html, popKey) {
@@ -2545,7 +2555,7 @@ function mount(D, ci) {
       const close = () => { pop.remove(); document.removeEventListener('click', away, true); document.removeEventListener('keydown', esc_); };
       pop._close = close;
       const away = ev => { if (!pop.contains(ev.target) && !ev.target.closest('[data-pick]')) close(); }, esc_ = ev => { if (ev.key === 'Escape') close(); };
-      setTimeout(() => { document.addEventListener('click', away, true); document.addEventListener('keydown', esc_); });
+      setTimeout(() => { document.addEventListener('click', away, {capture: true, signal: X_SIG}); document.addEventListener('keydown', esc_, {signal: X_SIG}); });
       pop.querySelectorAll('[data-pv]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const v = b.dataset.pv === '' ? null : b.dataset.pv;
         PICK[ci] = v; pickSet(D.skill.id, v); close(); picksLoad().then(() => render()); });
       const on = pop.querySelector('.on'); if (on) on.scrollIntoView({block: 'nearest'}); };
@@ -3093,7 +3103,7 @@ function mount(D, ci) {
     const v = liveOf(h, named(stage));
     h.dynamic = v !== null && typeof h.value === 'number' && Math.abs(v - h.value) < 0.005;
   }
-  if (!LAZY || ci < FIRST) build(); else { wrap.classList.add('unbuilt'); LAZY.observe(wrap); }
+  if (!LAZY || ci < FIRST || held) build(); else { wrap.classList.add('unbuilt'); LAZY.observe(wrap); }
   // redrawn when the panel changes: cards that follow it, and damage rows from the sheet (their SHEET tag)
   if (ENEMY && ENEMY.some(Boolean) && (ENEMY[ci] || MODS || D.author.headline.some(h => h.kind === 'text' || h.kind === 'calc')
       || Object.values(D.dmg || {}).some(x => x && x.buffers && x.buffers.length)))   // and cards the panel's buffers reach
@@ -3112,15 +3122,49 @@ let pinned = null;
 const hiders = [];
 const closeAll = () => { pinned = null; hiders.forEach(h => h()); };
 const WRAPS = [];                                 // each card's section, for the skill switch (FLY)
-document.addEventListener('click', closeAll);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+document.addEventListener('click', closeAll, {signal: X_SIG});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); }, {signal: X_SIG});
 // cards are built when they come near the screen (author, 2026-11-27: X DUEL at 562 MB, "500 is unfortunately
 // unacceptable"; AUTHOR-DECISIONS #32): the first FIRST cards at once, so the first frame is finished (#7), the others
 // one and a half screens before they show. The bake builds every card.
 const FIRST = 8, CARD_H = [];
 const LAZY = !BAKING && typeof IntersectionObserver === 'function' && new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && e.target.build) { LAZY.unobserve(e.target); e.target.build(); } }), {rootMargin: '150% 0px'});
-CARDS.forEach(mount);
+if (LAZY) X_SIG.addEventListener('abort', () => LAZY.disconnect());
+// a card whose data is in a file of its own (x_split.py: cards after the first FIRST on a long page; AUTHOR-DECISIONS
+// #32, measured on DUEL: 153-168 -> 93-108 MB on opening, the loader 1.7-3.5 s -> 0.4 s): the page has its short form
+// (name, branch, skill, notes, intensity: what the search, the skill switch and the shared scales read); the file comes
+// in when the card nears the screen, X_CARD puts its data in place, then the card is built in the place it held
+const CARD_WAIT = {};
+window.X_CARD = (ci, f) => {
+  // a card file of a role swapped out since it was asked for: not this page's card
+  const me = document.currentScript && document.currentScript.getAttribute('src');
+  if (X_SIG.aborted || !CARDS[ci] || (me && CARDS[ci]._lazy !== me)) return;
+  CARDS[ci] = f.card;
+  if (ENEMY) ENEMY[ci] = f.enemy; if (ENEMY_ALT) ENEMY_ALT[ci] = f.alt;
+  if (BAKED && f.baked) BAKED[ci] = f.baked;
+  (CARD_WAIT[ci] || []).forEach(r => r()); delete CARD_WAIT[ci];
+};
+const cardFile = ci => new Promise((res, rej) => {
+  if (!CARDS[ci]._lazy) return res();
+  (CARD_WAIT[ci] = CARD_WAIT[ci] || []).push(res);
+  if (CARD_WAIT[ci].length > 1) return;
+  const sc = document.createElement('script'); sc.src = CARDS[ci]._lazy; sc.onerror = () => { sc.remove(); rej(new Error('card file ' + CARDS[ci]._lazy)); };
+  sc.onload = () => sc.remove();   // its work is done once it has run; the tag would only pile up across role swaps
+  document.head.append(sc);
+});
+function hold(D, ci) {
+  const wrap = document.createElement('section');
+  wrap.className = 'wrap unbuilt';
+  document.getElementById('list').appendChild(wrap);
+  WRAPS[ci] = wrap;
+  if (D.skill_pick && (D.skill_def ?? D.skill_pick[0].ci) !== ci) { wrap.hidden = true; wrap.dataset.skoff = '1'; }
+  let going = null;
+  wrap.build = () => going || (going = cardFile(ci).then(() => { mount(CARDS[ci], ci, wrap); if (wrap.dataset.held) delete wrap.dataset.held; }));
+  wrap._render = () => wrap.build();
+  if (LAZY) LAZY.observe(wrap); else wrap.build();
+}
+CARDS.forEach((D, ci) => D._lazy ? hold(D, ci) : mount(D, ci));
 
 // ---- enemy panel: on pages where a card has worked-out figures. Its setting starts at 0 / 0 / 0 on every visit;
 // only whether it is folded is remembered (folded at first on narrow screens, where it would cover the cards)
@@ -3347,7 +3391,7 @@ CARDS.forEach(mount);
   let saved = null;
   try { saved = localStorage.getItem('x-enemy-folded'); } catch (e) {}
   fold(saved === null ? innerWidth < 700 : saved === '1');
-  addEventListener('resize', () => { gap = null; place(); extras(); turnRing(); });   // measured again at the new size (the circle opened off its spot)
+  addEventListener('resize', () => { gap = null; place(); extras(); turnRing(); }, {signal: X_SIG});   // measured again at the new size (the circle opened off its spot)
   let fbDragged = false;
   fb.addEventListener('click', () => { if (fbDragged) return; if (peek) fold(false); else { fold(true); dot.focus(); } });
   dot.addEventListener('pointerenter', e => {
@@ -3366,8 +3410,8 @@ CARDS.forEach(mount);
   };
   document.addEventListener('pointermove', e => {
     if (peek && e.pointerType === 'mouse' && !bdrag && away(e.clientX, e.clientY)) fold(true, false);
-  }, {passive: true});
-  document.documentElement.addEventListener('pointerleave', e => { if (peek && e.pointerType === 'mouse' && !bdrag) fold(true, false); });
+  }, {passive: true, signal: X_SIG});
+  document.documentElement.addEventListener('pointerleave', e => { if (peek && e.pointerType === 'mouse' && !bdrag) fold(true, false); }, {signal: X_SIG});
   // a press that moves more than a few pixels drags the circle; a tap (or Enter) opens the panel
   let drag = null, dragged = false;
   dot.addEventListener('pointerdown', e => {
@@ -3471,7 +3515,8 @@ if (PAGE_TAG) {   // every role page; the single Texas card page has none
                                return h + ' | ' + h.replace(/ /g, ''); });
   function apply() {
     const q = fold($('q').value), [, val, dir, live] = SORTS[+$('sort').value];
-    if (val) wraps.forEach(w => w.build && w.build());   // a sort by a figure reads every card's numbers: build them all
+    if (val) { const p = wraps.map(w => w.build && w.build()).filter(x => x && x.then);   // a sort by a figure reads every card's numbers: build them all
+      if (p.length) { Promise.all(p).then(apply); return; } }
     let shown = 0;
     wraps.forEach((w, i) => { const ok = !w.dataset.skoff && (!branch || CARDS[i].branch === branch) && (!q || hay[i].includes(q) || hay[i].includes(q.replace(/ /g, ''))); w.hidden = !ok; shown += ok; });
     // sorted by a figure that follows the panel (not cost or redeploy): the cards shown that still wait to be redrawn
@@ -3505,7 +3550,7 @@ if (PAGE_TAG) {   // every role page; the single Texas card page has none
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f') {
       e.preventDefault(); $('q').focus(); $('q').select();
     }
-  });
+  }, {signal: X_SIG});
   apply();
 }
 if (BAKING) (async () => {
@@ -3520,3 +3565,8 @@ if (BAKING) (async () => {
   const out2 = document.createElement('pre'); out2.id = 'ixbaked-out'; out2.hidden = true;
   out2.textContent = JSON.stringify(ix); document.body.appendChild(out2);
 })();
+
+window.X_EVAL = src => eval(src);
+};
+window.X_RUN = new AbortController();
+X_PAGE(X_RUN.signal, {PAGE, PAGE_TAG, BRANCHES});

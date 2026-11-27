@@ -155,7 +155,7 @@
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   let shade, pop, op, kw, opener, ops = {}, terms = new Map(), live = false, liveChoice = false, liveQ = '', liveTimer;
-  let tab = 'clips', ci = null, aidsMode = 'single', aidsRow = null, aidsData;
+  let tab = 'clips', ci = null, aidsMode = 'single', aidsRow = null, aidsData, aidsFor = null;
   const $ = s => pop.querySelector(s);
 
   function build() {
@@ -386,9 +386,12 @@
   }
   async function aids() {
     const box = $('#caids');
-    if (aidsData === undefined) {
+    // the page's own aids; a role swapped in place (assets/x-bar.js) has its own, so they are read per page
+    const pg = location.pathname.split('/').pop() || (typeof PAGE === 'string' ? PAGE : '');
+    if (aidsData === undefined || aidsFor !== pg) {
+      aidsFor = pg; window.X_AIDS = undefined;
       // ?v=: never an old copy from the cache
-      try { await load('aids/' + (typeof PAGE === 'string' ? PAGE : '').replace(/\.html$/, '.js') + '?v=' + Date.now()); aidsData = window.X_AIDS || null; }
+      try { await load('aids/' + pg.replace(/\.html$/, '.js') + '?v=' + Date.now()); aidsData = window.X_AIDS || null; }
       catch (e) { aidsData = null; }
     }
     const card = aidsData && aidsData.cards.find(c => String(c.ci) === String(ci));

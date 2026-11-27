@@ -1,0 +1,25 @@
+window.VIDEO_OP = {
+ "en": "Ascalon",
+ "cn": "阿斯卡纶",
+ "clips": [
+  {
+   "bvid": "BV1Y34P6vEg1",
+   "aid": 117547181545643,
+   "title": "【3人25分全息7-18】夺走望雪的独享需要多么狂野的输出",
+   "by": "JOKER-老J",
+   "date": "2026-11-02",
+   "sec": 383,
+   "views": 236159,
+   "pic": "https://i2.hdslb.com/bfs/archive/8322eb12629a48aeafdad6578da97b86937d407a.jpg",
+   "parts": [
+    {
+     "cid": 43269292666,
+     "name": "【塔露拉3人25分全息7-18】夺走望雪的独享需要多么狂野的输出",
+     "sec": 383
+    }
+   ],
+   "desc": "账号：蛋蛋\n关注我\n帮组员做广告：\n某鱼搜索镜头代肝铺 里面有的是星海系 如果你觉得明日方舟新关卡很傻福不想亲自动手 那大大方方往里进 每天都有蓟县高手接单",
+   "en": "[H7-18 Lv25, 3 ops] How wild must the damage be to end Wang's monopoly"
+  }
+ ]
+};
