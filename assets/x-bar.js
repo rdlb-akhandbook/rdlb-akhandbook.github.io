@@ -51,7 +51,7 @@
   // one page, so the roles walked through never pile up as pages waiting to be swept (AUTHOR-DECISIONS #32). The address
   // bar and Back work as with pages; a page from another template (NUKE, AFK, SP, eHP) still loads as a page.
   const CODE = (document.querySelector('script[src^="x-card."]') || { getAttribute: () => null }).getAttribute('src');
-  let cur = (() => { try { return PAGE; } catch (err) { return null; } })(), token = 0, swapLd = null;
+  let cur = (() => { try { return PAGE; } catch (err) { return null; } })(), token = 0, swapLd = null, goal = null;
   // opened from disk the address cannot be changed (pushState refuses file:// in Chromium), so there a role loads as a page
   const canSwap = href => {
     const S = window.X_SWAP, a = S && S[cur], b = S && S[href];
@@ -74,19 +74,29 @@
     if (c != null) $('count').textContent = `${c} / ${c} SHOWN`;
   };
   const swap = async (href, push) => {
-    const my = ++token;
+    const my = ++token; goal = href;
     if (swapLd) swapLd.remove();
     const ld = swapLd = cover(labelOf(href, href));
     const bar = ld.querySelector('.bar i'), pct = ld.querySelector('.row b span');
     const at = p => { bar.style.width = p + '%'; pct.textContent = Math.round(p); };
     drawHead(href); at(10);
-    // the new role's data (x_split.py keeps it in <page>.data-1.js)
-    const old = window.X_DATA, sc = document.createElement('script');
-    sc.src = href.replace(/\.html$/, '.data-1.js');
-    const ok = await new Promise(r => { sc.onload = () => r(true); sc.onerror = () => r(false); document.head.append(sc); });
-    sc.remove();
+    // the new role's data, as plain JSON (x_split.py <page>.data.json): read, then let go of with the role, where the
+    // browser keeps a script file for the whole visit (measured 2026-11-28: 94 MB of data scripts kept after 32 roles)
+    let data = null;
+    try { const r = await fetch(href.replace(/\.html$/, '.data.json')); if (r.ok) data = await r.json(); } catch (err) {}
     if (my !== token) return;
-    if (!ok || window.X_DATA === old) { location.href = href; return; }   // no data file: load the page as a page
+    if (!data) { location.href = href; return; }   // no data file: load the page as a page
+    // the enemy panel's figures (<page>.en.js) before the cards are built, if the reader left the panel set
+    let set = null;
+    try { set = JSON.parse(sessionStorage.getItem('x-enemy') || 'null'); } catch (err) {}
+    window.X_EN_ST = null;
+    if (set && (set.d || set.r || set.dr) && data.ENEMY && data.ENEMY.some(Boolean)) {
+      const es = document.createElement('script'); es.src = href.replace(/\.html$/, '.en.js');
+      await new Promise(r => { es.onload = es.onerror = r; document.head.append(es); });
+      es.remove();
+      if (my !== token) return;
+    }
+    window.X_DATA = data;
     if (push) {
       try { history.pushState({ x: href }, '', href); } catch (err) { location.href = href; return; }
     }
@@ -135,8 +145,12 @@
   addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('#sh-tags a, #subpages a');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.getAttribute('aria-current') === 'page' || a.target === '_blank') return;
+    if (a.target === '_blank') return;
     const list = $('list'), href = a.getAttribute('href');
+    // the role already shown (or on its way): nothing to do. Its link used to load the page again, and 50 quick clicks
+    // on DUEL's own tag took the tab to 834 MB (author, 2026-11-28; 827 MB measured: 50 page loads in 12s)
+    if (href && href === (goal || cur || decodeURIComponent(location.pathname.split('/').pop()))) { e.preventDefault(); return; }
+    if (a.getAttribute('aria-current') === 'page') return;   // a sub page's own tag: the browser takes it to the tag's page
     if (!list || !href) return;
     if (canSwap(href)) { e.preventDefault(); swap(href, true); return; }
     if (undo) return;

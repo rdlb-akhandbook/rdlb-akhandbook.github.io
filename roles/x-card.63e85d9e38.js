@@ -56,6 +56,29 @@ const EN = {d: 0, r: 0, dr: 0};                   // indexes into the lists abov
 // right"); a new tab or visit starts at 0 / 0 / 0 again
 try { const v = JSON.parse(sessionStorage.getItem('x-enemy') || 'null'); if (v) for (const k of ['d', 'r', 'dr']) if (Number.isInteger(v[k])) EN[k] = v[k]; } catch (e) {}
 const enZero = () => !EN.d && !EN.r && !EN.dr;
+// the figures against every setting (each table's .st) wait in <page>.en.js (x_split.py; measured 2026-11-28: 32 of the
+// X data's 34 MB, kept by every role walked through though the panel stays at 0 / 0 / 0): put in their tables once they
+// come, asked for as the pointer reaches the panel or a setting is made. A reader who left the panel set has them before
+// the cards are built (the page's X-EN-EARLY tag; a swapped-in role: assets/x-bar.js)
+const EN_P = PAGE.replace(/\.html$/, '');
+let enHave = false, enWait = null;
+const enPut = ci => {
+  const S = window.X_EN_ST; if (!S || S.p !== EN_P) return;
+  if (ENEMY && ENEMY[ci] && typeof ENEMY[ci] === 'object' && S.e[ci]) ENEMY[ci].st = S.e[ci];
+  if (ENEMY_ALT && ENEMY_ALT[ci] && S.a[ci]) S.a[ci].forEach((st, m) => { if (st && ENEMY_ALT[ci][m]) ENEMY_ALT[ci][m].st = st; });
+};
+const enApply = () => {
+  const S = window.X_EN_ST;
+  if (enHave || !S || S.p !== EN_P) return enHave;
+  new Set([...Object.keys(S.e), ...Object.keys(S.a)]).forEach(enPut);
+  return enHave = true;
+};
+const enLoad = () => enApply() ? Promise.resolve() : enWait || (enWait = new Promise(res => {
+  const sc = document.createElement('script'); sc.src = EN_P + '.en.js';
+  sc.onload = sc.onerror = () => { sc.remove(); if (!X_SIG.aborted) enApply(); res(); };
+  document.head.appendChild(sc);
+}));
+enApply();
 // the buffers the panel put on every card, by index into the page's list (BUF_PT): kept in the tab as the enemy is, for
 // this page (author, 2026-11-04: "Yes, add to panel"); BUFSET[ci](i, on): card ci's switch for buffer i
 let PAGE_BUFS = [];
@@ -86,7 +109,7 @@ const kround = v => v >= 100000 ? `${Math.round(v / 1000)}k` : v >= 1000 ? `${(v
 // a figure ({lo, hi, text}) of card ci at a module stage against the panel's enemy; key: "m|DPS" (the card), "u2|DPS"
 // (buffer 2), "b|DPS" (the buff row), "e|gps" / "ue2|gps" (elemental row), "h|hps" (healing row)
 function enemyFig(ci, stage, key, f) {
-  const T = enT(ci), e = T && T.st[String(stage)], x = e && e[key];
+  const T = enT(ci), e = T && T.st && T.st[String(stage)], x = e && e[key];   // .st: none until <page>.en.js has come
   const forced = (AER[ci] && enT0(ci) && enT0(ci).aer) || (AAL[ci] && enT0(ci) && enT0(ci).aal);      // the switch changes the card's own figures too
   if (!f || !x || (enZero() && !forced)) return f;
   const at = (d, r, dr) => T.grid ? [x[0][(d * 6 + r) * 5 + dr], x[1][(d * 6 + r) * 5 + dr]]
@@ -3142,6 +3165,7 @@ window.X_CARD = (ci, f) => {
   if (X_SIG.aborted || !CARDS[ci] || (me && CARDS[ci]._lazy !== me)) return;
   CARDS[ci] = f.card;
   if (ENEMY) ENEMY[ci] = f.enemy; if (ENEMY_ALT) ENEMY_ALT[ci] = f.alt;
+  if (enHave) enPut(ci);                           // the panel's figures came first: this card's go in its tables
   if (BAKED && f.baked) BAKED[ci] = f.baked;
   (CARD_WAIT[ci] || []).forEach(r => r()); delete CARD_WAIT[ci];
 };
@@ -3173,6 +3197,10 @@ CARDS.forEach((D, ci) => D._lazy ? hold(D, ci) : mount(D, ci));
   document.getElementById('enp-ghost')?.remove();   // the last page's copy, in the same frame the real one shows
   if (BAKING || !ENEMY || !ENEMY.some(Boolean)) return;
   P.hidden = false;
+  // the panel's figures on their way as the reader comes to it (enLoad), so a setting made seldom waits for them
+  ['pointerenter', 'focusin'].forEach(t => P.addEventListener(t, () => enLoad(), {once: true, signal: X_SIG}));
+  // set when the page opened but the figures not here (the early tag did not run): the cards again once they come
+  if (!enZero() && !enApply()) enLoad().then(() => { if (!X_SIG.aborted) { closeAll(); rerenderAll(); } });
   const box = document.getElementById('enp-box'), dot = document.getElementById('enp-dot');
   const TXT = {d: EN_DEF.map(v => v >= 1000 ? `${v / 1000}K` : String(v)), r: EN_RES.map(String), dr: EN_DR.map(v => `${v * 100}%`)};
   const summary = () => `<span class="full">${enZero() ? 'ENEMY'
@@ -3201,8 +3229,12 @@ CARDS.forEach((D, ci) => D._lazy ? hold(D, ci) : mount(D, ci));
     try { sessionStorage.setItem(BUF_KEY, JSON.stringify(PAGE_BUFS.map(i => BL[i].id))); } catch (e) {}
   };
   const panelZero = () => enZero() && !PAGE_BUFS.length;
+  let enTick = 0;
   const update = () => {
-    closeAll(); rerenderAll(); dot.innerHTML = summary(); dot.classList.toggle('on', !enZero());
+    // the cards follow once the panel's figures are here (at once when they are, or at 0 / 0 / 0); the last setting wins
+    const n = ++enTick, cards = () => { if (n === enTick && !X_SIG.aborted) { closeAll(); rerenderAll(); } };
+    if (enZero() || enApply()) cards(); else enLoad().then(cards);
+    dot.innerHTML = summary(); dot.classList.toggle('on', !enZero());
     reset.disabled = panelZero();
     try { sessionStorage.setItem('x-enemy', JSON.stringify(EN)); } catch (e) {}
   };
