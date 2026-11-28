@@ -8,7 +8,7 @@
 <script>
 // x.html#<role> (roles/build_x_one.py): the role comes from the address. A role of another layout (NUKE, AFK, SP, eHP),
 // or none, loads its own page.
-window.X_ONE = ["7ac08e3ccf", "x-card.63e85d9e38.js"];
+window.X_ONE = ["aa9fa5c39b", "x-card.d91b439856.js"];
 window.X_EN = ["x-aadeny.html", "x-arts-aoe.html", "x-arts-st.html", "x-atkbuff.html", "x-atkdown.html", "x-barrier.html", "x-bind.html", "x-block.html", "x-destealth.html", "x-dmgred.html", "x-dp-vanguards.html", "x-duel.html", "x-ele-burn.html", "x-ele-corrosion.html", "x-ele-mania.html", "x-ele-necrosis.html", "x-ele-nervous.html", "x-fly.html", "x-frd.html", "x-heal.html", "x-hplock.html", "x-lane.html", "x-phys-aoe.html", "x-phys-st.html", "x-shift.html", "x-stall.html", "x-stun.html", "x-tank.html", "x-true.html"];   // the roles whose enemy figures have a file of their own (<role>.en.js)
 window.X_ROLE = (() => {
   const h = decodeURIComponent(location.hash.slice(1)), f = h ? 'x-' + h + '.html' : '', s = (window.X_SWAP || {})[f];
@@ -41,7 +41,7 @@ for (const f of ['400 16px "Bebas Neue"', '400 16px "Google Sans"', '700 16px "G
   fonts at pt x 4/3. cell() takes the old 25-column numbers (V=1 .. AT=25) and skips AI, so 14+ means AJ+.
   Everything is in units of --u (1 sheet px), so the card keeps the drawing's proportions.
 -->
-<link rel="stylesheet" href="x-card.321dcd0019.css">
+<link rel="stylesheet" href="x-card.5a124b2d68.css">
 </head>
 <body>
 <div class="ld" aria-hidden="true"><div class="box"><div class="bar"><i id="lf"></i></div>
@@ -180,6 +180,6 @@ window.X_ENP0 = document.getElementById('enp').cloneNode(true);
 </script>
 <script>/*X-ONE*/if (window.X_ROLE) { let e = false; try { const v = JSON.parse(sessionStorage.getItem('x-enemy') || 'null'); e = !!(v && (v.d || v.r || v.dr)) && X_EN.includes(X_ROLE); } catch (err) {}
   const t = s => '<script src="' + s + '"><\/script>', r = X_ROLE.replace(/\.html$/, '');
-  document.write((e ? t(r + '.en.js') : '') + t(r + '.data-1.js') + t('x-card.63e85d9e38.js')); }</script>
+  document.write((e ? t(r + '.en.js') : '') + t(r + '.data-1.js') + t('x-card.d91b439856.js')); }</script>
 </body>
 </html>
