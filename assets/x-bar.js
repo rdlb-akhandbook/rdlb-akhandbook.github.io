@@ -52,10 +52,23 @@
   // bar and Back work as with pages; a page from another template (NUKE, AFK, SP, eHP) still loads as a page.
   const CODE = (document.querySelector('script[src^="x-card."]') || { getAttribute: () => null }).getAttribute('src');
   let cur = (() => { try { return PAGE; } catch (err) { return null; } })(), token = 0, swapLd = null, goal = null;
-  // opened from disk the address cannot be changed (pushState refuses file:// in Chromium), so there a role loads as a page
-  const canSwap = href => {
+  // one page for every role, x.html#<role> (author, 2026-11-28: "do it, one x.html with #role"; roles/build_x_one.py): a
+  // swapped role's address is x.html#<role>. Opened from disk a page's own address cannot change (pushState refuses
+  // file:// in Chromium) but its # can, so there the swap runs in x.html only, and a role page sends its role clicks there.
+  const ONE = !!window.X_ONE, DISK = location.protocol === 'file:';
+  const addr = href => 'x.html#' + href.replace(/^x-|\.html$/g, '');
+  const roleAt = () => /(^|\/)x\.html$/.test(location.pathname) ? 'x-' + decodeURIComponent(location.hash.slice(1)) + '.html'
+    : decodeURIComponent(location.pathname.split('/').pop());
+  const sameKind = href => {
     const S = window.X_SWAP, a = S && S[cur], b = S && S[href];
-    return !!(location.protocol !== 'file:' && cur && CODE && window.X_PAGE && window.X_RUN && a && b && a[0] === b[0] && a[2] === CODE && b[2] === CODE);
+    return !!(cur && CODE && a && b && a[0] === b[0] && a[2] === CODE && b[2] === CODE);
+  };
+  const canSwap = href => !!((ONE || !DISK) && window.X_PAGE && window.X_RUN && sameKind(href));
+  // the roles x.html shows: the template and card code most role pages share (as build_x_one.py picks them)
+  const toOne = href => {
+    const S = window.X_SWAP || {}, n = {}, b = S[href];
+    for (const v of Object.values(S)) n[v[0] + ' ' + v[2]] = (n[v[0] + ' ' + v[2]] || 0) + 1;
+    return !!b && b[0] + ' ' + b[2] === Object.keys(n).sort((x, y) => n[y] - n[x])[0];
   };
   // the header for a role, drawn as the page's own header script draws it
   const drawHead = href => {
@@ -83,9 +96,15 @@
     // the new role's data, as plain JSON (x_split.py <page>.data.json): read, then let go of with the role, where the
     // browser keeps a script file for the whole visit (measured 2026-11-28: 94 MB of data scripts kept after 32 roles)
     let data = null;
-    try { const r = await fetch(href.replace(/\.html$/, '.data.json')); if (r.ok) data = await r.json(); } catch (err) {}
+    if (!DISK) try { const r = await fetch(href.replace(/\.html$/, '.data.json')); if (r.ok) data = await r.json(); } catch (err) {}
+    else {   // from disk fetch is refused: the role's data script, as the page loads it (kept by the browser for the visit)
+      const prev = window.X_DATA; window.X_DATA = null;
+      await new Promise(r => { const s = document.createElement('script'); s.src = href.replace(/\.html$/, '.data-1.js');
+        s.onload = s.onerror = () => { s.remove(); r(); }; document.head.append(s); });
+      data = window.X_DATA; window.X_DATA = prev;
+    }
     if (my !== token) return;
-    if (!data) { location.href = href; return; }   // no data file: load the page as a page
+    if (!data) { location.href = ONE ? href : addr(href); return; }   // no data file: load the role as a page
     // the enemy panel's figures (<page>.en.js) before the cards are built, if the reader left the panel set
     let set = null;
     try { set = JSON.parse(sessionStorage.getItem('x-enemy') || 'null'); } catch (err) {}
@@ -98,7 +117,7 @@
     }
     window.X_DATA = data;
     if (push) {
-      try { history.pushState({ x: href }, '', href); } catch (err) { location.href = href; return; }
+      try { history.pushState({ x: href }, '', addr(href)); } catch (err) { location.href = addr(href); return; }
     }
     history.scrollRestoration = 'manual';   // the role's cards are built anew; Back starts at the top, as a page load
     at(35);
@@ -137,8 +156,8 @@
   };
   if (cur && window.X_PAGE) try { history.replaceState(Object.assign({}, history.state, { x: cur }), ''); } catch (err) {}
   addEventListener('popstate', e => {
-    const to = (e.state && e.state.x) || location.pathname.split('/').pop();
-    if (!cur || to === cur) return;
+    const to = (e.state && e.state.x) || roleAt();   // a # typed into x.html's address comes here too
+    if (!cur || to === cur || to === goal) return;
     if (canSwap(to)) swap(to, false); else location.reload();
   });
 
@@ -149,11 +168,13 @@
     const list = $('list'), href = a.getAttribute('href');
     // the role already shown (or on its way): nothing to do. Its link used to load the page again, and 50 quick clicks
     // on DUEL's own tag took the tab to 834 MB (author, 2026-11-28; 827 MB measured: 50 page loads in 12s)
-    if (href && href === (goal || cur || decodeURIComponent(location.pathname.split('/').pop()))) { e.preventDefault(); return; }
+    if (href && href === (goal || cur || roleAt())) { e.preventDefault(); return; }
     if (a.getAttribute('aria-current') === 'page') return;   // a sub page's own tag: the browser takes it to the tag's page
+    if (!list && href && !ONE && toOne(href)) { e.preventDefault(); location.href = addr(href); return; }   // AFK, SP: no cards to cover
     if (!list || !href) return;
-    if (canSwap(href)) { e.preventDefault(); swap(href, true); return; }
+    if (canSwap(href)){ e.preventDefault(); swap(href, true); return; }
     if (undo) return;
+    const viaOne = !ONE && toOne(href);   // from NUKE, or a role page opened from disk: the role opens in x.html, where the next ones swap
     const saved = [];
     const keep = (el, k) => saved.push([el, k, el[k]]);
     const keepAttr = el => saved.push([el, 'aria', el.getAttribute('aria-current')]);
@@ -200,6 +221,7 @@
     // the enemy bubble as it looks now, for the next page to show until its own is built (the template)
     const enp = document.getElementById('enp');
     try { if (enp && !enp.hidden) sessionStorage.setItem('x-enp-snap', JSON.stringify({to: href, html: enp.outerHTML})); } catch (err) {}
+    if (viaOne) { e.preventDefault(); location.href = addr(href); }
     undo = () => { ld.remove(); for (const [el, k, v] of saved.reverse()) { if (k === 'aria') { v ? el.setAttribute('aria-current', v) : el.removeAttribute('aria-current'); } else el[k] = v; } undo = null; };
   }, true);
   addEventListener('pageshow', e => { if (e.persisted && undo) undo(); });
