@@ -527,28 +527,49 @@ const SA2 = {"ops": [{"id": "char_4145_ulpia", "name": "Ulpian", "cost": 24, "re
       cur.has(i) ? cur.delete(i) : cur.add(i); S.picks = SA2.groups[S.group].ops.filter(x => cur.has(x)); draw(box); });
   }
 
-  window.addEventListener('load', () => {
-    const w = document.querySelectorAll('section.wrap')[SA2.card];     // his card (the build gives its place)
-    const P = w && w.querySelector('details.xpanel');
-    if (!P) return;
-    P.insertAdjacentHTML('beforeend', `<button class="sa2-open" type="button">S2 TEAM SCENARIO, SECOND BY SECOND ↗</button>`);
+  // his card: the one with his panel and his portrait (found by what it is, so a sort or a filter never points at another
+  // card; SA2.card, its place in the sheet, is only the last resort)
+  const panel = () => {
+    const ps = [...document.querySelectorAll('#list details.xpanel')];
+    return ps.find(p => p.closest('section.wrap')?.querySelector('img[src*="char_1045_svash2"]')) || ps[0]
+      || document.querySelectorAll('section.wrap')[SA2.card]?.querySelector('details.xpanel');
+  };
+  let pop = null, opened = false;
+  const close = () => pop && pop.classList.remove('on');
+  const show = () => {
     // the popup in a frame of its own: the page's styles (.seg, .lab, .t ...) do not reach it; its fonts copied in
-    const pop = document.createElement('div'); pop.className = 'sa2p'; pop.innerHTML = '<iframe title="SilverAsh2 S2 team scenario"></iframe>';
-    document.body.appendChild(pop);
-    const close = () => pop.classList.remove('on');
-    window.__sa2close = close;
-    pop.onclick = e => { if (e.target === pop) close(); };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    if (!pop) {
+      pop = document.createElement('div'); pop.className = 'sa2p'; pop.innerHTML = '<iframe title="SilverAsh2 S2 team scenario"></iframe>';
+      document.body.appendChild(pop);
+      window.__sa2close = close;
+      pop.onclick = e => { if (e.target === pop) close(); };
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    }
     const fonts = '';   // the frame links the page's own stylesheets (fonts.css): copied @font-face rules would point their relative files at the wrong folder
     const css = document.getElementById('sa2-frame-css').textContent;
-    P.querySelector('.sa2-open').onclick = () => {
-      const f = pop.firstChild, d = f.contentDocument;
-      d.open(); d.write(`<!doctype html><html><head><meta charset="utf-8"><base href="${document.baseURI}">${[...document.querySelectorAll('link[rel=stylesheet]')].map(l => `<link rel="stylesheet" href="${l.href}">`).join('')}<style>${fonts}
+    const f = pop.firstChild, d = f.contentDocument;
+    d.open(); d.write(`<!doctype html><html><head><meta charset="utf-8"><base href="${document.baseURI}">${[...document.querySelectorAll('link[rel=stylesheet]')].map(l => `<link rel="stylesheet" href="${l.href}">`).join('')}<style>${fonts}
 ${css}</style></head><body class="sa2p"><div class="box"></div></body></html>`); d.close();
-      d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-      f.contentWindow.__sa2close = close;
-      draw(d.querySelector('.box')); pop.classList.add('on'); };
-    if (location.hash === '#open') P.querySelector('.sa2-open').click();
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    f.contentWindow.__sa2close = close;
+    draw(d.querySelector('.box')); pop.classList.add('on');
+  };
+  // his card is built as it nears the screen (cards after the eighth, AUTHOR-DECISIONS #32) and drawn again when the panel
+  // or a switch changes it: the button goes in whenever his panel is there without it (2026-11-28: it was looked for once,
+  // at load, before his card was built, and had been missing since 11-27)
+  const attach = () => {
+    const P = panel();
+    if (!P || P.querySelector('.sa2-open')) return;
+    P.insertAdjacentHTML('beforeend', `<button class="sa2-open" type="button">S2 TEAM SCENARIO, SECOND BY SECOND ↗</button>`);
+    P.querySelector('.sa2-open').onclick = show;
+    if (location.hash === '#open' && !opened) { opened = true; show(); }
+  };
+  window.addEventListener('load', () => {
+    attach();
+    const list = document.getElementById('list');
+    if (list) new MutationObserver(attach).observe(list, {childList: true, subtree: true});
+    // #open: his card built at once, so the popup opens without scrolling to it
+    if (location.hash === '#open' && !panel()) { const w = document.querySelectorAll('section.wrap')[SA2.card]; if (w && w.build) w.build(); }
   });
 })();
 </script>
