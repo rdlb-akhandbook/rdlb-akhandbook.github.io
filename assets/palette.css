@@ -22,6 +22,10 @@
 
   /* Accents (#24): gold is the sheet's; cyan is the official site's, the second accent */
   --accent-cyan: #18d1ff;
+  /* Module changes (author 2026-11-29, option C: "need more vibrant a bit", then "try 30%
+     milder": #ffd84d at 70% saturation): a new gain or mechanic a module stage
+     adds; a changed number is --accent-cyan */
+  --accent-gain: #e4c968;
 
   /* Blue tints (author 2026-10-27): the X Bind block's (#305), beside its blue #0098dc */
   --tint-hatch:  #123a4e;   /* hatch stripes: DOWN / WALKED */

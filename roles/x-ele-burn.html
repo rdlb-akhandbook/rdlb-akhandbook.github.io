@@ -29,7 +29,7 @@ for (const f of ['400 16px "Bebas Neue"', '400 16px "Google Sans"', '700 16px "G
   fonts at pt x 4/3. cell() takes the old 25-column numbers (V=1 .. AT=25) and skips AI, so 14+ means AJ+.
   Everything is in units of --u (1 sheet px), so the card keeps the drawing's proportions.
 -->
-<link rel="stylesheet" href="x-card.5a124b2d68.css">
+<link rel="stylesheet" href="x-card.6375f8fa0f.css">
 </head>
 <body>
 <div class="ld" aria-hidden="true"><div class="box"><div class="bar"><i id="lf"></i></div>
@@ -109,7 +109,7 @@ const TAGS = [['AFK', [['AFK units', 'x-afk.html']]], ['DP', [['Vanguards', 'x-d
   ['EHP', [['eHP', 'x-ehp.html']]]];   // not a sheet role: effective HP of TANK / LANE / DUEL (author, 2026-10-07)
 const PAGE_TAG = (TAGS.find(t => t[1].some(p => p[1] === PAGE)) || [null])[0];   // null: not a role page (Texas)
 // the branch row's branches, in card order, set by build_x_card.py
-const BRANCHES = ["RITUALIST", "PRIMAL CASTER", "PRIMAL PROTECTOR", "ARTS FIGHTER", "BLAST CASTER", "PRIMAL GUARD"];
+const BRANCHES = ["RITUALIST", "PRIMAL PROTECTOR", "PRIMAL CASTER", "BLAST CASTER", "ARTS FIGHTER", "PRIMAL GUARD"];
 if (PAGE_TAG) {
   const $ = id => document.getElementById(id), e = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.body.classList.add('multi'); $('shell').hidden = false;   // two columns even with one card (author, 2026-10-07)
@@ -119,19 +119,59 @@ if (PAGE_TAG) {
   // the role's pages, this one marked (a role with one page shows it alone, so every header has this row)
   $('subpages').hidden = false;
   $('subpages').innerHTML = pages.map(([lab, f]) => `<a href="${f}"${f === PAGE ? ' aria-current="page"' : ''}>${e(lab)}</a>`).join('');
+  // the two tag rows: a wheel tick steps to the next or previous tag (down / right = next); a quick swipe is one step
+  // the other way round (a swipe left = next); a long drag lights the tag under the pointer and goes there on release
+  // (skill drag-strip; feedback: "a quick swipe is one step; a long drag scrubs"). One step a gesture: the next waits until
+  // the role switch has finished (its loader gone, read live) and the wheel has paused
+  for (const row of [$('sh-tags'), $('subpages')]) {
+    const links = () => [...row.querySelectorAll('a')];
+    const at = () => links().findIndex(x => x.getAttribute('aria-current') === 'page');
+    const busy = () => !!document.querySelector('.ld');
+    let jump = null, quiet = 0;
+    const go = a => { if (!a || a.getAttribute('aria-current') === 'page') return; jump = a; a.click(); };
+    row.addEventListener('wheel', ev => {
+      ev.preventDefault();                                  // the page never scrolls over the tags
+      const now = ev.timeStamp, gap = now - quiet; quiet = now;
+      if (busy() || (jump && gap < 120)) return;            // still switching, or the same wheel gesture
+      const d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX, L = links(), i = at();
+      if (!d || i < 0) return;
+      go(L[i + Math.sign(d)]);
+    }, {passive: false});
+    let drag = null;
+    const under = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest && row.contains(el) ? el.closest('a') : null; };
+    const light = a => links().forEach(x => x.classList.toggle('pre', x === a));
+    row.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = {x: ev.clientX, y: ev.clientY, t: ev.timeStamp, id: ev.pointerId, long: false, to: null}; });
+    row.addEventListener('mousedown', ev => ev.preventDefault());   // no text selection from a drag
+    row.addEventListener('pointermove', ev => { if (!drag || ev.pointerId !== drag.id) return;
+      if (!drag.long && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) >= 6) { drag.moved = true; row.setPointerCapture(drag.id); }
+      if (drag.moved && ev.timeStamp - drag.t > 250) drag.long = true;
+      if (drag.long) { drag.to = under(ev); light(drag.to); } });
+    const end = ev => { if (!drag) return; const d = drag; drag = null; light(null);
+      try { row.releasePointerCapture(d.id); } catch (x) {}
+      if (!d.moved || ev.type === 'pointercancel') return;
+      d.ended = true; row._swallow = true;                  // the click this drag ends with opens nothing by itself
+      if (busy()) return;
+      if (d.long) go(d.to);
+      else { const dx = ev.clientX - d.x, L = links(), i = at(); if (Math.abs(dx) >= 30 && i >= 0) go(L[i - Math.sign(dx)]); } };
+    row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+    row.addEventListener('click', ev => { if (row._swallow && ev.isTrusted) { ev.preventDefault(); ev.stopImmediatePropagation(); } row._swallow = false; }, true);
+  }
   $('branches').innerHTML = ['', ...BRANCHES].map(b => `<button type="button" data-b="${e(b)}" aria-pressed="${b === ''}">${e(b || 'ALL')}</button>`).join('');
 }
 </script>
 <div class="ctl" id="ctl" hidden>
-  <input id="q" type="search" placeholder="Search name, branch, module, skill (Ctrl+F)" aria-label="Search operators">
+  <input id="q" type="search" placeholder="Search operators across roles (F)" aria-label="Search operators across roles" autocomplete="off">
+  <div class="opdd" id="opdd" role="listbox" hidden></div>
   <select id="sort" aria-label="Sort"></select>
+  <button type="button" class="tg" id="tg-fig" aria-pressed="true" title="Figures: DPS rows and the maths (summons stay)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+  <button type="button" class="tg" id="tg-buf" aria-pressed="true" title="Buffers on the cards" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6M5 21h14"/></svg></button>
   <span class="count" id="count"></span>
 </div>
 <script>
 // the search row from the first frame on a role page (author, 2026-11-27: "this too shouldn't disappear when jumping
 // roles"): its first sort and the count of the cards the page opens with (set by build_x_card.py), before the cards are in
 if (PAGE_TAG) { const n = 7; document.getElementById('ctl').hidden = false;
-  document.getElementById('sort').innerHTML = '<option value="0">Sheet order</option>';
+  document.getElementById('sort').innerHTML = '<option value="0">Rarity, then release</option>';
   document.getElementById('count').textContent = `${n} / ${n} SHOWN`; }
 </script>
 <main class="list" id="list"></main>
@@ -167,6 +207,6 @@ try { const s = JSON.parse(sessionStorage.getItem('x-enp-snap') || 'null'); sess
 window.X_ENP0 = document.getElementById('enp').cloneNode(true);
 </script>
 <script>/*X-EN-EARLY*/try{const v=JSON.parse(sessionStorage.getItem('x-enemy')||'null');if(v&&(v.d||v.r||v.dr))document.write('<script src="x-ele-burn.en.js"><\/script>')}catch(e){}</script>
-<script src="x-ele-burn.data-1.js"></script><script src="x-card.d91b439856.js"></script>
+<script src="x-ele-burn.data-1.js"></script><script src="x-card.6a7875d905.js"></script>
 </body>
 </html>
