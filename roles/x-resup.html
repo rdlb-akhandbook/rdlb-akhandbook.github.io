@@ -29,7 +29,7 @@ for (const f of ['400 16px "Bebas Neue"', '400 16px "Google Sans"', '700 16px "G
   fonts at pt x 4/3. cell() takes the old 25-column numbers (V=1 .. AT=25) and skips AI, so 14+ means AJ+.
   Everything is in units of --u (1 sheet px), so the card keeps the drawing's proportions.
 -->
-<link rel="stylesheet" href="x-card.45f72567ed.css">
+<link rel="stylesheet" href="x-card.b246a3b2d9.css">
 </head>
 <body>
 <div class="ld" aria-hidden="true"><div class="box"><div class="bar"><i id="lf"></i></div>
@@ -127,11 +127,20 @@ if (PAGE_TAG) {
   // a smooth wheel or a touchpad the same distance); a drag lights the tag under the pointer; Esc lets the lit tag go; a click goes straight there
   for (const row of [$('sh-tags'), $('subpages')]) {
     const links = () => [...row.querySelectorAll('a')];
+    // the tags' own reach: each line from its first tag to its last, the gaps between tags and lines in, the empty row
+    // past the last tag out (author, 2026-11-29: "still scroll-chooseable when i put my cursor on the green mark")
+    const inTags = ev => { const L = links().map(x => x.getBoundingClientRect()); if (!L.length) return false;
+      const lines = []; for (const r of L) { const l = lines.find(m => Math.abs(m.t - r.top) < 2);
+        if (l) { l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right); l.b = Math.max(l.b, r.bottom); } else lines.push({t: r.top, b: r.bottom, l: r.left, r: r.right}); }
+      lines.sort((a, b) => a.t - b.t);
+      return lines.some((m, k) => { const nx = lines[k + 1], bot = nx ? nx.t : m.b;
+        return ev.clientY >= m.t && ev.clientY <= bot && ev.clientX >= m.l && ev.clientX <= m.r; }); };
     const at = () => links().findIndex(x => x.getAttribute('aria-current') === 'page');
     let lit = null, acc = 0, rest = 0;
     const light = a => { lit = a && a.getAttribute('aria-current') !== 'page' ? a : null; links().forEach(x => x.classList.toggle('pre', x === lit)); };
     const pick = () => { clearTimeout(rest); const a = lit; light(null); acc = 0; if (a && !document.querySelector('.ld')) a.click(); };
     row.addEventListener('wheel', ev => {
+      if (!inTags(ev)) return;                              // past the last tag: the page scrolls as usual
       ev.preventDefault();                                  // the page never scrolls over the tags
       const d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX;
       acc += ev.deltaMode === 1 ? Math.sign(d) * 100 : d;
@@ -144,7 +153,7 @@ if (PAGE_TAG) {
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && lit) { clearTimeout(rest); light(null); acc = 0; } });
     let drag = null;
     const under = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest && row.contains(el) ? el.closest('a') : null; };
-    row.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = {x: ev.clientX, y: ev.clientY, id: ev.pointerId, moved: false}; });
+    row.addEventListener('pointerdown', ev => { if (ev.button !== 0 || !inTags(ev)) return; drag = {x: ev.clientX, y: ev.clientY, id: ev.pointerId, moved: false}; });
     row.addEventListener('mousedown', ev => ev.preventDefault());   // no text selection from a drag
     row.addEventListener('pointermove', ev => { if (!drag || ev.pointerId !== drag.id) return;
       if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) >= 6) { drag.moved = true; row.setPointerCapture(drag.id); }
@@ -209,6 +218,6 @@ try { const s = JSON.parse(sessionStorage.getItem('x-enp-snap') || 'null'); sess
 // the panel as the page has it before its code fills it: a role swapped in place starts its own from this (assets/x-bar.js)
 window.X_ENP0 = document.getElementById('enp').cloneNode(true);
 </script>
-<script src="x-resup.data-1.js"></script><script src="x-card.6a7875d905.js"></script>
+<script src="x-resup.data-1.js"></script><script src="x-card.cfa21ec7bc.js"></script>
 </body>
 </html>

@@ -88,7 +88,7 @@ const PARTS = {
   v_dt:   {name: 'Damage type', html: (c, F) => `<div class="c val">${F.dts.length ? F.dts.map(d => `<b class="dt-${d}">${DT[d]}</b>`).join(' + ') : '<b>-</b>'}</div>`},
   // its targets at the left, "-24 DP" at the right (author, 2026-11-07: "i meant dp can be on the right"); the targets, from afk-aoe.js: TRUE AOE, SPLASH AOE, or the number of
   // targets (1 for one) ("think this can be target: True AoE/Splash AoE/n , DP can be left")
-  v_dp:   {name: 'DP + targets', html: (c, F) => { const k = (window.AFK_AOE || {})[c.name] || [];
+  v_dp:   {name: 'DP + targets', html: (c, F) => { const k = TK(c);
     // a count of targets as one big cyan number spilling past its chip, the word small beside it (author, 2026-11-07: "try big thrree
     // like this")
     // crushers and centurions hit every enemy they block: the count is their block count, said under the word (author, 2026-11-08:
@@ -216,7 +216,9 @@ const FREQ_BG = {'FREQUENT': '#58E3ED', 'OLDIES': '#58E3ED', 'OCCASIONAL': '#C65
 // the drawn digits (afk-digit-drawn.html), one even stroke with slanted ends (author, 2026-11-07: "i also want to try waht you drew")
 const DRAWN = {3: 'M11 27C15 11 41 7 46 23C49 33 41 41 29 41M29 41C44 41 51 52 47 63C42 77 19 78 11 65', 2: 'M10 28C13 12 40 7 46 22C51 36 38 46 12 72L50 72', 1: 'M22 18L34 9L34 74'};
 // a unit's target count: crushers and centurions count their block (blk), and units marked 'block' in afk-aoe.js (Mountain, Hoshiguma2), else afk-aoe.js's N or 1 (null for AoE / no damage)
-const COUNT = (c, F) => { const k = (window.AFK_AOE || {})[c.name] || [], blk = (/^(CRUSHER|CENTURION)$/i.test(c.branch || '') || /block/.test(k[4] || '')) && F.block > 0;
+// a healer's targets in the TARGET slot (afk-aoe.js [5]; author, 2026-11-29: "healers get target(s) too")
+const TK = c => { const k = (window.AFK_AOE || {})[c.name] || []; return k[0] === 'none' && k[5] ? k[5] : k; };
+const COUNT = (c, F) => { const k = TK(c), blk = (/^(CRUSHER|CENTURION)$/i.test(c.branch || '') || /block/.test(k[4] || '')) && F.block > 0;
   return {blk, n: blk ? F.block : k[0] === 'nt' ? k[1] : k[0] === 'st' ? 1 : null}; };
 // ATTACK drawn as crossed swords, angular blades and square guards, just before GROUND / AERIAL with no space (author, 2026-11-13:
 // "change attack to crossed swords, ak style, in front of ground/aerial, no space"); our own drawing, in the text's colour, cap-high
@@ -264,7 +266,11 @@ function drawTile(el, c, edit) {
     let pr = b.querySelector('i.bl'); if (!pr) { pr = document.createElement('i'); pr.className = 'bl'; pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; b.appendChild(pr); }
     const bx = box.getBoundingClientRect(), z = bx.height / box.clientHeight || 1;
     const base = (pr.getBoundingClientRect().top - bx.top) / z - (parseFloat(b.parentElement.style.top) || 0);
-    b.parentElement.style.top = (H + SP - m.actualBoundingBoxDescent - base) + 'px'; });
+    b.parentElement.style.top = (H + SP - m.actualBoundingBoxDescent - base) + 'px';
+    // a narrow digit ends where a 2 would, so the word beside it keeps the same gap (author, 2026-11-29: "1 too far away from
+    // target, unlike our 2 or 3")
+    if (/^\d$/.test(b.textContent)) { const r2 = inkMeas.measureText('2').actualBoundingBoxRight, rn = m0.actualBoundingBoxRight;
+      b.style.left = Math.max(0, (r2 - rn) * fs / 100) + 'px'; } });
   // the digit's overflow is cut by its own chip: larger than the chip, cropped flat at its top and bottom edges (author, 2026-11-08:
   // "its bleeding still not cut", "cut by its area?", "like earlier?", "its designated area cut its overflow?")
   el.querySelectorAll('.dpt').forEach(d => { d.style.clipPath = 'inset(0 -40px)'; });

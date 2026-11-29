@@ -4,6 +4,8 @@
 // nt = a set number of targets (n); st = one target; none = deals no damage in its AFK state.
 // [3]: the tiles it hits when they are not its attack range; [4] words: 'spin' = a one-loop spin round the unit (Hoshiguma2's shield),
 // 'block' = its target count is its block count, as crushers and centurions (author, 2026-11-13)
+// [5]: a healer's targets in its AFK skill, shown in the TARGET slot like a damage dealer's (author, 2026-11-29: "healers get
+// target(s) too", "skadi2 would be true aoe target no?"): ['st'], ['nt', n] or ['true'], from the EN game data.
 // r: the splash radius in tiles where the game data gives it (stated), else null (the editor draws 1 tile, a stand-in).
 window.AFK_AOE = {
   'ULPIANUS': ['nt', 3, 'trait: attacks all blocked enemies; S2 Block +1, so 3 (author, 2026-11-07: "ulpian is 3")'],
@@ -15,37 +17,37 @@ window.AFK_AOE = {
   'LOGOS': ['true', null, 'S1: instantly defeats every enemy in range under 150% of his ATK'],
   'TRAGODIA': ['st', null, 'S1: the next attack, one target'],
   'ASCALON': ['true', null, 'trait: damage to all targets within range'],
-  'MON3TR': ['none', null, 'S1 heals; no damage'],
+  'MON3TR': ['none', null, 'S1 heals; no damage', null, '', ['nt', 4]],   // heals: S1 next heal bounces +1: 4 allies (chain.max_target 4) (game data, stated)
   'HOSHIGUMA': ['st', null, 'S2: hits back each enemy that attacks her, one at a time'],
   'VIRTUOSA': ['st', null, 'S1: one target'],
   'SAKIKO TOGAWA': ['st', null, 'S1: notes on one target'],
   'UMIRI YAHATA': ['true', null, 'trait + S1: all ground enemies within range'],
-  'EYJAFJALLA THE HVÍT ASKA': ['none', null, 'S1 heals; no damage'],
+  'EYJAFJALLA THE HVÍT ASKA': ['none', null, 'S1 heals; no damage', null, '', ['nt', 2]],   // heals: S1: each heal one more target, 2 (game data, stated)
   'HOEDERER': ['true', null, 'trait: attacks all blocked enemies'],
   'LAPPLAND THE DECADENZA': ['nt', 2, 'S1: Drone +1, each Drone on its own target'],
   'LEMUEN': ['st', null, 'S2: one aimed shot'],
   'MARCILLE': ['splash', null, 'trait: AoE Arts damage (splash caster); S2 familiar attacks from a sniper range (author, 2026-11-14: "marcille s2 is sniper range splash aoe")', [[1,0],[1,1],[1,2],[0,0],[0,1],[0,2],[0,3],[-1,0],[-1,1],[-1,2]]],
-  'NIGHTINGALE': ['none', null, 'S2 heals; no damage'],
-  'SARIA': ['none', null, 'S1 heals; no damage'],
+  'NIGHTINGALE': ['none', null, 'S2 heals; no damage', null, '', ['nt', 3]],   // heals: trait: 3 allies at once (game data, stated)
+  'SARIA': ['none', null, 'S1 heals; no damage', null, '', ['st']],   // heals: S1: one ally under 50% HP (game data, stated)
   'IFRIT': ['true', null, 'trait: AoE in a long line, every enemy in her line range'],
   'NARANTUYA': ['nt', 3, 'S1: the boomerang bounces between enemies, up to 3 bounces'],
   'CHONGYUE': ['splash', null, 'S3: the target and nearby enemies, on the cross range of Saga S2 (x-6) (author, 2026-11-14: "chongyue s3 is saga\'s s2 splash aoe")', [[2,0],[1,0],[0,-2],[0,-1],[0,0],[0,1],[0,2],[-1,0],[-2,0]]],
-  'SKADI THE CORRUPTING HEART': ['none', null, 'S2 buffs and heals; no damage'],
+  'SKADI THE CORRUPTING HEART': ['none', null, 'S2 buffs and heals; no damage', null, '', ['true']],   // heals: trait: every ally in range (game data, stated)
   'BLAZE': ['true', null, 'trait: attacks all blocked enemies'],
   'GOLDENGLOW': ['nt', 2, 'S2: Drone +1, each Drone on its own target'],
   'TYPHON': ['nt', 2, 'S2: 2 arrows, different targets first'],
   'HORN': ['splash', null, 'trait: ranged AoE Physical; S1 larger splash'],
-  'QUERCUS': ['none', null, 'S1 heals; no damage'],
+  'QUERCUS': ['none', null, 'S1 heals; no damage', null, '', ['st']],   // heals: S1: her attacks heal one ally (game data, stated)
   'GLADIIA': ['st', null, 'S1: drags one target'],
   'CEOBE': ['st', null, 'S1: one target'],
   'SUZURAN': ['nt', 3, 'S2: attacks hit up to 3 enemies'],
   'FIAMMETTA': ['splash', null, 'S3: barrages a fixed area at max range'],
-  'SHINING': ['none', null, 'S2 heals; no damage'],
+  'SHINING': ['none', null, 'S2 heals; no damage', null, '', ['st']],   // heals: S2: one ally (game data, stated)
   'MUDROCK': ['true', null, 'S2: all surrounding ground enemies'],
   'EYJAFJALLA': ['splash', null, 'S2: the target, half damage to enemies around it'],
   'GNOSIS': ['st', null, 'S1: one target twice'],
   'MIZUKI': ['true', null, 'trait: damage to all targets within range'],
-  'LUMEN': ['none', null, 'S3 heals; no damage'],
+  'LUMEN': ['none', null, 'S3 heals; no damage', null, '', ['st']],   // heals: S3: one ally (game data, stated)
   'VINA VICTORIA': ['nt', 2, 'S2: attack target count +1'],
   'BLAZE THE IGNITING SPARK': ['splash', null, 'S1: all enemies around the chosen Operator, every second'],
   'LIN': ['splash', null, 'trait: AoE Arts damage while the skill is on'],

@@ -90,7 +90,7 @@
 /* the word overhangs as the digit does (author, 2026-11-08: "make targets overhang"): its lines fill the digit's height, top to bottom */
 .p-dpc{display:flex;align-items:baseline;gap:3px;height:100%;color:var(--text);white-space:nowrap}
 .p-dpc b{font-family:Urbanist;font-weight:800;line-height:1;letter-spacing:0;position:relative}
-.p-dpc span{font-family:"Bebas Neue";color:#8a8a8a;letter-spacing:.05em}
+.p-dpc span{font-family:"Bebas Neue";color:var(--text);letter-spacing:.05em;text-shadow:0 0 3px #121212,0 0 3px #121212}   /* white over the class icon (author, 2026-11-29: "DP need to be whiter since its too swallowed by class icon") */
 .p-fitw{font-family:"Bebas Neue";letter-spacing:.05em;color:#b7b7b7;white-space:nowrap;line-height:1;text-box:trim-both cap alphabetic}
 .p-fitw .par{font-family:"Google Sans";font-weight:400;font-size:.85em;letter-spacing:0}
 .part[data-k=tword],.part[data-k=bcount]{display:flex;align-items:center;z-index:3}   /* above the targets chip they sit on (raised to 2 for the bleed) */
