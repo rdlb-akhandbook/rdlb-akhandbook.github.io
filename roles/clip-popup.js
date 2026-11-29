@@ -173,13 +173,63 @@
     addEventListener('resize', () => { if (op && $('#cgrid')) { if (tab === 'aids') setTab('aids'); else fit(); } fitLive(); });
   }
 
+  // Online, a file is fetched first and then run, so resting the pointer on a dial can start it and leaving can cancel
+  // it (author, 2026-11-29: "starting on hover feels better", "pls cancel on leave anyway"). From disk a script tag:
+  // file:// cannot be fetched, and the disk answers at once anyway
+  const DISK = location.protocol === 'file:';
+  const pending = new Map();   // src -> {ctl, p, used}: a fetch in flight or done, not run yet
+  function fetchText(src) {
+    let e = pending.get(src);
+    if (e) return e;
+    const ctl = new AbortController();
+    e = {ctl, used: false, p: fetch(src, {signal: ctl.signal}).then(r => { if (!r.ok) throw new Error(src); return r.text(); })};
+    e.p.catch(() => { if (pending.get(src) === e) pending.delete(src); });
+    pending.set(src, e);
+    return e;
+  }
   function load(src) {
-    return new Promise((ok, no) => {
+    if (DISK) return new Promise((ok, no) => {
       const s = document.createElement('script');
       s.src = src; s.onload = ok; s.onerror = () => no(new Error(src));
       document.head.append(s);
     });
+    const e = fetchText(src);
+    e.used = true;   // an open is waiting on it: leaving the dial no longer cancels it
+    return e.p.then(t => {
+      if (pending.get(src) === e) pending.delete(src);
+      const s = document.createElement('script');
+      s.text = t + '\n//# sourceURL=' + new URL(src, location.href).href;
+      document.head.append(s);
+    });
   }
+  // what an open of this dial will load: the keyword map, the operator's clips (once the map says they are baked),
+  // the page's AIDS
+  let warmFor = null;
+  function warm(name) {
+    if (DISK) return;
+    warmFor = name;
+    if (aidsFor !== aidsPage()) fetchText(aidsSrc());
+    const key = name.toLowerCase(), clips = () => {
+      if (!ops[key] && kw.baked.includes(key)) fetchText(opSrc(key));
+    };
+    if (kw) clips();
+    else fetchText(BASE + 'video-popup-keywords.js').p.then(t => {
+      // the map is read here only to know the operator's file; open() still runs it
+      if (warmFor !== name) return;
+      const m = /"baked"\s*:\s*(\[[^\]]*\])/.exec(t);
+      if (m && JSON.parse(m[1]).includes(key)) fetchText(opSrc(key));
+    }, () => {});
+  }
+  function chill() {
+    warmFor = null;
+    pending.forEach((e, src) => { if (!e.used) { e.ctl.abort(); pending.delete(src); } });
+  }
+  const opSrc = key => BASE + 'video-popup-' + key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.js';   // the bake's slug()
+  // the role on screen (assets/x-bar.js): on x.html#role and after a swap the address names another page
+  const aidsPage = () => window.X_CUR || location.pathname.split('/').pop() || (typeof PAGE === 'string' ? PAGE : '');
+  // ?v=: never an old copy from the cache; one stamp per visit, so the hover's fetch and the open ask for the same file
+  const STAMP = Date.now();
+  const aidsSrc = () => 'aids/' + aidsPage().replace(/\.html$/, '.js') + '?v=' + STAMP;
 
   // views: an eye, not ▶, which the card already uses for initial SP (author, 2026-11-03: "the eye watch icon instead")
   const EYE = '<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M8 0C4.4 0 1.6 2.2 0 5c1.6 2.8 4.4 5 8 5s6.4-2.2 8-5C14.4 2.2 11.6 0 8 0zm0 8.2A3.2 3.2 0 1 1 8 1.8a3.2 3.2 0 0 1 0 6.4zm0-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z" fill="currentColor"/></svg>';
@@ -387,11 +437,10 @@
   async function aids() {
     const box = $('#caids');
     // the page's own aids; a role swapped in place (assets/x-bar.js) has its own, so they are read per page
-    const pg = location.pathname.split('/').pop() || (typeof PAGE === 'string' ? PAGE : '');
+    const pg = aidsPage();
     if (aidsData === undefined || aidsFor !== pg) {
       aidsFor = pg; window.X_AIDS = undefined;
-      // ?v=: never an old copy from the cache
-      try { await load('aids/' + pg.replace(/\.html$/, '.js') + '?v=' + Date.now()); aidsData = window.X_AIDS || null; }
+      try { await load(aidsSrc()); aidsData = window.X_AIDS || null; }
       catch (e) { aidsData = null; }
     }
     const card = aidsData && aidsData.cards.find(c => String(c.ci) === String(ci));
@@ -439,6 +488,8 @@
   // the map loads on the first open, an operator's clips on its first open, and only if the map lists it as baked
   async function open(name, button) {
     build();
+    // the popup covers the dial, so the pointer "leaves" it now: what the hover started is kept (the AIDS tab's file too)
+    pending.forEach(e => { e.used = true; });
     opener = button;
     shade.classList.add('on');
     const key = name.toLowerCase();
@@ -450,7 +501,7 @@
       }
       if (!ops[key]) {
         if (kw.baked.includes(key)) {
-          await load(BASE + 'video-popup-' + key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.js');   // the bake's slug()
+          await load(opSrc(key));
           ops[key] = window.VIDEO_OP;
         } else {
           ops[key] = {en: name, cn: kw.ops[key] || name, clips: []};
@@ -490,11 +541,12 @@
       b.addEventListener('click', go);
       b.addEventListener('pointerenter', e => {
         if (e.pointerType !== 'mouse' || !armed || (shade && shade.classList.contains('on'))) return;
+        warm(b.dataset.clip);
         const hold = parseFloat(getComputedStyle(b).getPropertyValue('--hold')) * 1000;
         b.classList.add('charging');
         timer = setTimeout(go, hold);
       });
-      b.addEventListener('pointerleave', () => { stop(); armed = true; });
+      b.addEventListener('pointerleave', () => { stop(); armed = true; chill(); });
     });
   }
   window.ClipPopup = {dial, wire, open};

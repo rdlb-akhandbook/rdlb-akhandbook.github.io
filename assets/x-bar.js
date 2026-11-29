@@ -52,6 +52,7 @@
   // bar and Back work as with pages; a page from another template (NUKE, AFK, SP, eHP) still loads as a page.
   const CODE = (document.querySelector('script[src^="x-card."]') || { getAttribute: () => null }).getAttribute('src');
   let cur = (() => { try { return PAGE; } catch (err) { return null; } })(), token = 0, swapLd = null, goal = null;
+  window.X_CUR = cur;   // the role on screen, for clip-popup.js's AIDS (x.html#role and a swapped role keep x.html or the first page in the address)
   // one page for every role, x.html#<role> (author, 2026-11-28: "do it, one x.html with #role"; roles/build_x_one.py): a
   // swapped role's address is x.html#<role>. Opened from disk a page's own address cannot change (pushState refuses
   // file:// in Chromium) but its # can, so there the swap runs in x.html only, and a role page sends its role clicks there.
@@ -140,7 +141,7 @@
     window.X_CARD_STAGE = [];
     const T = tagsOf(), PAGE_TAG = ((T || []).find(t => t[1].some(p => p[1] === href)) || [null])[0];
     document.title = ((window.X_SWAP || {})[href] || [])[1] || document.title;
-    cur = href; scrollTo(0, 0);
+    cur = window.X_CUR = href; scrollTo(0, 0);
     try {
       window.X_RUN = new AbortController();
       X_PAGE(window.X_RUN.signal, { PAGE: href, PAGE_TAG, BRANCHES: (window.X_BRANCHES || {})[href] || [] });
