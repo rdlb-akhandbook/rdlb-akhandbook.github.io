@@ -28,17 +28,30 @@
 html,body{margin:0;background:var(--bg);color:var(--text)}
 body{font-family:"Google Sans",sans-serif;padding:48px 16px}
 .page{max-width:1114px;margin:0 auto}
-.sh-top{font-family:"Bebas Neue";font-size:14.67px;letter-spacing:.18em;color:var(--dim);border-bottom:1px solid var(--band);padding-bottom:6px}
+/* the role pages' header, copied from x-card-template.html by the build (author, 2026-11-29: "try making sp and
+   ehp has the same header format as other roles"): its scale and colours as there */
+:root{--u:min(1.28px, calc((100vw - 32px) / 537));--su:max(1px,var(--u));--cyan:#18d1ff}
+.sh-top{font-family:"Bebas Neue";font-size:calc(14.67*var(--su));letter-spacing:.18em;color:#b7b7b7;
+  border-bottom:1px solid var(--band);padding-bottom:calc(6*var(--su))}
 .sh-top a{color:inherit;text-decoration:none}.sh-top a:hover{color:var(--text)}   /* back to the index */
-.sh-title{display:flex;align-items:flex-end;gap:14px;margin:20px 0 16px}
-.sh-title h1{margin:0;font-size:96px;line-height:.78;font-weight:700;letter-spacing:-.02em}
-.sh-idx{font-family:"Bebas Neue";font-size:18.67px;line-height:1;letter-spacing:.12em;color:var(--gold-num)}
-/* the role tags, as on the role pages (links to their drafts), SP marked */
-.sh-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
-.sh-tags a{font-family:"Bebas Neue";font-size:16px;line-height:1;letter-spacing:.06em;text-decoration:none;padding:6px 9px 4px;border:1px solid var(--band);color:var(--dim)}
-.sh-tags a:hover{color:var(--text);border-color:var(--dim)}
-.sh-tags a:focus-visible{outline:1.5px solid var(--orange)}
-.sh-tags a[aria-current=page]{background:var(--gold-rule);border-color:var(--gold-rule);color:var(--bg)}
+.sh-title{display:flex;align-items:flex-end;gap:calc(14*var(--su));margin:calc(20*var(--su)) 0 calc(16*var(--su))}
+.sh-title h1{margin:0;font-size:min(calc(96*var(--su)),17vw);line-height:.78;font-weight:700;letter-spacing:-.02em;white-space:nowrap}   /* never wider than a phone, never "D- / STH" (X audit / review, 2026-10-22) */
+.sh-idx{font-family:"Bebas Neue";font-size:calc(18.67*var(--su));line-height:1;letter-spacing:.12em;color:var(--cyan)}
+.sh-tags{display:flex;flex-wrap:wrap;gap:calc(4*var(--su));user-select:none;touch-action:pan-y}
+/* wheel and drag jump between roles (author, 2026-11-29: "allow scroll and drag-to-scroll on role tags", "i meant scroll
+   and drag as role jump, not literal scroll"): a long drag lights the tag under the pointer, the jump on release */
+.sh-tags a{-webkit-user-drag:none}
+.sh-tags a.pre{color:var(--text);border-color:var(--cyan)}
+.sh-tags a{font-family:"Bebas Neue";font-size:calc(16*var(--su));line-height:1;letter-spacing:.06em;text-decoration:none;
+  padding:calc(6*var(--su)) calc(9*var(--su)) calc(4*var(--su));border:1px solid var(--band);color:#b7b7b7}
+.sh-tags a:hover{color:var(--text);border-color:#b7b7b7}
+.sh-tags a:focus-visible{outline:calc(1.5*var(--su)) solid var(--orange)}
+.sh-tags a[aria-current=page]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.sh-tags.sub{margin-top:calc(8*var(--su))}
+.sh-tags.sub a{font-size:calc(14.67*var(--su));border-color:transparent;background:var(--band);color:var(--text)}
+.sh-tags.sub a[aria-current=page]{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+.sh-tags.sub{margin-bottom:calc(14*var(--su))}
 .who{display:flex;gap:4px}
 .who button{all:unset;cursor:pointer;font-family:"Bebas Neue";font-size:22px;letter-spacing:.06em;padding:8px 18px 5px;background:var(--band);color:var(--text)}
 .who button[aria-pressed=true]{background:var(--gold-rule);color:var(--bg)}
@@ -93,6 +106,7 @@ body{font-family:"Google Sans",sans-serif;padding:48px 16px}
   <div class="sh-top"><a href="../redalurks-handbook-landing_30.html">REDALURK'S HANDBOOK</a> // <a href="x-index.html">ROLES</a> // <a href="x-simple.html">SIMPLE</a></div>
   <div class="sh-title"><h1>SP</h1><span class="sh-idx" id="sh-idx"></span></div>
   <nav class="sh-tags" id="sh-tags" aria-label="Role tags"></nav>
+  <nav class="sh-tags sub" id="subpages" aria-label="Pages of this role"></nav>
   <div class="who" role="group" aria-label="Who gets the SP">
     <button type="button" data-w="allies" aria-pressed="true">ALLIES</button>
     <button type="button" data-w="own" aria-pressed="false">OWN</button>
@@ -1913,15 +1927,15 @@ const SP = [
   "texts": [
    {
     "src": "LPS-Y trait",
-    "text": "每回收5次回旋投射物时获得1点技力"
+    "text": "Every 5 times projectiles are retrieved, gains 1 SP"
    }
   ],
   "pops": [
    {
-    "html": "Gains 1 SP for every 5 boomerang projectiles caught",
-    "mt": true,
+    "html": "Every 5 times projectiles are retrieved, gains 1 SP",
+    "mt": false,
     "t": "module",
-    "title": "LPS-Y · Stage 3 · “致我们的老大”",
+    "title": "LPS-Y · Stage 3 · 'To Our Boss'",
     "part": "Trait"
    }
   ]
@@ -3707,6 +3721,48 @@ const TAGS = [['AFK', [['AFK units', 'x-afk.html']]], ['DP', [['Vanguards', 'x-d
   document.getElementById('sh-idx').textContent = `${two(n)} // ${two(TAGS.length)}`;
   document.getElementById('sh-tags').innerHTML = TAGS.map(([t, ps]) =>
     `<a href="${ps[0][1]}"${t === 'SP' ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join(''); }
+{ const $ = id => document.getElementById(id), tg = TAGS.find(t => t[0] === 'SP'), here = location.pathname.split('/').pop() || 'x-sp.html';
+  $('subpages').innerHTML = tg[1].map(([lab, f]) => `<a href="${f}"${f === here || f === 'x-sp.html' ? ' aria-current="page"' : ''}>${esc(lab)}</a>`).join('');
+  // "try making sp and ehp has the same header format as other roles")
+  // the two tag rows: the wheel and a drag only move the lit tag (cyan edge); the role loads once one is picked: the
+  // wheel at rest, the pointer off the row, or the drag let go (author, 2026-11-29: "i meant scroll and drag as role jump",
+  // then "try scroll or dragtoscroll first then load after selected"). A wheel step a notch (100px, Chrome's notch;
+  // a smooth wheel or a touchpad the same distance); a drag lights the tag under the pointer; Esc lets the lit tag go; a click goes straight there
+  for (const row of [$('sh-tags'), $('subpages')]) {
+    const links = () => [...row.querySelectorAll('a')];
+    const at = () => links().findIndex(x => x.getAttribute('aria-current') === 'page');
+    let lit = null, acc = 0, rest = 0;
+    const light = a => { lit = a && a.getAttribute('aria-current') !== 'page' ? a : null; links().forEach(x => x.classList.toggle('pre', x === lit)); };
+    const pick = () => { clearTimeout(rest); const a = lit; light(null); acc = 0; if (a && !document.querySelector('.ld')) a.click(); };
+    row.addEventListener('wheel', ev => {
+      ev.preventDefault();                                  // the page never scrolls over the tags
+      const d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX;
+      acc += ev.deltaMode === 1 ? Math.sign(d) * 100 : d;
+      const L = links(); let i = lit ? L.indexOf(lit) : at();
+      while (Math.abs(acc) >= 100 && i >= 0) { const n = Math.max(0, Math.min(L.length - 1, i + Math.sign(acc))); acc -= Math.sign(acc) * 100; if (n === i) { acc = 0; break; } i = n; }
+      if (i >= 0) light(L[i]);
+      clearTimeout(rest); rest = setTimeout(pick, 600);     // the wheel at rest: that one
+    }, {passive: false});
+    row.addEventListener('pointerleave', () => { if (lit && !drag) pick(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && lit) { clearTimeout(rest); light(null); acc = 0; } });
+    let drag = null;
+    const under = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest && row.contains(el) ? el.closest('a') : null; };
+    row.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = {x: ev.clientX, y: ev.clientY, id: ev.pointerId, moved: false}; });
+    row.addEventListener('mousedown', ev => ev.preventDefault());   // no text selection from a drag
+    row.addEventListener('pointermove', ev => { if (!drag || ev.pointerId !== drag.id) return;
+      if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) >= 6) { drag.moved = true; row.setPointerCapture(drag.id); }
+      if (drag.moved) { const a = under(ev); if (a) light(a); } });
+    const end = ev => { if (!drag) return; const d = drag; drag = null;
+      try { row.releasePointerCapture(d.id); } catch (x) {}
+      if (!d.moved) return;
+      row._swallow = true;                                  // the click this drag ends with opens nothing by itself
+      if (ev.type === 'pointercancel') { light(null); return; }
+      pick(); };
+    row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+    row.addEventListener('click', ev => { if (row._swallow && ev.isTrusted) { ev.preventDefault(); ev.stopImmediatePropagation(); } row._swallow = false; }, true);
+  }
+
+}
 let who = 'allies';
 function render() {
   const q = fold(document.getElementById('q').value), qq = q.replace(/ /g, '');

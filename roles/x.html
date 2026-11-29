@@ -8,7 +8,7 @@
 <script>
 // x.html#<role> (roles/build_x_one.py): the role comes from the address. A role of another layout (NUKE, AFK, SP, eHP),
 // or none, loads its own page.
-window.X_ONE = ["9fca37380c", "x-card.6a7875d905.js"];
+window.X_ONE = ["a29264de3d", "x-card.6a7875d905.js"];
 window.X_EN = ["x-aadeny.html", "x-arts-aoe.html", "x-arts-st.html", "x-atkbuff.html", "x-atkdown.html", "x-barrier.html", "x-bind.html", "x-block.html", "x-destealth.html", "x-dmgred.html", "x-dp-vanguards.html", "x-duel.html", "x-ele-burn.html", "x-ele-corrosion.html", "x-ele-mania.html", "x-ele-necrosis.html", "x-ele-nervous.html", "x-fly.html", "x-frd.html", "x-heal.html", "x-hplock.html", "x-lane.html", "x-phys-aoe.html", "x-phys-st.html", "x-shift.html", "x-stall.html", "x-stun.html", "x-tank.html", "x-true.html"];   // the roles whose enemy figures have a file of their own (<role>.en.js)
 window.X_ROLE = (() => {
   const h = decodeURIComponent(location.hash.slice(1)), f = h ? 'x-' + h + '.html' : '', s = (window.X_SWAP || {})[f];
@@ -41,7 +41,7 @@ for (const f of ['400 16px "Bebas Neue"', '400 16px "Google Sans"', '700 16px "G
   fonts at pt x 4/3. cell() takes the old 25-column numbers (V=1 .. AT=25) and skips AI, so 14+ means AJ+.
   Everything is in units of --u (1 sheet px), so the card keeps the drawing's proportions.
 -->
-<link rel="stylesheet" href="x-card.6375f8fa0f.css">
+<link rel="stylesheet" href="x-card.45f72567ed.css">
 </head>
 <body>
 <div class="ld" aria-hidden="true"><div class="box"><div class="bar"><i id="lf"></i></div>
@@ -131,43 +131,46 @@ if (PAGE_TAG) {
   // the role's pages, this one marked (a role with one page shows it alone, so every header has this row)
   $('subpages').hidden = false;
   $('subpages').innerHTML = pages.map(([lab, f]) => `<a href="${f}"${f === PAGE ? ' aria-current="page"' : ''}>${e(lab)}</a>`).join('');
-  // the two tag rows: a wheel tick steps to the next or previous tag (down / right = next); a quick swipe is one step
-  // the other way round (a swipe left = next); a long drag lights the tag under the pointer and goes there on release
-  // (skill drag-strip; feedback: "a quick swipe is one step; a long drag scrubs"). One step a gesture: the next waits until
-  // the role switch has finished (its loader gone, read live) and the wheel has paused
+  //HEAD-JS: the header's tag rows; build_sp.py and build_ehp.py copy this to SP and eHP (author, 2026-11-29:
+  // "try making sp and ehp has the same header format as other roles")
+  // the two tag rows: the wheel and a drag only move the lit tag (cyan edge); the role loads once one is picked: the
+  // wheel at rest, the pointer off the row, or the drag let go (author, 2026-11-29: "i meant scroll and drag as role jump",
+  // then "try scroll or dragtoscroll first then load after selected"). A wheel step a notch (100px, Chrome's notch;
+  // a smooth wheel or a touchpad the same distance); a drag lights the tag under the pointer; Esc lets the lit tag go; a click goes straight there
   for (const row of [$('sh-tags'), $('subpages')]) {
     const links = () => [...row.querySelectorAll('a')];
     const at = () => links().findIndex(x => x.getAttribute('aria-current') === 'page');
-    const busy = () => !!document.querySelector('.ld');
-    let jump = null, quiet = 0;
-    const go = a => { if (!a || a.getAttribute('aria-current') === 'page') return; jump = a; a.click(); };
+    let lit = null, acc = 0, rest = 0;
+    const light = a => { lit = a && a.getAttribute('aria-current') !== 'page' ? a : null; links().forEach(x => x.classList.toggle('pre', x === lit)); };
+    const pick = () => { clearTimeout(rest); const a = lit; light(null); acc = 0; if (a && !document.querySelector('.ld')) a.click(); };
     row.addEventListener('wheel', ev => {
       ev.preventDefault();                                  // the page never scrolls over the tags
-      const now = ev.timeStamp, gap = now - quiet; quiet = now;
-      if (busy() || (jump && gap < 120)) return;            // still switching, or the same wheel gesture
-      const d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX, L = links(), i = at();
-      if (!d || i < 0) return;
-      go(L[i + Math.sign(d)]);
+      const d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX;
+      acc += ev.deltaMode === 1 ? Math.sign(d) * 100 : d;
+      const L = links(); let i = lit ? L.indexOf(lit) : at();
+      while (Math.abs(acc) >= 100 && i >= 0) { const n = Math.max(0, Math.min(L.length - 1, i + Math.sign(acc))); acc -= Math.sign(acc) * 100; if (n === i) { acc = 0; break; } i = n; }
+      if (i >= 0) light(L[i]);
+      clearTimeout(rest); rest = setTimeout(pick, 600);     // the wheel at rest: that one
     }, {passive: false});
+    row.addEventListener('pointerleave', () => { if (lit && !drag) pick(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && lit) { clearTimeout(rest); light(null); acc = 0; } });
     let drag = null;
     const under = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest && row.contains(el) ? el.closest('a') : null; };
-    const light = a => links().forEach(x => x.classList.toggle('pre', x === a));
-    row.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = {x: ev.clientX, y: ev.clientY, t: ev.timeStamp, id: ev.pointerId, long: false, to: null}; });
+    row.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = {x: ev.clientX, y: ev.clientY, id: ev.pointerId, moved: false}; });
     row.addEventListener('mousedown', ev => ev.preventDefault());   // no text selection from a drag
     row.addEventListener('pointermove', ev => { if (!drag || ev.pointerId !== drag.id) return;
-      if (!drag.long && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) >= 6) { drag.moved = true; row.setPointerCapture(drag.id); }
-      if (drag.moved && ev.timeStamp - drag.t > 250) drag.long = true;
-      if (drag.long) { drag.to = under(ev); light(drag.to); } });
-    const end = ev => { if (!drag) return; const d = drag; drag = null; light(null);
+      if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) >= 6) { drag.moved = true; row.setPointerCapture(drag.id); }
+      if (drag.moved) { const a = under(ev); if (a) light(a); } });
+    const end = ev => { if (!drag) return; const d = drag; drag = null;
       try { row.releasePointerCapture(d.id); } catch (x) {}
-      if (!d.moved || ev.type === 'pointercancel') return;
-      d.ended = true; row._swallow = true;                  // the click this drag ends with opens nothing by itself
-      if (busy()) return;
-      if (d.long) go(d.to);
-      else { const dx = ev.clientX - d.x, L = links(), i = at(); if (Math.abs(dx) >= 30 && i >= 0) go(L[i - Math.sign(dx)]); } };
+      if (!d.moved) return;
+      row._swallow = true;                                  // the click this drag ends with opens nothing by itself
+      if (ev.type === 'pointercancel') { light(null); return; }
+      pick(); };
     row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
     row.addEventListener('click', ev => { if (row._swallow && ev.isTrusted) { ev.preventDefault(); ev.stopImmediatePropagation(); } row._swallow = false; }, true);
   }
+  //HEAD-JS-END
   $('branches').innerHTML = ['', ...BRANCHES].map(b => `<button type="button" data-b="${e(b)}" aria-pressed="${b === ''}">${e(b || 'ALL')}</button>`).join('');
 }
 </script>
