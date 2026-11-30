@@ -303,8 +303,8 @@ html.f-rob .cap b{font:700 calc(11*var(--u))/1 "Roboto";letter-spacing:.02em} ht
   overflow:auto;overscroll-behavior:contain;padding:calc(12*var(--u)) calc(12*var(--u)) calc(4*var(--u)) calc(12*var(--u));
   background:#202124;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.6);border-top:calc(2*var(--u)) solid var(--cyan);   /* a border, not an inset shadow: scrolled cards painted over the shadow (author, 2026-11-16: "bug") */
   
-  opacity:0;transform:translateY(calc(-6*var(--u)));pointer-events:none;transition:opacity .18s,transform .18s;cursor:default}
-.news.open .notes{opacity:1;transform:none;pointer-events:auto}
+  opacity:0;transform:translateY(calc(-6*var(--u)));pointer-events:none;transition:none;cursor:default}   /* closes at once, no fade out (author, 2026-11-30: "still delayed") */
+.news.open .notes{opacity:1;transform:none;pointer-events:auto;transition:opacity .18s,transform .18s}
 .notes{scrollbar-width:thin;scrollbar-color:#54575d transparent}
 .kh{font:700 calc(9.5*var(--u))/1 "Roboto";letter-spacing:.1em;color:var(--cyan);margin-bottom:calc(3.5*var(--u))}   /* snug to its cards (author, 2026-11-16: "headers more snug to its content") */
 .tl{position:relative;padding-left:calc(16*var(--u))}
@@ -599,7 +599,7 @@ const set = o => { const was = news.classList.contains('open'); news.classList.t
 news.addEventListener('click', e => { if (e.target.closest('.notes')) return; set(true); });
 news.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!news.classList.contains('open')); } if (e.key === 'Escape') set(false); });
 news.addEventListener('pointerenter', () => { clearTimeout(tClose); if (!news.classList.contains('none')) set(true); });
-news.addEventListener('pointerleave', () => { if (!news.classList.contains('none')) tClose = setTimeout(() => set(false), LEAVE); });
+news.addEventListener('pointerleave', () => { if (!news.classList.contains('none')) { clearTimeout(tClose); set(false); } });   // at once (author, 2026-11-30: "cursor leaving news should immediately close it")
 document.addEventListener('pointerdown', e => { if (!news.contains(e.target) && !newsb.contains(e.target)) set(false); });
 newsb.addEventListener('click', () => set(!news.classList.contains('open')));
 newsb.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
