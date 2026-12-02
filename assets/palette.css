@@ -26,6 +26,8 @@
      milder": #ffd84d at 70% saturation): a new gain or mechanic a module stage
      adds; a changed number is --accent-cyan */
   --accent-gain: #e4c968;
+  /* The SKILL RANGE panel's count tag (author 2026-12-02: "try thix cyan hexcode but 20% darker"): the cyan x 0.8 */
+  --accent-cyan-tag: #13a7cc;
 
   /* Blue tints (author 2026-10-27): the X Bind block's (#305), beside its blue #0098dc */
   --tint-hatch:  #123a4e;   /* hatch stripes: DOWN / WALKED */
