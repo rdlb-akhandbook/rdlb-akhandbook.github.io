@@ -109,7 +109,7 @@ const TAGS = [['AFK', [['AFK units', 'x-afk.html']]], ['DP', [['Vanguards', 'x-d
   ['EHP', [['eHP', 'x-ehp.html']]]];   // not a sheet role: effective HP of TANK / LANE / DUEL (author, 2026-10-07)
 const PAGE_TAG = (TAGS.find(t => t[1].some(p => p[1] === PAGE)) || [null])[0];   // null: not a role page (Texas)
 // the branch row's branches, in card order, set by build_x_card.py
-const BRANCHES = ["SUMMONER", "SPLASH CASTER", "DECEL BINDER", "CORE CASTER", "GUARDIAN", "TRAPMASTER", "AMBUSHER", "PRIMAL CASTER", "PRIMAL PROTECTOR", "RITUALIST", "PHALANX CASTER", "SKYRANGER"];
+const BRANCHES = ["SUMMONER", "SPLASH CASTER", "DECEL BINDER", "CORE CASTER", "GUARDIAN", "TRAPMASTER", "AMBUSHER", "PRIMAL CASTER", "PRIMAL PROTECTOR", "RITUALIST", "PHALANX CASTER", "SKYRANGER", "SHAPER CASTER"];
 if (PAGE_TAG) {
   const $ = id => document.getElementById(id), e = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.body.classList.add('multi'); $('shell').hidden = false;   // two columns even with one card (author, 2026-10-07)
@@ -182,7 +182,7 @@ if (PAGE_TAG) {
 <script>
 // the search row from the first frame on a role page (author, 2026-11-27: "this too shouldn't disappear when jumping
 // roles"): its first sort and the count of the cards the page opens with (set by build_x_card.py), before the cards are in
-if (PAGE_TAG) { const n = 12; document.getElementById('ctl').hidden = false;
+if (PAGE_TAG) { const n = 13; document.getElementById('ctl').hidden = false;
   document.getElementById('sort').innerHTML = '<option value="0">Rarity, then release</option>';
   document.getElementById('count').textContent = `${n} / ${n} SHOWN`; }
 </script>
