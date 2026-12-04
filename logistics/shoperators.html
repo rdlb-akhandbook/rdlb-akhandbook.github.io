@@ -215,6 +215,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
 .statgroup.std > .kicker, .statgroup.std > .kicker i { color: #d9b866; }   /* the grey takes the pool colour (author) */
 .statgroup.ker > .kicker, .statgroup.ker > .kicker i { color: #66afca; }
 /* LOCATING PREDICTION (author, 2026-11-12): rows as the shop lists', the 5★ as one line of pictures */
+/* since 2026-12-01 the 5★ box has the 6★ box's rows too (author: "5* kernel locate is still not the same ui design as
+   6*?"); a line of pictures is LESS LIKELY's, in both boxes */
 .statgroup.loc .sub { font: 13px/1.5 var(--sans); color: var(--grey); margin: 2px 0 10px; }
 .statgroup.loc .sub b { color: var(--text); font-weight: 600; }
 .statgroup.loc .five { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 10px; }
@@ -223,7 +225,6 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
 .statgroup.loc .tier { font: 600 12px/1 var(--label); letter-spacing: .12em; color: var(--grey); margin: 14px 0 6px; }
 .statgroup.loc .tier b { color: var(--text); font-weight: 600; }
 .statgroup.loc .tier small { font: 12px/1 var(--sans); letter-spacing: 0; margin-left: 8px; }
-.statgroup.loc .five.maybe .av { opacity: .5; }
 .statgroup.loc .out .av { filter: grayscale(1); opacity: .45; }
 .statgroup.loc .pop { top: auto; bottom: calc(100% + 8px); }   /* a small pop-up opens up, never down (#28) */
 .statgroup.loc .stat .num { gap: 2px; }                        /* 58%, not 58 % */
@@ -410,6 +411,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
     <div id="stats"><div class="find"><input id="find" placeholder="Find an operator: where they stand for the shop" autocomplete="off" aria-label="Find an operator"><div class="res" id="find-res" role="status"></div></div><div id="bars"></div></div>
   </div>
 </main>
+<div id="locpad" aria-hidden="true"></div>
 <div id="rpwin" aria-label="Shop history, replay"><div class="kicker">EN SHOP HISTORY <i>·</i> REPLAY</div><div class="hist"></div></div>
 <div id="rp" role="status"><b>REPLAY</b><span id="rp-t"></span><button id="rp-now" type="button">NOW ✕</button></div>
 <a class="swap" id="swap" href="shoperators-cn.html"><span class="st"><span class="cur">EN</span><span class="oth">CN</span></span></a>
@@ -647,29 +649,52 @@ const locPred = (P, star) => { if (!P || !P.kl) return '';
       : `<span class="num" tabindex="0"><b>${Math.round(B[k].rec[t].chance)}</b><small>%</small>${tip(o, t, k)}</span>`}</div>`).join('');
   const pic = o => real.has(o.id) ? img(o).replace('class="av', 'class="av real') : img(o);
   const faces = (t, k, cls) => `<div class="five${cls}">${B[k].groups[t].map(O).map(pic).join('')}</div>`;
-  const all = Object.values(KL.box).filter(b => b.split), mid = k => { const v = all.map(b => b.split[k]).sort((a, b) => a - b); return v[v.length >> 1]; };
-  const line = past ? `Of the 12 picked in #${no}, <b>${B.split[0]}</b> came from LIKELY, <b>${B.split[1]}</b> from POSSIBLE, <b>${B.split[2]}</b> from LESS LIKELY.`
-    : `Of the 12 they pick, usually <b>${mid(0)}</b> come from LIKELY, <b>${mid(1)}</b> from POSSIBLE, <b>${mid(2)}</b> from LESS LIKELY.`;
+  // Each box counts its own rarity (author, 2026-12-01: "Yes, own count"): a Locating list holds 12 6★ and 24 5★, and
+  // the 5★ box had repeated the 6★ box's line and % above its own marked pictures. The 5★ count is read from the
+  // groups this box draws, so its line and its marks cannot disagree
+  const OF = star === 6 ? 12 : 24, sk = 's' + star, cnt = b => star === 6 ? b.split : b.s5.groups.map(g => g.filter(c => b.real.includes(c)).length);
+  const all = Object.values(KL.box).filter(b => b.split), mid = k => { const v = all.map(b => cnt(b)[k]).sort((a, b) => a - b); return v[v.length >> 1]; };
+  const S = past ? cnt(B) : null;
+  // A pick from outside all three groups (author, 2026-12-01: "all three approved", option B of the picture). EN's
+  // Kernel pool is a guess, and a few real picks stood in none of the box's groups (5★ #2 Beeswax and Chiave, 5★ #6
+  // Akafuyu, 6★ #1 Rosa, 6★ #7 Kal'tsit): the line left them out and added up to 22, 23 or 11. Now the line counts
+  // them, so it adds up to the 12 or the 24, and a last group NOT IN THE BOX shows them, marked as picked. Only a
+  // past round that has any
+  const outside = past ? B.real.filter(c => O(c) && O(c).stars === star && !B[sk].groups.some(g => g.includes(c))) : [];
+  const line = past ? `Of the ${OF} picked in #${no}, <b>${S[0]}</b> came from LIKELY, <b>${S[1]}</b> from POSSIBLE, <b>${S[2]}</b> from LESS LIKELY${outside.length ? `, <b>${outside.length}</b> from outside the box` : ''}.`
+    : `Of the ${OF} they pick, usually <b>${mid(0)}</b> come from LIKELY, <b>${mid(1)}</b> from POSSIBLE, <b>${mid(2)}</b> from LESS LIKELY.`;
   const icons = Array.from({ length: KL.next }, (_, i) => i + 1).map(n => KL.box[n]
     ? `<button type="button" class="rno${n === no ? ' on' : ''}" data-loc="${n}">${n}</button>` : `<span class="rno off">${n}</span>`).join('');
   const strip = `<span class="rnos"><em>ROUNDS</em>${icons}</span>`;
-  const body = star === 6
-    ? `${head(0, 6, 's6')}<div class="stat-rows">${rows(0, 's6')}</div>
-  ${B.s6.groups[1].length ? head(1, 6, 's6') + `<div class="stat-rows">${rows(1, 's6')}</div>` : ''}
-  ${head(2, 6, 's6')}${faces(2, 's6', ' out')}`
-    : `${head(0, 5, 's5')}${faces(0, 's5', '')}
-  ${B.s5.groups[1].length ? head(1, 5, 's5') + faces(1, 's5', ' maybe') : ''}
-  ${head(2, 5, 's5')}${faces(2, 's5', ' out')}`;
-  return `<div class="statgroup ker loc" data-star="${star}"><div class="kicker">LOCATING PREDICTION <i>·</i> EN #${no} <i>·</i> <span class="s${star}">${star}★</span>${past ? ` <i>·</i> <span class="cov">${Math.round((B.split[0] + B.split[1]) / 12 * 100)}%</span>` : ''}</div>
+  // Both boxes are built the same way (author, 2026-12-01: "kernel locate 5* both cn en doesn't follow 6* kl's", "5*
+  // kernel locate is still not the same ui design as 6*?"): LIKELY and POSSIBLE as rows (picture, name, bar, %), LESS
+  // LIKELY as a line of pictures. Until then the 5★ box was three lines of pictures (2026-11-12)
+  const body = `${head(0, star, sk)}<div class="stat-rows">${rows(0, sk)}</div>
+  ${B[sk].groups[1].length ? head(1, star, sk) + `<div class="stat-rows">${rows(1, sk)}</div>` : ''}
+  ${head(2, star, sk)}${faces(2, sk, ' out')}${outside.length ? `<div class="tier"><b>NOT IN THE BOX</b> <span class="s${star}">${star}★</span><small>picked from outside all three groups</small></div><div class="five">${outside.map(O).map(pic).join('')}</div>` : ''}`;
+  return `<div class="statgroup ker loc" data-star="${star}"><div class="kicker">LOCATING PREDICTION <i>·</i> EN #${no} <i>·</i> <span class="s${star}">${star}★</span>${past ? ` <i>·</i> <span class="cov">${Math.round((S[0] + S[1]) / OF * 100)}%</span>` : ''}</div>
   <div class="sub">${past ? '' : '≈ '}<b>${md(past ? B.start : P.est)}</b> · ${line}${strip}</div>
   ${body}</div>`; };
 // a round's number swaps the box for that round as it stood; the page keeps its place. The ROUNDS strip also answers a
 // drag, finger or cursor (the round under it shows, live), and the wheel while the pointer is over it, one round per
 // notch (author, 2026-11-14: "finger drag, cursor drag, scroll when cursor hover over the round area change KLs").
 // The strip itself is never rebuilt: a drag keeps hold of it, and the pointer stays over it between two notches
-const locShow = n => { const gs = [...document.querySelectorAll('.statgroup.loc')], P = D.locating_pred, next = P.kl.next;
+// The strip in use stays where it is on screen (author, 2026-12-01: "scroll-to-swap-panel results in page scrolling").
+// Since the 5★ box is a box of its own (2026-11-25) the 6★ box sits above its strip, and the 6★ box changes height
+// with the round: with the window held still the 5★ strip slid out from under the pointer, so the next notch missed
+// it and moved the page. The window now moves by exactly what the strip moved. At the page's end a shorter round
+// leaves too little page for that: #locpad, an empty block after the page, holds the missing length and gives it back
+// as it leaves the window (the scroll listener under locShow), so nothing on screen moves either time
+const locPad = document.getElementById('locpad');
+let locHeld = null;              // the strip last held: the place it is kept at (top), where the last swap left it (seen)
+const locShow = (n, strip) => { const gs = [...document.querySelectorAll('.statgroup.loc')], P = D.locating_pred, next = P.kl.next;
   if (!gs.length || n === (locNo || next)) return;
-  const y = scrollY;
+  const hold = strip && strip.isConnected ? strip : gs[0].querySelector('.rnos'), at = hold.getBoundingClientRect().top;
+  // The place this strip is kept at: the one of the swap before, while the strip still stands where that swap left
+  // it (the reader has not scrolled, the window has not changed). A window scrolls by whole pixels and a line of the
+  // header is 19.5px tall, so a swap can leave the strip half a pixel off; measured afresh each time, those halves
+  // added up (6px after 50 notches at 700px wide, where the line with "from outside the box" takes a second row)
+  const top = locHeld && locHeld.el === hold && Math.abs(at - locHeld.seen) < .05 ? locHeld.top : at;
   locNo = n === next ? null : n;
   gs.forEach(g => { const t = document.createElement('template');
     t.innerHTML = locPred(P, +g.dataset.star);
@@ -680,22 +705,33 @@ const locShow = n => { const gs = [...document.querySelectorAll('.statgroup.loc'
     while (sub.nextSibling) sub.nextSibling.remove();
     while (nsub.nextSibling) g.appendChild(nsub.nextSibling);
     strip.querySelectorAll('.rno').forEach(b => b.classList.toggle('on', +b.dataset.loc === n)); });
-  scrollTo({ top: y, behavior: 'instant' }); };
-document.addEventListener('click', e => { const b = e.target.closest('.rno[data-loc]'); if (b) locShow(+b.dataset.loc); });
-let locDrag = false, locWheel = 0;
+  locPad.style.height = '0px';
+  const y = scrollY + hold.getBoundingClientRect().top - top;
+  // too short: the block reaches down to where the window's bottom edge will be. Measured from the block's own top,
+  // not from the page's length: hidden pop-ups hang past the page's end and make the page look longer than its flow
+  if (y + innerHeight > document.documentElement.scrollHeight)
+    locPad.style.height = Math.ceil(y + innerHeight - scrollY - locPad.getBoundingClientRect().top) + 'px';
+  scrollTo({ top: y, behavior: 'instant' });
+  locHeld = { el: hold, top, seen: hold.getBoundingClientRect().top }; };
+addEventListener('scroll', () => { const h = locPad.offsetHeight; if (!h) return;
+  const below = Math.floor(document.documentElement.scrollHeight - scrollY - innerHeight);   // page under the window's bottom edge
+  if (below > 0) locPad.style.height = Math.max(0, h - below) + 'px'; }, { passive: true });
+document.addEventListener('click', e => { const b = e.target.closest('.rno[data-loc]'); if (b) locShow(+b.dataset.loc, b.closest('.rnos')); });
+let locDrag = null, locWheel = 0;                // locDrag: the strip a drag began on
 // A drag must start on the strip; after that the pointer may leave it, and the round nearest to it shows (author,
 // 2026-11-14: "allow out of bound dragging since it requires in-area dragging to initiate anyway"). A mouse press on
 // the strip selects no text on the way
-document.addEventListener('pointerdown', e => { locDrag = !!e.target.closest('.statgroup.loc .rnos');
+document.addEventListener('pointerdown', e => { locDrag = e.target.closest('.statgroup.loc .rnos');
   if (locDrag && e.pointerType === 'mouse') e.preventDefault(); });
 document.addEventListener('pointermove', e => { if (!locDrag) return;
   let best = null, d = Infinity;
-  document.querySelectorAll('.statgroup.loc .rno[data-loc]').forEach(b => { const r = b.getBoundingClientRect(),
+  // the rounds of the strip the drag began on: that strip is the one held in place
+  (locDrag.isConnected ? locDrag : document).querySelectorAll('.statgroup.loc .rno[data-loc]').forEach(b => { const r = b.getBoundingClientRect(),
     q = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
     if (q < d) { d = q; best = b; } });
-  if (best) locShow(+best.dataset.loc); });
-['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { locDrag = false; }));
-document.addEventListener('wheel', e => { if (!e.target.closest || !e.target.closest('.statgroup.loc .rnos')) return;
+  if (best) locShow(+best.dataset.loc, locDrag); });
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { locDrag = null; }));
+document.addEventListener('wheel', e => { const strip = e.target.closest && e.target.closest('.statgroup.loc .rnos'); if (!strip) return;
   e.preventDefault();                              // over the strip the wheel turns rounds, not the page
   locWheel += e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 100 : 1);
   const steps = Math.trunc(locWheel / 100); if (!steps) return;
@@ -703,7 +739,7 @@ document.addEventListener('wheel', e => { if (!e.target.closest || !e.target.clo
   // both boxes carry a strip, so the same round appears twice: one list of rounds, in order
   const all = [...new Set([...document.querySelectorAll('.statgroup.loc .rno[data-loc]')].map(b => +b.dataset.loc))], next = D.locating_pred.kl.next;
   const i = Math.max(0, Math.min(all.length - 1, all.indexOf(locNo || next) + steps));
-  locShow(all[i]); }, { passive: false });
+  locShow(all[i], strip); }, { passive: false });
 document.getElementById('bars').innerHTML =
   // titles in the page's codes (author, 2026-10-19): the ★ in its rarity colour, the pool in its pool colour
   group('SHOP PREDICTION <i>·</i> <span class="s6">6★</span> <span class="p-std">STANDARD</span>', D.candidates.standard6) +
@@ -963,7 +999,12 @@ swapLand();
     if (i < 0 || !chips[j]) { if (e.key === 'Enter' && e.target.closest('.no.rp')) { e.target.classList.contains('on') ? end() : go(e.target.textContent.trim(), true); } return; }
     e.preventDefault(); go(chips[j].textContent.trim(), true); chips[j].focus({ preventScroll: true }); });
   addEventListener('resize', () => { if (win.classList.contains('on')) place(); });
+  // `now` is the bars as the page opened them, with the Locating boxes on the round being guessed. Those two boxes are
+  // built again for the round the reader had chosen, so a replay leaves that round where it was (author, 2026-12-01:
+  // "all three approved", option B of the replay picture). Before, the boxes jumped back to the guessed round while
+  // the page still held the chosen one, and that round's number did nothing until another was clicked
   const end = () => { bars.classList.remove('replay'); bars.innerHTML = now; document.body.style.minHeight = '';
+    bars.querySelectorAll('.statgroup.loc').forEach(g => { g.outerHTML = locPred(D.locating_pred, +g.dataset.star); });
     rp.classList.remove('on'); win.classList.remove('on'); document.body.classList.remove('replaying'); hist.style.visibility = ''; sw.style.transform = '';
     document.querySelectorAll('.hist .no.on').forEach(x => x.classList.remove('on')); };
   document.getElementById('rp-now').addEventListener('click', end);
