@@ -83,6 +83,17 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
 .product .tag span:first-child { background: var(--pool); color: #121212; }
 .product .foot { background: linear-gradient(90deg, var(--pool) 0%, var(--pool-bg) 100%); color: #121212; }
 .product .foot b { color: #fff; }
+/* The small labels in Google Sans, at the sizes the author picked on the font comparison (2026-12-05, after
+   "fonts too hard to read"): the store line 24px, the banner tag and the state chip 16px, the dates on the bar
+   16px, ALSO ON 16px, a section kicker 14px. Google Sans has 400 and 700, so the 600 above renders as 700,
+   which is what the comparison showed. The 18px HISTORY kicker (.kicker.big) takes the family too and keeps its
+   own 18px (author, 2026-12-05: "Yes, change it"). */
+.product .foot span { font-family: 'Google Sans', sans-serif; font-size: 24px; }
+.product .foot b { font-family: 'Google Sans', sans-serif; font-size: 16px; }
+.product .tag span { font-family: 'Google Sans', sans-serif; font-size: 16px; }
+.also .kicker { font-family: 'Google Sans', sans-serif; font-size: 16px; }
+.cols .kicker { font-family: 'Google Sans', sans-serif; }
+.cols .kicker:not(.big) { font-size: 14px; }
 /* a minimal frame in each banner type's accent (author, 2026-10-19), all four sides (the U frame, open at the top,
    is the commit before): 1 px, drawn inside, so nothing moves */
 .product::after { content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -202,10 +213,12 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
 .statgroup.ker .fill.top { background: #66afca; }
 .statgroup.ker .lk.Likely { background: #22303a; color: #66afca; }
 .statgroup.ker .lk.Lower { background: #202124; color: #9cc6d8; }
-.stat .num { position: relative; display: flex; gap: 6px; align-items: baseline; font: 20px/1 var(--display);
+/* the number and its unit touch: 337d, not 337 d (author, 2026-12-05); the chip after it keeps its own gap */
+.stat .num { position: relative; display: flex; gap: 0; align-items: baseline; font: 20px/1 var(--display);
              font-variant-numeric: tabular-nums; cursor: help; outline: none; }
 .stat .num b { font-weight: 400; min-width: 2.1em; text-align: right; }
 .stat .num small { font: 11px var(--sans); color: var(--grey); }
+.stat .num .lk { margin-left: 6px; }
 .lk { display: inline-block; padding: 2px 7px; font: 600 11px/1.3 var(--label); letter-spacing: .08em; }
 .lk.Likely { background: var(--gold-bg); color: var(--gold); }
 .lk.Lower { background: #313236; color: #d3c8a9; }
@@ -563,7 +576,7 @@ const TK = D.candidates.to_kernel, KP = D.candidates.kernel_pool_6;
 // leaving Standard: who CN has moved and EN has not yet; with none, the box says so (author, 2026-10-30: "show 'none
 // announced'", "en too")
 document.getElementById('facts').innerHTML =
-  `<div class="kicker" style="margin-bottom:10px">// LEAVING STANDARD NEXT <i>·</i> FOR KERNEL</div>` +
+  `<div class="kicker" style="margin-bottom:10px">// MOVING TO KERNEL</div>` +   // author, 2026-12-05
   (TK.length ? fact('ALREADY ON CN', `${pics(TK.map(r => ({avatar: AV(r.id), name: r.name})), 34)}<span class="big">${TK.map(r => esc(r.name)).join(' · ')}</span>`, 1)
     : fact('NEXT', `<span style="color:var(--grey);font-size:13px">none announced</span>`, 1, 'fk')) +
   `<div class="kicker" style="margin:26px 0 10px">// NEXT NEW IN THE STORE</div>` +

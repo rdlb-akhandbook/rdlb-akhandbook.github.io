@@ -64,6 +64,17 @@ a { color: inherit; }
 .product .tag span:first-child { background: var(--pool); color: #121212; }
 .product .foot { background: linear-gradient(90deg, var(--pool) 0%, var(--pool-bg) 100%); color: #121212; }
 .product .foot b { color: #fff; font-weight: 600; }
+/* The small labels in Google Sans, at the sizes the author picked on the font comparison (2026-12-05, after
+   "fonts too hard to read"): the store line 24px, the banner tag and the state chip 16px, the dates on the bar
+   16px, ALSO ON 16px, a section kicker 14px. Google Sans has 400 and 700, so the 600 above renders as 700,
+   which is what the comparison showed. The 18px HISTORY kicker (.kicker.big) takes the family too and keeps its
+   own 18px (author, 2026-12-05: "Yes, change it"). */
+.product .foot span { font-family: 'Google Sans', sans-serif; font-size: 24px; }
+.product .foot b { font-family: 'Google Sans', sans-serif; font-size: 16px; }
+.product .tag span { font-family: 'Google Sans', sans-serif; font-size: 16px; }
+.also .kicker { font-family: 'Google Sans', sans-serif; font-size: 16px; }
+.cols .kicker { font-family: 'Google Sans', sans-serif; }
+.cols .kicker:not(.big) { font-size: 14px; }
 .product::after { content: ''; position: absolute; inset: 0; pointer-events: none;
                   border: .5px solid color-mix(in srgb, var(--pool) 45%, transparent); }
 .product.kl .grid6 { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 14px 0; }
@@ -216,10 +227,12 @@ span.av { background: repeating-linear-gradient(135deg, #313236 0 6px, #202124 6
 .statgroup.std .fill.top { background: #d9b866; }
 .statgroup.ker .fill { background: #356c83; }
 .statgroup.ker .fill.top { background: #66afca; }
-.stat .num { position: relative; display: flex; gap: 6px; align-items: baseline; font: 20px/1 var(--display);
+/* the number and its unit touch: 337d, not 337 d (author, 2026-12-05); the chip after it keeps its own gap */
+.stat .num { position: relative; display: flex; gap: 0; align-items: baseline; font: 20px/1 var(--display);
              font-variant-numeric: tabular-nums; cursor: help; outline: none; }
 .stat .num b { font-weight: 400; min-width: 2.1em; text-align: right; }
 .stat .num small { font: 11px var(--sans); color: var(--grey); }
+.stat .num .lk { margin-left: 6px; }
 .statgroup + .statgroup { margin-top: 30px; }
 .statgroup > .kicker { font-size: 18px; letter-spacing: .06em; margin-bottom: 4px; }
 .statgroup.std > .kicker, .statgroup.std > .kicker i { color: #d9b866; }
@@ -543,7 +556,7 @@ const d6 = (D.debuts || {}).six?.[0], d5 = (D.debuts || {}).five?.[0];
 const TK = D.to_kernel || [];
 const pics = (list, size) => `<span class="pics">${list.map(o => img({...o, avatar: AV(o.id)}, `width:${size}px;height:${size}px`)).join('')}</span>`;
 document.getElementById('facts').innerHTML =
-  `<div class="kicker" style="margin-bottom:10px">// LEAVING STANDARD NEXT <i>·</i> FOR KERNEL</div>` +
+  `<div class="kicker" style="margin-bottom:10px">// MOVING TO KERNEL</div>` +   // author, 2026-12-05
   (TK.length ? fact('NEXT', `${pics(TK, 34)}<span class="big">${TK.map(r => esc(r.name)).join(' · ')}</span>`, 1, 'fk')
     : fact('NEXT', `<span style="color:var(--grey);font-size:13px">none announced</span>`, 1, 'fk')) +
   `<div class="kicker" style="margin:26px 0 10px">// NEXT NEW IN THE STORE</div>` +
