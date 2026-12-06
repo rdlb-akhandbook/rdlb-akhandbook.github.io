@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-01",
    "sec": 341,
-   "views": 70140,
+   "views": 79235,
    "pic": "https://i1.hdslb.com/bfs/archive/d46f34fa1afb9ddac0a69e009f4ad19dd61fc8fd.jpg",
    "parts": [
     {
@@ -19,7 +19,10 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "[H9-6 ft. Talulah] The highest mountain, the longest river: you have nothing to prove to anyone"
+   "en": "[H9-6 ft. Talulah] The highest mountain, the longest river: you have nothing to prove to anyone",
+   "tags": [
+    "S3"
+   ]
   },
   {
    "bvid": "BV1zdsp68EtV",
@@ -28,7 +31,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-16",
    "sec": 280,
-   "views": 43208,
+   "views": 57819,
    "pic": "https://i0.hdslb.com/bfs/archive/781498544249f17a3ea3e85029a83ec24c0abaf7.jpg",
    "parts": [
     {
@@ -38,7 +41,10 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "[TL-S-3 CM, 3 Guards] How Talulah rules the nastiest S stage"
+   "en": "[TL-S-3 CM, 3 Guards] How Talulah rules the nastiest S stage",
+   "tags": [
+    "S3"
+   ]
   }
  ]
 };

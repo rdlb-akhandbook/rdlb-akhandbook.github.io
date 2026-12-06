@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-04",
    "sec": 84,
-   "views": 117566,
+   "views": 137468,
    "pic": "https://i1.hdslb.com/bfs/archive/a3bbd2d9e43fd761762a1d9dbb673e24d8e45e10.jpg",
    "parts": [
     {
@@ -19,7 +19,10 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "A small part of Toska's power raises Wang's damage by 120%"
+   "en": "A small part of Toska's power raises Wang's damage by 120%",
+   "tags": [
+    "S3"
+   ]
   },
   {
    "bvid": "BV1UdxU6JEPx",
@@ -28,7 +31,7 @@ window.VIDEO_OP = {
    "by": "王楚钦攻略组",
    "date": "2026-11-04",
    "sec": 211,
-   "views": 107724,
+   "views": 118481,
    "pic": "https://i2.hdslb.com/bfs/archive/ed010e3eb084537a72d10c651a5cb56afab4501e.jpg",
    "parts": [
     {
@@ -38,7 +41,10 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "时隔七年半，明日方舟设计师终于做出了华法林的上位",
-   "en": "[CC 潮曦作战, special 890] Toska, the new god is here"
+   "en": "[CCB#2 潮曦作战, special 890] Toska, the new god is here",
+   "tags": [
+    "S3"
+   ]
   },
   {
    "bvid": "BV1zosp6fEuP",
@@ -47,7 +53,7 @@ window.VIDEO_OP = {
    "by": "长门Yuki__",
    "date": "2026-11-15",
    "sec": 152,
-   "views": 13000,
+   "views": 16182,
    "pic": "https://i2.hdslb.com/bfs/archive/a903d495820426bfc97152ceec1c58694d5e477d.jpg",
    "parts": [
     {
@@ -57,7 +63,10 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "突然灵感迸发，想打一个无望的小众（？）关底，但是打了一晚上的能安冻三人突袭没打过，已有大致思路，boss打过了卡在隐匿怪那一步，总之先摸个普通关，突袭明早再摸",
-   "en": "[TL-S-4, 3 ops] Exusiai the New Covenant, Lemuen, Toska"
+   "en": "[TL-S-4, 3 ops] Exusiai the New Covenant, Lemuen, Toska",
+   "tags": [
+    "S3"
+   ]
   },
   {
    "bvid": "BV1BBxD6zEEn",
@@ -66,7 +75,7 @@ window.VIDEO_OP = {
    "by": "ducksouk",
    "date": "2026-11-04",
    "sec": 106,
-   "views": 259376,
+   "views": 292363,
    "pic": "https://i1.hdslb.com/bfs/archive/70a1e7a76c946bc949ebe2ee82589e6dc18dc594.jpg",
    "parts": [
     {
@@ -76,7 +85,76 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "Endless 黄昏 needs just one healer"
+   "en": "Endless 黄昏 needs just one healer",
+   "tags": [
+    "S3"
+   ]
+  },
+  {
+   "bvid": "BV1Lh4N6rEcj",
+   "aid": 117548456677757,
+   "title": "棘冻组合=全自动大海胆！致敬传奇升值王棘刺",
+   "by": "疯狂宿主兵",
+   "date": "2026-11-03",
+   "sec": 84,
+   "views": 83877,
+   "pic": "https://i1.hdslb.com/bfs/archive/103ff519a0332de4d0791c5399ec691a97e96557.jpg",
+   "parts": [
+    {
+     "cid": 43275518194,
+     "name": "棘冻组合=全自动大海胆！致敬传奇升值王棘刺",
+     "sec": 84
+    }
+   ],
+   "desc": "依旧喝汤，毒点多的",
+   "en": "Thorns + freeze = a fully automatic sea urchin! A salute to Thorns, the legend whose stock kept rising",
+   "tags": [
+    "S2"
+   ]
+  },
+  {
+   "bvid": "BV1cnWR6DEPV",
+   "aid": 117603620095674,
+   "title": "最爽的爆发，铭记于此",
+   "by": "你灬我灬他",
+   "date": "2026-11-12",
+   "sec": 151,
+   "views": 130707,
+   "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
+   "parts": [
+    {
+     "cid": 43547102920,
+     "name": "1794488493951",
+     "sec": 151
+    }
+   ],
+   "desc": "-",
+   "en": "Blaze2, Talulah, Yu S2: the most satisfying burst, remembered here",
+   "tags": [
+    "S3"
+   ]
+  },
+  {
+   "bvid": "BV1aL4K66Eft",
+   "aid": 117547902966002,
+   "title": "【龙哥/切片】塔露拉火烧越山海",
+   "by": "阿糍acccccc",
+   "date": "2026-11-02",
+   "sec": 532,
+   "views": 115784,
+   "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
+   "parts": [
+    {
+     "cid": 43273749808,
+     "name": "【龙哥/切片】塔露拉火烧越山海",
+     "sec": 532
+    }
+   ],
+   "desc": "2026/11/2\n龙哥哥今天又鸽了主页：https://space.bilibili.com/37804608\n龙哥哥今天又鸽了直播间：https://live.bilibili.com/4283606",
+   "en": "[IS6 Beyond Mount and Sea] Talulah burns through",
+   "tags": [
+    "S3"
+   ]
   }
  ]
 };

@@ -50,6 +50,13 @@
 .clippop .chip{margin:0;font:400 15px/1 "Bebas Neue";letter-spacing:.04em;background:var(--dark-subsub);color:var(--text-body);padding:5px 8px 3px}
 .clippop .chip:hover{color:var(--text-main)}
 .clippop .chip.on{background:var(--accent-cyan);color:var(--dark-main)}
+/* AND / ONLY: both words stacked in one cell, the other hidden, so the chip keeps one size (author, 2026-12-06: "one size
+   and doesnt change its dimension across its 2 texts"); filled cyan, dark text (author, 2026-12-06: "filled cyan dark text
+   for the only/and chip") */
+.clippop .chip.ao,.clippop .chip.ao:hover{display:inline-grid;background:var(--accent-cyan);color:var(--dark-main)}
+.clippop .chip.ao > span{grid-area:1 / 1;text-align:center}
+.clippop .chip.ao > span:last-child,.clippop .chip.ao.only > span:first-child{visibility:visible}
+.clippop .chip.ao > span:first-child,.clippop .chip.ao.only > span:last-child{visibility:hidden}
 .clippop .sep{width:1px;height:16px;background:var(--line-soft);margin:0 3px}
 .clippop .pager{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);white-space:nowrap}
 .clippop .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:min-content;gap:var(--gap);position:relative;
@@ -151,7 +158,9 @@
   style.textContent = CSS;
   document.head.append(style);
 
-  const CHIPS = [['S1', 'S2', 'S3'], ['CC'], ['IS', 'IS2', 'IS3', 'IS4', 'IS5', 'IS6', 'IS7']];
+  // CC seasons (author, 2026-12-06: "file cc names (CC# and CCB#)"): one chip each, shown only where a clip has it
+  const CC_SEASONS = [...Array(13).keys()].map(n => 'CC#' + n).concat(['Pinch-Out'], [1, 2, 3, 4, 5].map(n => 'CCB#' + n));
+  const CHIPS = [['S1', 'S2', 'S3'], ['CC', ...CC_SEASONS], ['HMX'], ['IS', 'IS2', 'IS3', 'IS4', 'IS5', 'IS6', 'IS7']];
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   let shade, pop, op, kw, opener, ops = {}, terms = new Map(), live = false, liveChoice = false, liveQ = '', liveTimer;
@@ -255,17 +264,28 @@
     }
     return out;
   }
+  // [key in a title; a key ending in a digit not followed by another ([cc#1 is not [cc#12)
+  const keyIn = (k, hay) => { const i = hay.indexOf('[' + k), j = i + k.length + 1;
+    return i >= 0 && (!/[0-9]$/.test(k) || !/[0-9]/.test(hay[j] || '') || keyIn(k, hay.slice(j))); };
   function matches(clip, wanted) {
-    const hay = [clip.title, clip.en || '', ...clip.parts.map(p => p.name + ' ' + (p.en || '')), clip.desc].join(' ').toLowerCase();
+    // clip.tags: tags the author set on the report page (author, 2026-12-06: "a way to add tags"), read as [S3], [IS7]
+    const hay = [clip.title, clip.en || '', ...clip.parts.map(p => p.name + ' ' + (p.en || '')), clip.desc,
+                 ...(clip.tags || []).map(t => '[' + t)].join(' ').toLowerCase();
     // the English titles lead with the term in brackets, [IS7 N16], [CC]: "[is" finds every IS theme
-    return wanted.every(t => t.find.some(f => hay.includes(f.toLowerCase())) || (t.key || []).some(k => hay.includes('[' + k)));
+    return wanted.every(t => t.find.some(f => hay.includes(f.toLowerCase())) || (t.key || []).some(k => keyIn(k, hay)));
   }
   // only the chips that find a clip on this operator's list; an operator with no picks (LIVE only) keeps them all
   // (author, 2026-11-03: "should also only shows available tags")
+  // op.chips: chips the author keeps on an operator with no clip for them yet, for the Bilibili search (picks file
+  // "chips"; author, 2026-12-06: "S1 for talulah")
   function chipGroups() {
-    if (!op.clips.length) return CHIPS;
-    return CHIPS.map(g => g.filter(c => op.clips.some(cl => matches(cl, read(c))))).filter(g => g.length);
+    if (!op.clips.length) return CHIPS.map(g => g.filter(c => !CC_SEASONS.includes(c)));
+    return CHIPS.map(g => g.filter(c => (op.chips || []).includes(c) || op.clips.some(cl => matches(cl, read(c))))).filter(g => g.length);
   }
+  // AND / ONLY (author, 2026-12-06: "AND / ONLY chip alternate upon click (default to ONLY)", "it limits how selecting
+  // tags behave (skill | IS each)", "one size"): ONLY keeps one chip of a group on (S1 or S2, IS3 or IS5), AND lets them add up
+  let only = true;
+  const groupOf = c => CHIPS.findIndex(g => g.includes(c));
   function searchUrl(wanted) {
     const q = [kw.base, op.cn, ...wanted.map(t => t.q).filter(q => q !== op.cn)].join(' ');
     return {q, url: 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(q)};
@@ -275,13 +295,14 @@
     pop.innerHTML = `
       <div class="top"><h2>${esc(op.en)}</h2><span class="cn">${esc(op.cn)}</span>
         <div class="tabs" id="ctabs"><button data-t="clips">Clips</button><button data-t="aids">Aids</button></div>
-        <div class="mode"><button data-m="baked" class="on">Baked</button><button data-m="live">Live</button></div>
+        <div class="mode"><button data-m="baked" class="on">Baked</button><button data-m="live">Bilibili</button></div>
         <div class="tabs amode" id="camode"><button data-a="single">Single</button><button data-a="pair">Pairs</button></div><button class="x" id="cclose" aria-label="ปิด">×</button></div>
       <div class="bar">
         <input id="cfind" type="search" placeholder="S3, CC, IS6, Surtr…" aria-label="ค้นหาคลิป" autocomplete="off" spellcheck="false">
         <a class="q" id="cq" target="_blank" rel="noopener"><span></span><b>ค้นต่อบน Bilibili ↗</b></a>
       </div>
       <div class="chips" id="cchips">
+        <button class="chip ao${only ? ' only' : ''}" data-ao="1" title="ONLY: one tag of a group at a time · AND: tags add up"><span>ONLY</span><span>AND</span></button><i class="sep"></i>
         ${chipGroups().map(g => g.map(c => `<button class="chip" data-c="${c}">${c}</button>`).join('')).join('<i class="sep"></i>')}
         <div class="pager"><span id="cpn"></span></div>
       </div>
@@ -334,11 +355,25 @@
       const on = e.deltaY > 0; if (on !== live) { liveChoice = on; setMode(on); } }, {passive: false});
     setMode(liveChoice || !op.clips.length);
     $('#cchips').addEventListener('click', e => {
+      const box = $('#cfind');
+      let words = box.value.split(/[\s,]+/).filter(Boolean);
+      // a typed word's chip group, -1 for any other word
+      const gw = w => groupOf(CHIPS.flat().find(c => c.toLowerCase() === w.toLowerCase()));
+      const ao = e.target.closest('[data-ao]');
+      if (ao) {
+        only = !only;
+        ao.classList.toggle('only', only);
+        // to ONLY: each group keeps its last chip on
+        if (only) words = words.filter((w, i) => gw(w) < 0 || !words.slice(i + 1).some(v => gw(v) === gw(w)));
+        box.value = words.join(' ');
+        draw(true);
+        return;
+      }
       const c = e.target.dataset.c;
       if (!c) return;
-      const box = $('#cfind'), words = box.value.split(/[\s,]+/).filter(Boolean);
       const at = words.findIndex(w => w.toLowerCase() === c.toLowerCase());
-      if (at < 0) words.push(c); else words.splice(at, 1);
+      if (at >= 0) words.splice(at, 1);
+      else { if (only) words = words.filter(w => gw(w) !== groupOf(c)); words.push(c); }
       box.value = words.join(' ');
       draw(true);
     });
@@ -351,14 +386,14 @@
     $('#cq span').textContent = q;
     $('#cq').href = url;
     const lower = text.toLowerCase().split(/[\s,]+/);
-    pop.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', lower.includes(c.dataset.c.toLowerCase())));
+    pop.querySelectorAll('.chip[data-c]').forEach(c => c.classList.toggle('on', lower.includes(c.dataset.c.toLowerCase())));
     $('#cpn').textContent = list.length + (list.length === 1 ? ' clip' : ' clips');
     const grid = $('#cgrid');
     grid.innerHTML = list.map(c => `
-      <a class="t" href="https://www.bilibili.com/video/${c.bvid}/" target="_blank" rel="noopener">
-        <div class="pic"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(c.pic)}@336w_210h_1c.webp"><span class="v">${EYE}${views(c.views)}</span><span class="d">${clock(c.sec)}</span></div>
+      <a class="t" href="${c.yt ? 'https://www.youtube.com/watch?v=' + c.yt : `https://www.bilibili.com/video/${c.bvid}/`}" target="_blank" rel="noopener">
+        <div class="pic"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(c.pic)}${c.yt ? '' : '@336w_210h_1c.webp'}">${c.views != null ? `<span class="v">${EYE}${views(c.views)}</span>` : ''}${c.sec ? `<span class="d">${clock(c.sec)}</span>` : ''}</div>
         <div class="n" title="${esc(c.title)}">${esc(c.en || c.title)}</div>
-        <div class="by">${esc(c.by)} · ${day(c.date)}</div>
+        <div class="by">${c.yt ? 'YouTube · ' : ''}${esc(c.by)}${c.date ? ' · ' + day(c.date) : ''}</div>
       </a>`).join('') || `<div class="none"><span>ลิสต์นี้ยังไม่มีคลิปตรงคำค้น</span><a href="${esc(url)}" target="_blank" rel="noopener">ค้น “${esc(q)}” บน Bilibili ↗</a></div>`;
     grid.scrollTop = 0;
     fit();

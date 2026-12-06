@@ -69,6 +69,214 @@ window.VIDEO_KEYWORDS = {
   },
   {
    "key": [
+    "cc#0"
+   ],
+   "q": "荒芜行动",
+   "find": [
+    "荒芜行动",
+    "operation barrenland"
+   ]
+  },
+  {
+   "key": [
+    "cc#1"
+   ],
+   "q": "黄铁行动",
+   "find": [
+    "黄铁行动",
+    "operation pyrite"
+   ]
+  },
+  {
+   "key": [
+    "cc#2"
+   ],
+   "q": "利刃行动",
+   "find": [
+    "利刃行动",
+    "operation blade"
+   ]
+  },
+  {
+   "key": [
+    "cc#3"
+   ],
+   "q": "燃灰行动",
+   "find": [
+    "燃灰行动",
+    "operation cinder"
+   ]
+  },
+  {
+   "key": [
+    "cc#4"
+   ],
+   "q": "铅封行动",
+   "find": [
+    "铅封行动",
+    "operation lead seal"
+   ]
+  },
+  {
+   "key": [
+    "cc#5"
+   ],
+   "q": "光谱行动",
+   "find": [
+    "光谱行动",
+    "operation spectrum"
+   ]
+  },
+  {
+   "key": [
+    "cc#6"
+   ],
+   "q": "蛮鳞行动",
+   "find": [
+    "蛮鳞行动",
+    "operation wild scales"
+   ]
+  },
+  {
+   "key": [
+    "cc#7"
+   ],
+   "q": "松烟行动",
+   "find": [
+    "松烟行动",
+    "operation pine soot"
+   ]
+  },
+  {
+   "key": [
+    "cc#8"
+   ],
+   "q": "寻昼行动",
+   "find": [
+    "寻昼行动",
+    "operation dawnseeker"
+   ]
+  },
+  {
+   "key": [
+    "cc#9"
+   ],
+   "q": "渊默行动",
+   "find": [
+    "渊默行动",
+    "operation deepness"
+   ]
+  },
+  {
+   "key": [
+    "cc#10"
+   ],
+   "q": "尘环行动",
+   "find": [
+    "尘环行动",
+    "operation ashring"
+   ]
+  },
+  {
+   "key": [
+    "cc#11"
+   ],
+   "q": "赝波行动",
+   "find": [
+    "赝波行动",
+    "operation fake waves"
+   ]
+  },
+  {
+   "key": [
+    "cc#12"
+   ],
+   "q": "起源行动",
+   "find": [
+    "起源行动",
+    "operation base point"
+   ]
+  },
+  {
+   "key": [
+    "pinch-out"
+   ],
+   "q": "尖灭测试作战",
+   "find": [
+    "尖灭测试作战",
+    "尖灭",
+    "pinch out",
+    "operation pinch-out"
+   ]
+  },
+  {
+   "key": [
+    "ccb#1"
+   ],
+   "q": "浊燃作战",
+   "find": [
+    "浊燃作战",
+    "浊燃",
+    "operation pyrolysis"
+   ]
+  },
+  {
+   "key": [
+    "ccb#2"
+   ],
+   "q": "潮曦作战",
+   "find": [
+    "潮曦作战",
+    "潮曦",
+    "operation underdawn"
+   ]
+  },
+  {
+   "key": [
+    "ccb#3"
+   ],
+   "q": "净罪作战",
+   "find": [
+    "净罪作战",
+    "净罪",
+    "operation extinguished sins"
+   ]
+  },
+  {
+   "key": [
+    "ccb#4"
+   ],
+   "q": "弧光作战",
+   "find": [
+    "弧光作战",
+    "operation arclight"
+   ]
+  },
+  {
+   "key": [
+    "ccb#5"
+   ],
+   "q": "涤墨作战",
+   "find": [
+    "涤墨作战",
+    "涤墨",
+    "operation obliteration"
+   ]
+  },
+  {
+   "key": [
+    "hmx",
+    "holo",
+    "holographic"
+   ],
+   "q": "全息作战矩阵",
+   "find": [
+    "全息",
+    "holographic"
+   ]
+  },
+  {
+   "key": [
     "is",
     "rogue"
    ],
@@ -148,33 +356,90 @@ window.VIDEO_KEYWORDS = {
   }
  ],
  "baked": [
+  "amiya3",
+  "angelina the mellow wish",
   "ascalon",
+  "bibeak",
+  "bison",
+  "blacknight",
   "blaze the igniting spark",
+  "blue poison",
+  "cantabile",
   "cardigan",
+  "catherine",
+  "ch'en the dawnstreak",
+  "chestnut",
+  "chiave",
   "clementia",
+  "closure",
+  "contrail",
+  "crownslayer",
+  "cuora",
+  "exusiai",
   "exusiai the new covenant",
+  "eyjafjalla the hvít aska",
+  "frostleaf",
+  "gnosis",
   "gravel",
+  "gummy",
   "haruka",
+  "hoshiguma the breacher",
+  "ines",
+  "kafka",
   "kal'tsit esperanta",
+  "kirin r yato",
   "lancet-2",
+  "lappland the decadenza",
   "leizi the thunderbringer",
   "lemuen",
+  "liskarm",
+  "logos",
   "makoto yuki",
+  "mechanist",
+  "mizuki",
+  "mon3tr",
+  "morpheus",
+  "myrtle",
+  "młynar",
   "nearl",
   "necrass",
+  "nine-colored deer",
   "noir corne",
   "pramanix the prerita",
+  "ptilopsis",
   "quartz",
+  "raidian",
   "rangers",
+  "ray",
+  "record keeper",
+  "reed the flame shadow",
+  "shamare",
+  "shu",
   "silverash",
   "silverash the reignfrost",
+  "skadi the corrupting heart",
+  "snegurochka",
+  "specter",
+  "stainless",
   "surtr",
+  "sussurro",
   "talulah",
+  "texas",
+  "thorns",
+  "thorns the lodestar",
+  "tin man",
+  "titi",
   "toska",
   "tragodia",
+  "ukusik",
+  "violet mizutsune orchid",
+  "waai fu",
   "wang",
   "warfarin",
-  "yu"
+  "yato",
+  "yu",
+  "yukari takeba",
+  "zima"
  ],
  "ops": {
   "'justice knight'": "正义骑士号",
@@ -183,6 +448,7 @@ window.VIDEO_KEYWORDS = {
   "absinthe": "苦艾",
   "aciddrop": "酸糖",
   "adnachiel": "安德切尔",
+  "aigis": "埃癸斯",
   "akafuyu": "赤冬",
   "akkord": "协律",
   "alanna": "阿兰娜",
@@ -190,6 +456,8 @@ window.VIDEO_KEYWORDS = {
   "almond": "杏仁",
   "ambriel": "安比尔",
   "amiya": "阿米娅",
+  "amiya2": "近卫阿米娅",
+  "amiya3": "医疗阿米娅",
   "andreana": "安哲拉",
   "angelina": "安洁莉娜",
   "angelina the mellow wish": "予愿安洁莉娜",
@@ -233,6 +501,7 @@ window.VIDEO_KEYWORDS = {
   "bryophyta": "苍苔",
   "bubble": "泡泡",
   "cairn": "响石",
+  "caleido": "镜匠",
   "cantabile": "晓歌",
   "caper": "跃跃",
   "cardigan": "卡缇",
@@ -268,6 +537,7 @@ window.VIDEO_KEYWORDS = {
   "cutter": "刻刀",
   "czerny": "车尔尼",
   "dagda": "达格达",
+  "de toledo": "德·托莱多",
   "deepcolor": "深海色",
   "degenbrecher": "锏",
   "delphine": "戴菲恩",
@@ -340,6 +610,7 @@ window.VIDEO_KEYWORDS = {
   "highmore": "海沫",
   "ho'olheyak": "霍尔海雅",
   "hoederer": "赫德雷",
+  "homebound": "旅骨",
   "honeyberry": "蜜莓",
   "horn": "号角",
   "hoshiguma": "星熊",
@@ -355,6 +626,7 @@ window.VIDEO_KEYWORDS = {
   "irene": "艾丽妮",
   "iris": "爱丽丝",
   "istina": "真理",
+  "jacinta": "嘉辛塔",
   "jackie": "杰克",
   "jaye": "孑",
   "jessica": "杰西卡",
@@ -370,6 +642,7 @@ window.VIDEO_KEYWORDS = {
   "kirara": "绮良",
   "kirin r yato": "麒麟R夜刀",
   "kjera": "耶拉",
+  "koromaru": "虎狼丸",
   "kroos": "克洛丝",
   "kroos the keen glint": "寒芒克洛丝",
   "la pluma": "羽毛笔",
@@ -420,6 +693,7 @@ window.VIDEO_KEYWORDS = {
   "mizuki": "水月",
   "mon3tr": "Mon3tr",
   "morgan": "摩根",
+  "morpheus": "莫菲丝",
   "mostima": "莫斯提马",
   "mountain": "山",
   "mousse": "慕斯",
@@ -445,11 +719,13 @@ window.VIDEO_KEYWORDS = {
   "nyamu yūtenji": "祐天寺若麦",
   "nymph": "妮芙",
   "odda": "奥达",
+  "olga": "奥尔佳",
   "orchid": "梓兰",
   "pallas": "帕拉斯",
   "paprika": "明椒",
   "papyrus": "莎草",
   "passenger": "异客",
+  "pedro": "佩德洛",
   "penance": "斥罪",
   "pepe": "佩佩",
   "perfumer": "调香师",
@@ -495,6 +771,7 @@ window.VIDEO_KEYWORDS = {
   "reserve operator - specialist": "预备干员-特种",
   "reserve operator - supporter": "预备干员-辅助",
   "reserve operator - vanguard": "预备干员-先锋",
+  "rhodes island recon": "罗德岛隐秘队",
   "ripresa": "复奏",
   "roberta": "罗比菈塔",
   "robin": "罗宾",
@@ -562,6 +839,7 @@ window.VIDEO_KEYWORDS = {
   "thorns the lodestar": "引星棘刺",
   "thrm-ex": "THRM-EX",
   "thumpy": "珊比",
+  "timeslot": "时隙",
   "tin man": "锡人",
   "tippi": "蒂比",
   "titi": "缇缇",
@@ -616,8 +894,10 @@ window.VIDEO_KEYWORDS = {
   "xingzhu": "行箸",
   "yato": "夜刀",
   "yu": "余",
+  "yukari takeba": "岳羽由加莉",
   "zima": "凛冬",
   "zima the raging tide": "怒潮凛冬",
+  "zinogre s catapult": "雷狼龙S空爆",
   "zuo le": "左乐"
  }
 };

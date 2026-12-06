@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "有精二就能杀攻略组",
    "date": "2026-11-15",
    "sec": 319,
-   "views": 21827,
+   "views": 26688,
    "pic": "https://i1.hdslb.com/bfs/archive/dd024550d8783ce783c96b44768216a3d9199f12.jpg",
    "parts": [
     {

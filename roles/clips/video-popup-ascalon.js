@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "JOKER-老J",
    "date": "2026-11-02",
    "sec": 383,
-   "views": 236159,
+   "views": 274505,
    "pic": "https://i2.hdslb.com/bfs/archive/8322eb12629a48aeafdad6578da97b86937d407a.jpg",
    "parts": [
     {
@@ -19,7 +19,10 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "账号：蛋蛋\n关注我\n帮组员做广告：\n某鱼搜索镜头代肝铺 里面有的是星海系 如果你觉得明日方舟新关卡很傻福不想亲自动手 那大大方方往里进 每天都有蓟县高手接单",
-   "en": "[H7-18 Lv25, 3 ops] How wild must the damage be to end Wang's monopoly"
+   "en": "[H7-18 Lv25, 3 ops] How wild must the damage be to end Wang's monopoly",
+   "tags": [
+    "S2"
+   ]
   }
  ]
 };
