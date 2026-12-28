@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "淬火成锋",
    "date": "2026-11-04",
    "sec": 295,
-   "views": 6947,
+   "views": 6951,
    "pic": "https://i0.hdslb.com/bfs/archive/29c38ea7a3fe56950f8ea356aee87cc541bf47a5.jpg",
    "parts": [
     {
@@ -19,7 +19,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "攻略：氵氵\n后期：🐊\n封面：soyo\n叠甲：标题系后期个人行为，与平台无关",
-   "en": "[H5-1, 3 Guards] Talulah: don't stop the other anti-air Guard, blow it up",
+   "en": "[HMX 5-1, 3 Guards] Talulah: don't stop the other anti-air Guard, blow it up",
    "tags": [
     "S3"
    ]
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "阿糍acccccc",
    "date": "2026-11-02",
    "sec": 532,
-   "views": 115786,
+   "views": 115915,
    "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "_旭光__",
    "date": "2026-11-02",
    "sec": 326,
-   "views": 19871,
+   "views": 19896,
    "pic": "https://i0.hdslb.com/bfs/archive/e3d48ee56a52a2b9123e8722c63abad49b553ec0.jpg",
    "parts": [
     {
@@ -75,7 +75,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-01",
    "sec": 164,
-   "views": 1414001,
+   "views": 1414475,
    "pic": "https://i2.hdslb.com/bfs/archive/39f7c05d80378c53bdbcf9d82168fb0052177070.jpg",
    "parts": [
     {
@@ -97,7 +97,7 @@ window.VIDEO_OP = {
    "by": "维云斯",
    "date": "2026-11-01",
    "sec": 566,
-   "views": 385691,
+   "views": 386053,
    "pic": "https://i1.hdslb.com/bfs/archive/9bf4abbe23d9f215c0d00b06166be18e36580b51.jpg",
    "parts": [
     {
@@ -119,7 +119,7 @@ window.VIDEO_OP = {
    "by": "escncs",
    "date": "2026-11-29",
    "sec": 401,
-   "views": 3662,
+   "views": 3906,
    "pic": "https://i0.hdslb.com/bfs/archive/626b0aab6d3ca5a2efcc72dedfd1647c0117d073.jpg",
    "parts": [
     {

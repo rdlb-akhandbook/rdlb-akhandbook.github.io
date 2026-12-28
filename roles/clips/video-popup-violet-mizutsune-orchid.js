@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130715,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "阿糍acccccc",
    "date": "2026-11-02",
    "sec": 532,
-   "views": 115786,
+   "views": 115915,
    "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
    "parts": [
     {

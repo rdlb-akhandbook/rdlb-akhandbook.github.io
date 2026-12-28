@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "能天使Project",
    "date": "2026-11-25",
    "sec": 214,
-   "views": 4692,
+   "views": 4776,
    "pic": "https://i0.hdslb.com/bfs/archive/957ea6980099f97eb9ce954046c7db88e47e9958.jpg",
    "parts": [
     {

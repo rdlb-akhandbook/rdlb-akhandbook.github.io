@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-04",
    "sec": 84,
-   "views": 137468,
+   "views": 137621,
    "pic": "https://i1.hdslb.com/bfs/archive/a3bbd2d9e43fd761762a1d9dbb673e24d8e45e10.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "王楚钦攻略组",
    "date": "2026-11-04",
    "sec": 211,
-   "views": 118481,
+   "views": 118624,
    "pic": "https://i2.hdslb.com/bfs/archive/ed010e3eb084537a72d10c651a5cb56afab4501e.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "长门Yuki__",
    "date": "2026-11-15",
    "sec": 152,
-   "views": 16182,
+   "views": 16189,
    "pic": "https://i2.hdslb.com/bfs/archive/a903d495820426bfc97152ceec1c58694d5e477d.jpg",
    "parts": [
     {
@@ -75,7 +75,7 @@ window.VIDEO_OP = {
    "by": "ducksouk",
    "date": "2026-11-04",
    "sec": 106,
-   "views": 292363,
+   "views": 292682,
    "pic": "https://i1.hdslb.com/bfs/archive/70a1e7a76c946bc949ebe2ee82589e6dc18dc594.jpg",
    "parts": [
     {
@@ -97,7 +97,7 @@ window.VIDEO_OP = {
    "by": "疯狂宿主兵",
    "date": "2026-11-03",
    "sec": 84,
-   "views": 83877,
+   "views": 84402,
    "pic": "https://i1.hdslb.com/bfs/archive/103ff519a0332de4d0791c5399ec691a97e96557.jpg",
    "parts": [
     {
@@ -119,7 +119,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130707,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -141,7 +141,7 @@ window.VIDEO_OP = {
    "by": "阿糍acccccc",
    "date": "2026-11-02",
    "sec": 532,
-   "views": 115784,
+   "views": 115915,
    "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
    "parts": [
     {

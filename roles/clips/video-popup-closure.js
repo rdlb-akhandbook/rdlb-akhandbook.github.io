@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130715,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "王楚钦攻略组",
    "date": "2026-11-04",
    "sec": 211,
-   "views": 118486,
+   "views": 118624,
    "pic": "https://i2.hdslb.com/bfs/archive/ed010e3eb084537a72d10c651a5cb56afab4501e.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "维云斯",
    "date": "2026-11-01",
    "sec": 566,
-   "views": 385691,
+   "views": 386053,
    "pic": "https://i1.hdslb.com/bfs/archive/9bf4abbe23d9f215c0d00b06166be18e36580b51.jpg",
    "parts": [
     {

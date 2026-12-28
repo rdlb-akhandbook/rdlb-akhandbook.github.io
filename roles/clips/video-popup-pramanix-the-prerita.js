@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "长寿攻略组",
    "date": "2026-10-13",
    "sec": 364,
-   "views": 281409,
+   "views": 282462,
    "pic": "https://i2.hdslb.com/bfs/archive/8f6e77eacd70401d3450b766d591cfabdc8532c3.jpg",
    "parts": [
     {
@@ -19,7 +19,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "思路构筑：望厨亲（磷叶石）\n最终攻略：A/\n思路优化：A/，小鸟游六花，汐见萤，绪山真寻，和泉千晶\n参与攻略：璀璨星空，Cd_Sr\n童男童女：91黑先生&糖心呱小妹\n后期：泽海奏多\n美工：玻璃鼎\n账号：阿汁，虚雷末，zzz，南霜，茶玖",
-   "en": "[H7-18 Lv25, 3 ops, first clear] My mom Clementia",
+   "en": "[HMX 7-18 R25, 3 ops, first clear] My mom Clementia",
    "tags": [
     "S3"
    ]
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130708,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-01",
    "sec": 164,
-   "views": 1413992,
+   "views": 1414475,
    "pic": "https://i2.hdslb.com/bfs/archive/39f7c05d80378c53bdbcf9d82168fb0052177070.jpg",
    "parts": [
     {

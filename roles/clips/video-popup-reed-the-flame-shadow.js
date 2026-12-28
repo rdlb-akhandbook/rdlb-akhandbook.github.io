@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-04",
    "sec": 84,
-   "views": 137469,
+   "views": 137621,
    "pic": "https://i1.hdslb.com/bfs/archive/a3bbd2d9e43fd761762a1d9dbb673e24d8e45e10.jpg",
    "parts": [
     {

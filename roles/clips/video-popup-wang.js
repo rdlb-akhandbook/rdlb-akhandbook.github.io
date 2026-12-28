@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "Kelin__",
    "date": "2026-11-16",
    "sec": 604,
-   "views": 68608,
+   "views": 69010,
    "pic": "https://i1.hdslb.com/bfs/archive/11ea9b97bc240b317c0c48049468e5129df95ede.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "欲扬--",
    "date": "2026-11-15",
    "sec": 343,
-   "views": 105795,
+   "views": 105804,
    "pic": "https://i0.hdslb.com/bfs/archive/222b40ce51d66e88ad1e2f06ae55b6530d348d59.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "魑夔",
    "date": "2026-11-16",
    "sec": 271,
-   "views": 29575,
+   "views": 29604,
    "pic": "https://i0.hdslb.com/bfs/archive/428ed80d1db700086df3158fd03d8f0216358265.jpg",
    "parts": [
     {
@@ -75,7 +75,7 @@ window.VIDEO_OP = {
    "by": "Mujica攻略组",
    "date": "2026-11-15",
    "sec": 306,
-   "views": 18327,
+   "views": 18394,
    "pic": "https://i0.hdslb.com/bfs/archive/7c41abfdd2a69d8dffda163c24c4ff09bc17a219.jpg",
    "parts": [
     {
@@ -85,7 +85,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "思路构筑：若佑姆睦麦 \n思路优化：若佑姆睦麦 长夜子时终 撒噶撒 \n道中：若佑姆睦麦 长夜子时终 撒噶撒 阿小鲲 矩方 \n账号：京 拉勾拉拉勾 \n剪辑：大芭菲\n封面：Vivols\n\n今天是Mujica攻略组复活一周年，最近几天还会有一期神秘小单品发出，敬请期待",
-   "en": "[IS5 N18 Emergency 莱茵卫士, 3 ops] Wish the fire rain never stopped",
+   "en": "[IS5 N18 Emergency Rhine Guardians, 3 ops] Wish the fire rain never stopped",
    "tags": [
     "S3"
    ]
@@ -97,7 +97,7 @@ window.VIDEO_OP = {
    "by": "长寿攻略组",
    "date": "2026-10-13",
    "sec": 364,
-   "views": 281408,
+   "views": 282462,
    "pic": "https://i2.hdslb.com/bfs/archive/8f6e77eacd70401d3450b766d591cfabdc8532c3.jpg",
    "parts": [
     {
@@ -107,7 +107,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "思路构筑：望厨亲（磷叶石）\n最终攻略：A/\n思路优化：A/，小鸟游六花，汐见萤，绪山真寻，和泉千晶\n参与攻略：璀璨星空，Cd_Sr\n童男童女：91黑先生&糖心呱小妹\n后期：泽海奏多\n美工：玻璃鼎\n账号：阿汁，虚雷末，zzz，南霜，茶玖",
-   "en": "[H7-18 Lv25, 3 ops, first clear] My mom Clementia",
+   "en": "[HMX 7-18 R25, 3 ops, first clear] My mom Clementia",
    "tags": [
     "S3"
    ]
@@ -119,7 +119,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-04",
    "sec": 84,
-   "views": 137468,
+   "views": 137621,
    "pic": "https://i1.hdslb.com/bfs/archive/a3bbd2d9e43fd761762a1d9dbb673e24d8e45e10.jpg",
    "parts": [
     {
@@ -141,7 +141,7 @@ window.VIDEO_OP = {
    "by": "王楚钦攻略组",
    "date": "2026-11-04",
    "sec": 211,
-   "views": 118481,
+   "views": 118624,
    "pic": "https://i2.hdslb.com/bfs/archive/ed010e3eb084537a72d10c651a5cb56afab4501e.jpg",
    "parts": [
     {
@@ -163,7 +163,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-01",
    "sec": 164,
-   "views": 1413990,
+   "views": 1414475,
    "pic": "https://i2.hdslb.com/bfs/archive/39f7c05d80378c53bdbcf9d82168fb0052177070.jpg",
    "parts": [
     {
@@ -185,7 +185,7 @@ window.VIDEO_OP = {
    "by": "言琴音藤田",
    "date": "2026-11-01",
    "sec": 448,
-   "views": 46091,
+   "views": 46123,
    "pic": "https://i0.hdslb.com/bfs/archive/15ef35b16e8118422b0bbefc04dfd05334c7d556.jpg",
    "parts": [
     {
@@ -195,7 +195,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "躺在床上莫名又會想人為了證明新神已至要付出多少呢到底值不值得呢\ntag点满分支四部署ban地面哨兵物伤减免",
-   "en": "[Holographic H11-1, four operators, 25] The fire rain never stops! Talulah's best showcase",
+   "en": "[HMX 11-1 R25, 4 ops] The fire rain never stops! Talulah's best showcase",
    "tags": [
     "S3"
    ]

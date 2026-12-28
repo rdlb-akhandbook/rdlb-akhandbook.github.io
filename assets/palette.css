@@ -28,6 +28,8 @@
   --accent-gain: #e4c968;
   /* The SKILL RANGE panel's count tag (author 2026-12-02: "try thix cyan hexcode but 20% darker"): the cyan x 0.8 */
   --accent-cyan-tag: #13a7cc;
+  /* The band under an X card's skill range, range and module boxes (author 2026-12-28, the slider page: shade 36) */
+  --panel-band:  #565759;
 
   /* Blue tints (author 2026-10-27): the X Bind block's (#305), beside its blue #0098dc */
   --tint-hatch:  #123a4e;   /* hatch stripes: DOWN / WALKED */

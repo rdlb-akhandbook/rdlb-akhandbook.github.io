@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130707,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-03",
    "sec": 558,
-   "views": 36939,
+   "views": 37020,
    "pic": "https://i0.hdslb.com/bfs/archive/e0e99cfd53419c87d38ee246ead1352e98bd30ee.jpg",
    "parts": [
     {
@@ -41,7 +41,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "-",
-   "en": "[H7-18 Lv25, 6 Guards] Why I think Talulah is the Guard GOAT",
+   "en": "[HMX 7-18 R25, 6 Guards] Why I think Talulah is the Guard GOAT",
    "tags": [
     "S3"
    ]
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "英明神武的白明",
    "date": "2026-11-02",
    "sec": 64,
-   "views": 399243,
+   "views": 399995,
    "pic": "https://i1.hdslb.com/bfs/archive/0c099bc1d70ddde3fd5e881de04c23d2a47105fc.jpg",
    "parts": [
     {

@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "华夜ebi3",
    "date": "2026-11-16",
    "sec": 786,
-   "views": 70137,
+   "views": 70154,
    "pic": "https://i0.hdslb.com/bfs/archive/7291936ba0f7417bc69b8f9f1db47cc36b88d66e.jpg",
    "parts": [
     {
@@ -36,7 +36,7 @@ window.VIDEO_OP = {
    "by": "疯狂宿主兵",
    "date": "2026-11-03",
    "sec": 84,
-   "views": 83880,
+   "views": 84402,
    "pic": "https://i1.hdslb.com/bfs/archive/103ff519a0332de4d0791c5399ec691a97e96557.jpg",
    "parts": [
     {

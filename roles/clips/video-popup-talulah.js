@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "明日方舟",
    "date": "2026-10-29",
    "sec": 224,
-   "views": 1361293,
+   "views": 1361818,
    "pic": "https://i0.hdslb.com/bfs/archive/7649dd0bcb3d0aa43b6483e2296a68ef54dd5ba4.jpg",
    "parts": [
     {
@@ -28,7 +28,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-01",
    "sec": 164,
-   "views": 1413990,
+   "views": 1414475,
    "pic": "https://i2.hdslb.com/bfs/archive/39f7c05d80378c53bdbcf9d82168fb0052177070.jpg",
    "parts": [
     {
@@ -50,7 +50,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-02",
    "sec": 143,
-   "views": 243779,
+   "views": 244072,
    "pic": "https://i0.hdslb.com/bfs/archive/1cb00a4c6cdc683d8fb56d8882de78b8540dd5e8.jpg",
    "parts": [
     {
@@ -60,7 +60,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "两把就过了，神了\n感谢猫猫鱼的账号",
-   "en": "[Holographic H5-1] Three operators, 25 points, Talulah does 99% of the damage, another \"easy map\"…",
+   "en": "[HMX 5-1 R25, 3 ops] Talulah does 99% of the damage, another \"easy map\"…",
    "tags": [
     "S3"
    ]
@@ -72,7 +72,7 @@ window.VIDEO_OP = {
    "by": "柠檬味の小小猪",
    "date": "2026-11-01",
    "sec": 143,
-   "views": 43545,
+   "views": 43548,
    "pic": "https://i2.hdslb.com/bfs/archive/4402872ca63c4d29b2498996221b7fcfcdb7e523.jpg",
    "parts": [
     {
@@ -94,7 +94,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-01",
    "sec": 170,
-   "views": 221850,
+   "views": 222148,
    "pic": "https://i1.hdslb.com/bfs/archive/b53e40b2bc8f67bbac9e8b1f0ae25513c5228395.jpg",
    "parts": [
     {
@@ -104,7 +104,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "好像很多人非要看塔露拉打爱国者方阵，行吧，那就打一个\n轴挺复杂的，技能每次好了都得开，不推荐随便学",
-   "en": "[H7-4 ft. Noir Corne] Talulah duo",
+   "en": "[HMX 7-4 ft. Noir Corne] Talulah duo",
    "tags": [
     "S3"
    ]
@@ -116,7 +116,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-01",
    "sec": 341,
-   "views": 79235,
+   "views": 79423,
    "pic": "https://i1.hdslb.com/bfs/archive/d46f34fa1afb9ddac0a69e009f4ad19dd61fc8fd.jpg",
    "parts": [
     {
@@ -126,7 +126,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "[H9-6 ft. SilverAsh] The highest mountain, the longest river: you have nothing to prove to anyone",
+   "en": "[HMX 9-6 ft. SilverAsh] The highest mountain, the longest river: you have nothing to prove to anyone",
    "tags": [
     "S3"
    ]
@@ -138,7 +138,7 @@ window.VIDEO_OP = {
    "by": "言琴音藤田",
    "date": "2026-11-01",
    "sec": 448,
-   "views": 46091,
+   "views": 46123,
    "pic": "https://i0.hdslb.com/bfs/archive/15ef35b16e8118422b0bbefc04dfd05334c7d556.jpg",
    "parts": [
     {
@@ -148,7 +148,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "躺在床上莫名又會想人為了證明新神已至要付出多少呢到底值不值得呢\ntag点满分支四部署ban地面哨兵物伤减免",
-   "en": "[Holographic H11-1, four operators, 25] The fire rain never stops! Talulah's best showcase",
+   "en": "[HMX 11-1 R25, 4 ops] The fire rain never stops! Talulah's best showcase",
    "tags": [
     "S3"
    ]
@@ -160,7 +160,7 @@ window.VIDEO_OP = {
    "by": "克头",
    "date": "2026-11-01",
    "sec": 1347,
-   "views": 195372,
+   "views": 195506,
    "pic": "https://i2.hdslb.com/bfs/archive/8e6f47f7204596f05ff333318fdabbfd7aa71c51.jpg",
    "parts": [
     {
@@ -182,7 +182,7 @@ window.VIDEO_OP = {
    "by": "阿糍acccccc",
    "date": "2026-11-02",
    "sec": 532,
-   "views": 115784,
+   "views": 115915,
    "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
    "parts": [
     {
@@ -204,7 +204,7 @@ window.VIDEO_OP = {
    "by": "维云斯",
    "date": "2026-11-01",
    "sec": 566,
-   "views": 385686,
+   "views": 386053,
    "pic": "https://i1.hdslb.com/bfs/archive/9bf4abbe23d9f215c0d00b06166be18e36580b51.jpg",
    "parts": [
     {
@@ -226,7 +226,7 @@ window.VIDEO_OP = {
    "by": "_旭光__",
    "date": "2026-11-02",
    "sec": 326,
-   "views": 19870,
+   "views": 19896,
    "pic": "https://i0.hdslb.com/bfs/archive/e3d48ee56a52a2b9123e8722c63abad49b553ec0.jpg",
    "parts": [
     {
@@ -248,7 +248,7 @@ window.VIDEO_OP = {
    "by": "大威廉工作室",
    "date": "2026-11-02",
    "sec": 283,
-   "views": 6882,
+   "views": 6971,
    "pic": "https://i1.hdslb.com/bfs/archive/850b011e40a241936d03d3c42c39aae82d845d8e.jpg",
    "parts": [
     {
@@ -270,7 +270,7 @@ window.VIDEO_OP = {
    "by": "一口星星味的奶酪",
    "date": "2026-11-01",
    "sec": 151,
-   "views": 309502,
+   "views": 309618,
    "pic": "https://i2.hdslb.com/bfs/archive/2d74fa053cccb6060f533af41e4378b00be8dad9.jpg",
    "parts": [
     {
@@ -292,7 +292,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-01",
    "sec": 178,
-   "views": 264879,
+   "views": 264960,
    "pic": "https://i1.hdslb.com/bfs/archive/3ffc2deb39e0baa4323fb01cca2601616df55a16.jpg",
    "parts": [
     {
@@ -314,7 +314,7 @@ window.VIDEO_OP = {
    "by": "-碱式碳酸咸鱼-",
    "date": "2026-11-01",
    "sec": 528,
-   "views": 922979,
+   "views": 923390,
    "pic": "https://i2.hdslb.com/bfs/archive/b3fd6c2b85a67abc2a1c8ecbd10578eb5a355f4e.jpg",
    "parts": [
     {
@@ -336,7 +336,7 @@ window.VIDEO_OP = {
    "by": "樗柒ヽ",
    "date": "2026-10-24",
    "sec": 380,
-   "views": 906260,
+   "views": 906436,
    "pic": "https://i1.hdslb.com/bfs/archive/90a676a615283ce7f4cb57d18bb56790203f8896.jpg",
    "parts": [
     {
@@ -365,7 +365,7 @@ window.VIDEO_OP = {
    "by": "-碱式碳酸咸鱼-",
    "date": "2026-10-24",
    "sec": 373,
-   "views": 1191269,
+   "views": 1191766,
    "pic": "https://i1.hdslb.com/bfs/archive/1b2fa317d69f2af0c5837b0d5f35cf252aa26c3f.jpg",
    "parts": [
     {
@@ -387,7 +387,7 @@ window.VIDEO_OP = {
    "by": "樗柒ヽ",
    "date": "2026-11-01",
    "sec": 145,
-   "views": 734747,
+   "views": 735304,
    "pic": "https://i2.hdslb.com/bfs/archive/d2f761e8843d4169d3a0551de5352c9559a7bc9d.jpg",
    "parts": [
     {
@@ -409,7 +409,7 @@ window.VIDEO_OP = {
    "by": "英明神武的白明",
    "date": "2026-11-02",
    "sec": 64,
-   "views": 399243,
+   "views": 399995,
    "pic": "https://i1.hdslb.com/bfs/archive/0c099bc1d70ddde3fd5e881de04c23d2a47105fc.jpg",
    "parts": [
     {
@@ -431,7 +431,7 @@ window.VIDEO_OP = {
    "by": "樗柒ヽ",
    "date": "2026-11-01",
    "sec": 474,
-   "views": 936689,
+   "views": 937080,
    "pic": "https://i2.hdslb.com/bfs/archive/06872bd7e0711caeafa13e827300a50528187f1a.jpg",
    "parts": [
     {
@@ -453,7 +453,7 @@ window.VIDEO_OP = {
    "by": "藍初うみ",
    "date": "2026-11-04",
    "sec": 105,
-   "views": 1538,
+   "views": 1542,
    "pic": "https://i1.hdslb.com/bfs/archive/c0e44a08b5e3bff844bf82bda7958918f293a42d.jpg",
    "parts": [
     {
@@ -475,7 +475,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-03",
    "sec": 558,
-   "views": 36939,
+   "views": 37020,
    "pic": "https://i0.hdslb.com/bfs/archive/e0e99cfd53419c87d38ee246ead1352e98bd30ee.jpg",
    "parts": [
     {
@@ -485,7 +485,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "-",
-   "en": "[H7-18 Lv25, 6 Guards] Why I think Talulah is the Guard GOAT",
+   "en": "[HMX 7-18 R25, 6 Guards] Why I think Talulah is the Guard GOAT",
    "tags": [
     "S3"
    ]
@@ -497,7 +497,7 @@ window.VIDEO_OP = {
    "by": "淬火成锋",
    "date": "2026-11-04",
    "sec": 295,
-   "views": 6947,
+   "views": 6951,
    "pic": "https://i0.hdslb.com/bfs/archive/29c38ea7a3fe56950f8ea356aee87cc541bf47a5.jpg",
    "parts": [
     {
@@ -507,7 +507,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "攻略：氵氵\n后期：🐊\n封面：soyo\n叠甲：标题系后期个人行为，与平台无关",
-   "en": "[H5-1, 3 Guards] Talulah: don't stop the other anti-air Guard, blow it up",
+   "en": "[HMX 5-1, 3 Guards] Talulah: don't stop the other anti-air Guard, blow it up",
    "tags": [
     "S3"
    ]
@@ -519,7 +519,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130707,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -541,7 +541,7 @@ window.VIDEO_OP = {
    "by": "克头",
    "date": "2026-11-14",
    "sec": 1577,
-   "views": 41148,
+   "views": 41537,
    "pic": "https://i0.hdslb.com/bfs/archive/67d19db17f2224df092a116d19456c88213752eb.jpg",
    "parts": [
     {
@@ -563,7 +563,7 @@ window.VIDEO_OP = {
    "by": "魑夔",
    "date": "2026-11-16",
    "sec": 271,
-   "views": 29575,
+   "views": 29604,
    "pic": "https://i0.hdslb.com/bfs/archive/428ed80d1db700086df3158fd03d8f0216358265.jpg",
    "parts": [
     {
@@ -585,7 +585,7 @@ window.VIDEO_OP = {
    "by": "Mujica攻略组",
    "date": "2026-11-15",
    "sec": 306,
-   "views": 18327,
+   "views": 18394,
    "pic": "https://i0.hdslb.com/bfs/archive/7c41abfdd2a69d8dffda163c24c4ff09bc17a219.jpg",
    "parts": [
     {
@@ -595,7 +595,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "思路构筑：若佑姆睦麦 \n思路优化：若佑姆睦麦 长夜子时终 撒噶撒 \n道中：若佑姆睦麦 长夜子时终 撒噶撒 阿小鲲 矩方 \n账号：京 拉勾拉拉勾 \n剪辑：大芭菲\n封面：Vivols\n\n今天是Mujica攻略组复活一周年，最近几天还会有一期神秘小单品发出，敬请期待",
-   "en": "[IS5 N18 Emergency 莱茵卫士, 3 ops] Wish the fire rain never stopped",
+   "en": "[IS5 N18 Emergency Rhine Guardians, 3 ops] Wish the fire rain never stopped",
    "tags": [
     "S3"
    ]
@@ -607,7 +607,7 @@ window.VIDEO_OP = {
    "by": "亭條",
    "date": "2026-11-15",
    "sec": 362,
-   "views": 154895,
+   "views": 154943,
    "pic": "https://i2.hdslb.com/bfs/archive/7c86b20ecba023edfeb9eb20fd2829bc65fcce2c.jpg",
    "parts": [
     {
@@ -629,7 +629,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-16",
    "sec": 280,
-   "views": 57819,
+   "views": 57853,
    "pic": "https://i0.hdslb.com/bfs/archive/781498544249f17a3ea3e85029a83ec24c0abaf7.jpg",
    "parts": [
     {
@@ -651,7 +651,7 @@ window.VIDEO_OP = {
    "by": "StornAK",
    "date": "2026-11-03",
    "sec": 327,
-   "views": 50474,
+   "views": 50531,
    "pic": "https://i0.hdslb.com/bfs/archive/43e184ec889ecc88eb9bd540a4f3acab1ef57854.jpg",
    "parts": [
     {
@@ -661,7 +661,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "[H5-1] Didn't expect these two to work so well together",
+   "en": "[HMX 5-1] Didn't expect these two to work so well together",
    "tags": [
     "S3"
    ]
@@ -673,7 +673,7 @@ window.VIDEO_OP = {
    "by": "JOKER-老J",
    "date": "2026-11-02",
    "sec": 383,
-   "views": 274503,
+   "views": 275519,
    "pic": "https://i2.hdslb.com/bfs/archive/8322eb12629a48aeafdad6578da97b86937d407a.jpg",
    "parts": [
     {
@@ -683,7 +683,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "账号：蛋蛋\n关注我\n帮组员做广告：\n某鱼搜索镜头代肝铺 里面有的是星海系 如果你觉得明日方舟新关卡很傻福不想亲自动手 那大大方方往里进 每天都有蓟县高手接单",
-   "en": "[H7-18 Lv25, 3 ops] How wild must the damage be to end Wang's monopoly",
+   "en": "[HMX 7-18 R25, 3 ops] How wild must the damage be to end Wang's monopoly",
    "tags": [
     "S3"
    ]
@@ -695,7 +695,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-03",
    "sec": 353,
-   "views": 372942,
+   "views": 373483,
    "pic": "https://i1.hdslb.com/bfs/archive/65ae8f7a158b6bad47c8c73d62aee757ab742bca.jpg",
    "parts": [
     {
@@ -705,7 +705,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "参考思路：BV1qexx6KETf（这个是首杀，并且无漏）\n轴看起来挺流畅的，不过实际上细节还是比较多，整体没那么无脑\n最后一波压力太大天猫3奶不住塔露拉，只能献祭能天使前顶去吃伤害了，最后再部署的有点极限，不知道能不能优化优化\n想无漏感觉有点难，俩满血吞吞在没银灰和能天使的情况下有点太难杀了，纯粹的血牛\n\n感谢猫猫鱼的账号",
-   "en": "[H11-1 Lv25, 4 ops] Endless fire rain wrecking 25-point Holo",
+   "en": "[HMX 11-1 R25, 4 ops] Endless fire rain wrecking 25-point Holo",
    "tags": [
     "S3"
    ]
@@ -739,7 +739,7 @@ window.VIDEO_OP = {
    "by": "JP是只熊",
    "date": "2026-12-02",
    "sec": 155,
-   "views": 196053,
+   "views": 197590,
    "pic": "https://i2.hdslb.com/bfs/archive/85da902ab004e81d7c0f72bf5346e0e6d8c5d1a4.jpg",
    "parts": [
     {
@@ -761,7 +761,7 @@ window.VIDEO_OP = {
    "by": "克头",
    "date": "2026-11-06",
    "sec": 1213,
-   "views": 65438,
+   "views": 65590,
    "pic": "https://i0.hdslb.com/bfs/archive/227abc56493469942752ed55eafe764e9fbba638.jpg",
    "parts": [
     {
@@ -780,7 +780,7 @@ window.VIDEO_OP = {
    "by": "薄绿攻略组",
    "date": "2026-11-18",
    "sec": 405,
-   "views": 79488,
+   "views": 80032,
    "pic": "https://i2.hdslb.com/bfs/archive/cd8aefa9ac1c59d614f9d5130b340766524ae61d.jpg",
    "parts": [
     {
@@ -790,7 +790,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "攻略者：@鞍马百丸 \n后期：@灼灼不可爱呀 \n封面：@灼灼不可爱呀 \n「日冕重烈发动前的 41 秒内，紧急失控再次响起了塔露拉的吟唱。“利剑”“火焰”“怒号光明”、狂暴宿主组长明白自己再也没有任何机会阻止日冕重烈的诞生了，无限制的火雨如同核爆一般在紧急失控亮起冲天的光芒，狂暴宿主掷骨手的源石晶簇在日冕重烈中灰飞烟灭，废墟之中，全力护住自己的狂暴宿主组长无力地靠在残破的建筑上支撑身体，他的左手和大腿都被这一击吞噬殆尽，同样伤痕累累的塔露拉出现在狂暴宿主组长面前，狂暴宿主组长立刻强迫自己不再倚靠墙壁，堂堂正正站在塔露拉面前，但是在咒力同源的影响下，塔露拉所承受的伤害被大大削弱，在反转术式的治疗下塔",
-   "en": "[IS N18, first clear, 3 operators, no collectibles, Emergency 失控] Talulah detected: Emergency 失控 is now an easy map"
+   "en": "[IS6 N18 Emergency Totally Out of Control, 3 ops, no collectibles, first clear] Talulah detected: Emergency Totally Out of Control is now an easy map"
   }
  ],
  "chips": [

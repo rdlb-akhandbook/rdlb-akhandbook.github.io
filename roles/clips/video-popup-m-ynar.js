@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "淬火成锋",
    "date": "2026-11-04",
    "sec": 295,
-   "views": 6947,
+   "views": 6951,
    "pic": "https://i0.hdslb.com/bfs/archive/29c38ea7a3fe56950f8ea356aee87cc541bf47a5.jpg",
    "parts": [
     {
@@ -19,7 +19,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "攻略：氵氵\n后期：🐊\n封面：soyo\n叠甲：标题系后期个人行为，与平台无关",
-   "en": "[H5-1, 3 Guards] Talulah: don't stop the other anti-air Guard, blow it up",
+   "en": "[HMX 5-1, 3 Guards] Talulah: don't stop the other anti-air Guard, blow it up",
    "tags": [
     "S3"
    ]

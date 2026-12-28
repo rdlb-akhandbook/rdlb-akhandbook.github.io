@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "樗柒ヽ",
    "date": "2026-12-02",
    "sec": 430,
-   "views": 789279,
+   "views": 798020,
    "pic": "https://i2.hdslb.com/bfs/archive/029f9284f76f701305c191fafeed314ec205d576.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "-碱式碳酸咸鱼-",
    "date": "2026-12-03",
    "sec": 341,
-   "views": 878422,
+   "views": 942775,
    "pic": "https://i2.hdslb.com/bfs/archive/82dfc080b131bdc3440c9a5073c315002636f994.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "JP是只熊",
    "date": "2026-12-02",
    "sec": 155,
-   "views": 196060,
+   "views": 197590,
    "pic": "https://i2.hdslb.com/bfs/archive/85da902ab004e81d7c0f72bf5346e0e6d8c5d1a4.jpg",
    "parts": [
     {
@@ -72,7 +72,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-12-02",
    "sec": 232,
-   "views": 187637,
+   "views": 189391,
    "pic": "https://i2.hdslb.com/bfs/archive/68395a8ba4729b1854e62c22a5256b7e312489a8.jpg",
    "parts": [
     {
@@ -95,7 +95,7 @@ window.VIDEO_OP = {
    "by": "JOKER-老J",
    "date": "2026-12-02",
    "sec": 251,
-   "views": 112056,
+   "views": 113982,
    "pic": "https://i2.hdslb.com/bfs/archive/d3b7662e63fc4b81fb4b1461dc380354eb253280.jpg",
    "parts": [
     {
@@ -117,7 +117,7 @@ window.VIDEO_OP = {
    "by": "可小妹会飞",
    "date": "2026-12-02",
    "sec": 309,
-   "views": 26302,
+   "views": 27906,
    "pic": "https://i0.hdslb.com/bfs/archive/83e71b623cd51e5e694b1c10f5e419161009ccc2.jpg",
    "parts": [
     {
@@ -140,7 +140,7 @@ window.VIDEO_OP = {
    "by": "凉笙づ",
    "date": "2026-12-02",
    "sec": 395,
-   "views": 104640,
+   "views": 108130,
    "pic": "https://i0.hdslb.com/bfs/archive/2c1dffe4fa155281c6829a0d55cfa49d3ba30dd6.jpg",
    "parts": [
     {
@@ -154,6 +154,60 @@ window.VIDEO_OP = {
    "tags": [
     "S3"
    ]
+  },
+  {
+   "bvid": "BV1cYkqzeERD",
+   "aid": 117717638056676,
+   "title": "【RS-EX-8突袭】莫菲丝独享 单扛老登？新神已至！",
+   "by": "小呱不会再",
+   "date": "2026-12-02",
+   "sec": 232,
+   "views": 81355,
+   "pic": "https://i0.hdslb.com/bfs/archive/73cd05b7f2f743fbcf20b509a1cef97c7aec3289.jpg",
+   "parts": [
+    {
+     "cid": 44114837928,
+     "name": "【RS-EX-8突袭】莫非丝独享 单刷老登？哼 新神已至！",
+     "sec": 232
+    }
+   ],
+   "desc": "没想到满配以后有突袭的血量加成比普通还要简单些\n卡尔顿的随机生成太折磨了，还要控喷爆罐的索敌和自爆范围，卡好火炉熄灭不吃boss技能\n不用占火炉挨狙击手射击 还能扛住多波雪球 \n终于是不用结城理去凹概率就能完成单人 了却一桩心愿 \n纯粹的强大\n感谢好友的满配助战\n世一术 新神（sén）已至（zì）！\n\n\n\n\n攻略：呱呱"
+  },
+  {
+   "bvid": "BV1jdCPzYE8a",
+   "aid": 117734952145290,
+   "title": "她是唯一能单人肘过这条大龙的【莫菲丝 单人独享OR-S-4】",
+   "by": "什么也没有一_一",
+   "date": "2026-12-06",
+   "sec": 286,
+   "views": 13989,
+   "pic": "https://i0.hdslb.com/bfs/archive/ae2d7041a385e86177373e75cbea617103754a1a.jpg",
+   "parts": [
+    {
+     "cid": 44205739148,
+     "name": "她是唯一能单人肘过这条大龙的【莫菲丝 单人独享OR-S-4】",
+     "sec": 286
+    }
+   ],
+   "desc": "凹不屈凹成qu，突袭太数值打不过。"
+  },
+  {
+   "bvid": "BV1MKk6zSEzG",
+   "aid": 117720255371411,
+   "title": "【莫菲丝单人H6-4】 再见了望小弟，或许二技能比你想象中还要强大",
+   "by": "星空hod",
+   "date": "2026-12-03",
+   "sec": 267,
+   "views": 108320,
+   "pic": "https://i0.hdslb.com/bfs/archive/d66aa4c87d325d753679ec875a0946bddc00bbcb.jpg",
+   "parts": [
+    {
+     "cid": 44124340724,
+     "name": "studio_video_1796268564489.mp4",
+     "sec": 267
+    }
+   ],
+   "desc": "最喜欢概率词小鬼的一集"
   }
  ]
 };

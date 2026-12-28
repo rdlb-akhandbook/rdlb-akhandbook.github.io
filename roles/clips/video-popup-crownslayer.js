@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "王楚钦攻略组",
    "date": "2026-11-04",
    "sec": 211,
-   "views": 118486,
+   "views": 118624,
    "pic": "https://i2.hdslb.com/bfs/archive/ed010e3eb084537a72d10c651a5cb56afab4501e.jpg",
    "parts": [
     {

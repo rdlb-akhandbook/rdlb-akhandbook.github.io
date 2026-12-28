@@ -776,6 +776,7 @@ window.VIDEO_KEYWORDS = {
   "roberta": "罗比菈塔",
   "robin": "罗宾",
   "rockrock": "洛洛",
+  "roland": "罗兰",
   "rope": "暗索",
   "rosa": "早露",
   "rose salt": "瑰盐",

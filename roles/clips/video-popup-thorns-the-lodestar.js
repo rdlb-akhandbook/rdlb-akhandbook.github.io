@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "白樱iridescent",
    "date": "2026-12-02",
    "sec": 208,
-   "views": 164763,
+   "views": 166987,
    "pic": "https://i2.hdslb.com/bfs/archive/d6fbf7ed1dc988a86521cd93947d51e41d6fc9ce.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "努力睡觉的斌子",
    "date": "2026-12-02",
    "sec": 84,
-   "views": 495883,
+   "views": 505785,
    "pic": "https://i1.hdslb.com/bfs/archive/e2a92a66c513beb301affd32168e96ef8ec280e2.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "眷恋城南群青风",
    "date": "2026-12-02",
    "sec": 118,
-   "views": 9190,
+   "views": 9240,
    "pic": "https://i1.hdslb.com/bfs/archive/7899894161d8d5a143c3e5c8bcc24f53cc571c9a.jpg",
    "parts": [
     {
@@ -78,7 +78,7 @@ window.VIDEO_OP = {
    "parts": [],
    "desc": "",
    "sec": 791,
-   "views": 10091,
+   "views": 18047,
    "date": "2026-12-05",
    "en": "Thorns the Lodestar: module comparison",
    "tags": [
@@ -94,7 +94,7 @@ window.VIDEO_OP = {
    "by": "疯狂宿主兵",
    "date": "2026-11-03",
    "sec": 84,
-   "views": 83882,
+   "views": 84402,
    "pic": "https://i1.hdslb.com/bfs/archive/103ff519a0332de4d0791c5399ec691a97e96557.jpg",
    "parts": [
     {
@@ -116,7 +116,7 @@ window.VIDEO_OP = {
    "by": "追风鸟号",
    "date": "2026-12-02",
    "sec": 40,
-   "views": 94326,
+   "views": 95210,
    "pic": "https://i1.hdslb.com/bfs/archive/7cc39d5dd1ada73e29fb4a3e33db9c2496e84f42.jpg",
    "parts": [
     {
@@ -135,7 +135,7 @@ window.VIDEO_OP = {
    "by": "疯狂宿主兵",
    "date": "2026-12-02",
    "sec": 88,
-   "views": 60639,
+   "views": 62052,
    "pic": "https://i0.hdslb.com/bfs/archive/c6e51d784dd9282753e6ffe0f0bbf669603a25e9.jpg",
    "parts": [
     {

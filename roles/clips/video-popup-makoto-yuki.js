@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "Kelin__",
    "date": "2026-11-16",
    "sec": 604,
-   "views": 68608,
+   "views": 69010,
    "pic": "https://i1.hdslb.com/bfs/archive/11ea9b97bc240b317c0c48049468e5129df95ede.jpg",
    "parts": [
     {

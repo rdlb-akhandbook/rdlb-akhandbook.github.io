@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "亭條",
    "date": "2026-11-15",
    "sec": 362,
-   "views": 154895,
+   "views": 154943,
    "pic": "https://i2.hdslb.com/bfs/archive/7c86b20ecba023edfeb9eb20fd2829bc65fcce2c.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "大威廉工作室",
    "date": "2026-11-02",
    "sec": 283,
-   "views": 6883,
+   "views": 6971,
    "pic": "https://i1.hdslb.com/bfs/archive/850b011e40a241936d03d3c42c39aae82d845d8e.jpg",
    "parts": [
     {

@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "长寿攻略组",
    "date": "2026-10-13",
    "sec": 364,
-   "views": 281409,
+   "views": 282462,
    "pic": "https://i2.hdslb.com/bfs/archive/8f6e77eacd70401d3450b766d591cfabdc8532c3.jpg",
    "parts": [
     {
@@ -19,7 +19,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "思路构筑：望厨亲（磷叶石）\n最终攻略：A/\n思路优化：A/，小鸟游六花，汐见萤，绪山真寻，和泉千晶\n参与攻略：璀璨星空，Cd_Sr\n童男童女：91黑先生&糖心呱小妹\n后期：泽海奏多\n美工：玻璃鼎\n账号：阿汁，虚雷末，zzz，南霜，茶玖",
-   "en": "[H7-18 Lv25, 3 ops, first clear] My mom Clementia",
+   "en": "[HMX 7-18 R25, 3 ops, first clear] My mom Clementia",
    "tags": [
     "S2"
    ]
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "凉笙づ",
    "date": "2026-12-02",
    "sec": 395,
-   "views": 104636,
+   "views": 108130,
    "pic": "https://i0.hdslb.com/bfs/archive/2c1dffe4fa155281c6829a0d55cfa49d3ba30dd6.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-03",
    "sec": 558,
-   "views": 36939,
+   "views": 37020,
    "pic": "https://i0.hdslb.com/bfs/archive/e0e99cfd53419c87d38ee246ead1352e98bd30ee.jpg",
    "parts": [
     {
@@ -63,7 +63,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "-",
-   "en": "[H7-18 Lv25, 6 Guards] Why I think Talulah is the Guard GOAT",
+   "en": "[HMX 7-18 R25, 6 Guards] Why I think Talulah is the Guard GOAT",
    "tags": [
     "S2"
    ]

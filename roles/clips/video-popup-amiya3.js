@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "_旭光__",
    "date": "2026-11-02",
    "sec": 326,
-   "views": 19871,
+   "views": 19896,
    "pic": "https://i0.hdslb.com/bfs/archive/e3d48ee56a52a2b9123e8722c63abad49b553ec0.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "维云斯",
    "date": "2026-11-01",
    "sec": 566,
-   "views": 385692,
+   "views": 386053,
    "pic": "https://i1.hdslb.com/bfs/archive/9bf4abbe23d9f215c0d00b06166be18e36580b51.jpg",
    "parts": [
     {

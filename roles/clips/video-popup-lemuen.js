@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "长门Yuki__",
    "date": "2026-11-15",
    "sec": 152,
-   "views": 16182,
+   "views": 16189,
    "pic": "https://i2.hdslb.com/bfs/archive/a903d495820426bfc97152ceec1c58694d5e477d.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "樗柒ヽ",
    "date": "2026-12-02",
    "sec": 122,
-   "views": 578698,
+   "views": 594642,
    "pic": "https://i2.hdslb.com/bfs/archive/eba4bf254eda76f1d91d27185e94cd340ec72d7e.jpg",
    "parts": [
     {

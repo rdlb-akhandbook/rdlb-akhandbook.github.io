@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "阿糍acccccc",
    "date": "2026-11-02",
    "sec": 532,
-   "views": 115784,
+   "views": 115915,
    "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "大威廉工作室",
    "date": "2026-11-02",
    "sec": 283,
-   "views": 6883,
+   "views": 6971,
    "pic": "https://i1.hdslb.com/bfs/archive/850b011e40a241936d03d3c42c39aae82d845d8e.jpg",
    "parts": [
     {

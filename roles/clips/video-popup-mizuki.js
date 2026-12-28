@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "克头",
    "date": "2026-12-03",
    "sec": 1856,
-   "views": 23652,
+   "views": 25757,
    "pic": "https://i1.hdslb.com/bfs/archive/aad54821c1ce6df636b5cb4ce681a53b9a56e851.jpg",
    "parts": [
     {

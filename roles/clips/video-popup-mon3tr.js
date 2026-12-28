@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "英明神武的白明",
    "date": "2026-11-02",
    "sec": 64,
-   "views": 399253,
+   "views": 399995,
    "pic": "https://i1.hdslb.com/bfs/archive/0c099bc1d70ddde3fd5e881de04c23d2a47105fc.jpg",
    "parts": [
     {

@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "ducksouk",
    "date": "2026-11-04",
    "sec": 106,
-   "views": 292366,
+   "views": 292682,
    "pic": "https://i1.hdslb.com/bfs/archive/70a1e7a76c946bc949ebe2ee82589e6dc18dc594.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "_-薇尔莉特伊芙加登-_",
    "date": "2026-11-03",
    "sec": 558,
-   "views": 36939,
+   "views": 37020,
    "pic": "https://i0.hdslb.com/bfs/archive/e0e99cfd53419c87d38ee246ead1352e98bd30ee.jpg",
    "parts": [
     {
@@ -41,7 +41,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "-",
-   "en": "[H7-18 Lv25, 6 Guards] Why I think Talulah is the Guard GOAT",
+   "en": "[HMX 7-18 R25, 6 Guards] Why I think Talulah is the Guard GOAT",
    "tags": [
     "S3"
    ]

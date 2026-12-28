@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "华夜ebi3",
    "date": "2026-11-16",
    "sec": 786,
-   "views": 70137,
+   "views": 70154,
    "pic": "https://i0.hdslb.com/bfs/archive/7291936ba0f7417bc69b8f9f1db47cc36b88d66e.jpg",
    "parts": [
     {
@@ -36,7 +36,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-03",
    "sec": 353,
-   "views": 372942,
+   "views": 373483,
    "pic": "https://i1.hdslb.com/bfs/archive/65ae8f7a158b6bad47c8c73d62aee757ab742bca.jpg",
    "parts": [
     {
@@ -46,7 +46,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "参考思路：BV1qexx6KETf（这个是首杀，并且无漏）\n轴看起来挺流畅的，不过实际上细节还是比较多，整体没那么无脑\n最后一波压力太大天猫3奶不住塔露拉，只能献祭能天使前顶去吃伤害了，最后再部署的有点极限，不知道能不能优化优化\n想无漏感觉有点难，俩满血吞吞在没银灰和能天使的情况下有点太难杀了，纯粹的血牛\n\n感谢猫猫鱼的账号",
-   "en": "[H11-1 Lv25, 4 ops] Endless fire rain wrecking 25-point Holo",
+   "en": "[HMX 11-1 R25, 4 ops] Endless fire rain wrecking 25-point Holo",
    "tags": [
     "S3"
    ]
@@ -58,7 +58,7 @@ window.VIDEO_OP = {
    "by": "凉笙づ",
    "date": "2026-12-02",
    "sec": 395,
-   "views": 104632,
+   "views": 108130,
    "pic": "https://i0.hdslb.com/bfs/archive/2c1dffe4fa155281c6829a0d55cfa49d3ba30dd6.jpg",
    "parts": [
     {
@@ -80,7 +80,7 @@ window.VIDEO_OP = {
    "by": "大威廉工作室",
    "date": "2026-11-02",
    "sec": 283,
-   "views": 6883,
+   "views": 6971,
    "pic": "https://i1.hdslb.com/bfs/archive/850b011e40a241936d03d3c42c39aae82d845d8e.jpg",
    "parts": [
     {
@@ -102,7 +102,7 @@ window.VIDEO_OP = {
    "by": "一口星星味的奶酪",
    "date": "2026-11-01",
    "sec": 151,
-   "views": 309505,
+   "views": 309618,
    "pic": "https://i2.hdslb.com/bfs/archive/2d74fa053cccb6060f533af41e4378b00be8dad9.jpg",
    "parts": [
     {

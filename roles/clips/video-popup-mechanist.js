@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "凉笙づ",
    "date": "2026-12-02",
    "sec": 395,
-   "views": 104653,
+   "views": 108130,
    "pic": "https://i0.hdslb.com/bfs/archive/2c1dffe4fa155281c6829a0d55cfa49d3ba30dd6.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "_旭光__",
    "date": "2026-11-02",
    "sec": 326,
-   "views": 19871,
+   "views": 19896,
    "pic": "https://i0.hdslb.com/bfs/archive/e3d48ee56a52a2b9123e8722c63abad49b553ec0.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "维云斯",
    "date": "2026-11-01",
    "sec": 566,
-   "views": 385691,
+   "views": 386053,
    "pic": "https://i1.hdslb.com/bfs/archive/9bf4abbe23d9f215c0d00b06166be18e36580b51.jpg",
    "parts": [
     {

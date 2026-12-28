@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "长门Yuki__",
    "date": "2026-11-15",
    "sec": 152,
-   "views": 16182,
+   "views": 16189,
    "pic": "https://i2.hdslb.com/bfs/archive/a903d495820426bfc97152ceec1c58694d5e477d.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "Mujica攻略组",
    "date": "2026-11-15",
    "sec": 306,
-   "views": 18327,
+   "views": 18394,
    "pic": "https://i0.hdslb.com/bfs/archive/7c41abfdd2a69d8dffda163c24c4ff09bc17a219.jpg",
    "parts": [
     {
@@ -41,7 +41,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "思路构筑：若佑姆睦麦 \n思路优化：若佑姆睦麦 长夜子时终 撒噶撒 \n道中：若佑姆睦麦 长夜子时终 撒噶撒 阿小鲲 矩方 \n账号：京 拉勾拉拉勾 \n剪辑：大芭菲\n封面：Vivols\n\n今天是Mujica攻略组复活一周年，最近几天还会有一期神秘小单品发出，敬请期待",
-   "en": "[IS5 N18 Emergency 莱茵卫士, 3 ops] Wish the fire rain never stopped",
+   "en": "[IS5 N18 Emergency Rhine Guardians, 3 ops] Wish the fire rain never stopped",
    "tags": [
     "S3"
    ]
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-03",
    "sec": 353,
-   "views": 372942,
+   "views": 373483,
    "pic": "https://i1.hdslb.com/bfs/archive/65ae8f7a158b6bad47c8c73d62aee757ab742bca.jpg",
    "parts": [
     {
@@ -63,7 +63,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "参考思路：BV1qexx6KETf（这个是首杀，并且无漏）\n轴看起来挺流畅的，不过实际上细节还是比较多，整体没那么无脑\n最后一波压力太大天猫3奶不住塔露拉，只能献祭能天使前顶去吃伤害了，最后再部署的有点极限，不知道能不能优化优化\n想无漏感觉有点难，俩满血吞吞在没银灰和能天使的情况下有点太难杀了，纯粹的血牛\n\n感谢猫猫鱼的账号",
-   "en": "[H11-1 Lv25, 4 ops] Endless fire rain wrecking 25-point Holo",
+   "en": "[HMX 11-1 R25, 4 ops] Endless fire rain wrecking 25-point Holo",
    "tags": [
     "S3"
    ]
@@ -75,7 +75,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130708,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -97,7 +97,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-02",
    "sec": 143,
-   "views": 243782,
+   "views": 244072,
    "pic": "https://i0.hdslb.com/bfs/archive/1cb00a4c6cdc683d8fb56d8882de78b8540dd5e8.jpg",
    "parts": [
     {
@@ -107,7 +107,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "两把就过了，神了\n感谢猫猫鱼的账号",
-   "en": "[Holographic H5-1] Three operators, 25 points, Talulah does 99% of the damage, another \"easy map\"…",
+   "en": "[HMX 5-1 R25, 3 ops] Talulah does 99% of the damage, another \"easy map\"…",
    "tags": [
     "S3"
    ]
@@ -119,7 +119,7 @@ window.VIDEO_OP = {
    "by": "言琴音藤田",
    "date": "2026-11-01",
    "sec": 448,
-   "views": 46091,
+   "views": 46123,
    "pic": "https://i0.hdslb.com/bfs/archive/15ef35b16e8118422b0bbefc04dfd05334c7d556.jpg",
    "parts": [
     {
@@ -129,7 +129,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "躺在床上莫名又會想人為了證明新神已至要付出多少呢到底值不值得呢\ntag点满分支四部署ban地面哨兵物伤减免",
-   "en": "[Holographic H11-1, four operators, 25] The fire rain never stops! Talulah's best showcase",
+   "en": "[HMX 11-1 R25, 4 ops] The fire rain never stops! Talulah's best showcase",
    "tags": [
     "S3"
    ]
@@ -141,7 +141,7 @@ window.VIDEO_OP = {
    "by": "一口星星味的奶酪",
    "date": "2026-11-01",
    "sec": 151,
-   "views": 309505,
+   "views": 309618,
    "pic": "https://i2.hdslb.com/bfs/archive/2d74fa053cccb6060f533af41e4378b00be8dad9.jpg",
    "parts": [
     {

@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "亭條",
    "date": "2026-11-15",
    "sec": 362,
-   "views": 154896,
+   "views": 154943,
    "pic": "https://i2.hdslb.com/bfs/archive/7c86b20ecba023edfeb9eb20fd2829bc65fcce2c.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "维云斯",
    "date": "2026-11-01",
    "sec": 566,
-   "views": 385691,
+   "views": 386053,
    "pic": "https://i1.hdslb.com/bfs/archive/9bf4abbe23d9f215c0d00b06166be18e36580b51.jpg",
    "parts": [
     {

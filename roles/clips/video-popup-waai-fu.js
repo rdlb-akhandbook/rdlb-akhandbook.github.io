@@ -11,9 +11,9 @@ window.VIDEO_OP = {
    "parts": [],
    "desc": "",
    "sec": 1462,
-   "views": 4078,
+   "views": 6632,
    "date": "2026-12-05",
-   "en": "[HMX 7-18] 5★ operators only, rating 25",
+   "en": "[HMX 7-18 R25] 5★ operators only",
    "tags": [
     "S1"
    ]

@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-03",
    "sec": 353,
-   "views": 372943,
+   "views": 373483,
    "pic": "https://i1.hdslb.com/bfs/archive/65ae8f7a158b6bad47c8c73d62aee757ab742bca.jpg",
    "parts": [
     {
@@ -19,7 +19,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "参考思路：BV1qexx6KETf（这个是首杀，并且无漏）\n轴看起来挺流畅的，不过实际上细节还是比较多，整体没那么无脑\n最后一波压力太大天猫3奶不住塔露拉，只能献祭能天使前顶去吃伤害了，最后再部署的有点极限，不知道能不能优化优化\n想无漏感觉有点难，俩满血吞吞在没银灰和能天使的情况下有点太难杀了，纯粹的血牛\n\n感谢猫猫鱼的账号",
-   "en": "[H11-1 Lv25, 4 ops] Endless fire rain wrecking 25-point Holo",
+   "en": "[HMX 11-1 R25, 4 ops] Endless fire rain wrecking 25-point Holo",
    "tags": [
     "S3"
    ]
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "StornAK",
    "date": "2026-11-03",
    "sec": 327,
-   "views": 50474,
+   "views": 50531,
    "pic": "https://i0.hdslb.com/bfs/archive/43e184ec889ecc88eb9bd540a4f3acab1ef57854.jpg",
    "parts": [
     {
@@ -41,7 +41,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "",
-   "en": "[H5-1] Didn't expect these two to work so well together",
+   "en": "[HMX 5-1] Didn't expect these two to work so well together",
    "tags": [
     "S3"
    ]
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-04",
    "sec": 84,
-   "views": 137469,
+   "views": 137621,
    "pic": "https://i1.hdslb.com/bfs/archive/a3bbd2d9e43fd761762a1d9dbb673e24d8e45e10.jpg",
    "parts": [
     {
@@ -75,7 +75,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-02",
    "sec": 143,
-   "views": 243783,
+   "views": 244072,
    "pic": "https://i0.hdslb.com/bfs/archive/1cb00a4c6cdc683d8fb56d8882de78b8540dd5e8.jpg",
    "parts": [
     {
@@ -85,7 +85,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "两把就过了，神了\n感谢猫猫鱼的账号",
-   "en": "[Holographic H5-1] Three operators, 25 points, Talulah does 99% of the damage, another \"easy map\"…",
+   "en": "[HMX 5-1 R25, 3 ops] Talulah does 99% of the damage, another \"easy map\"…",
    "tags": [
     "S3"
    ]
@@ -97,7 +97,7 @@ window.VIDEO_OP = {
    "by": "阿糍acccccc",
    "date": "2026-11-02",
    "sec": 532,
-   "views": 115784,
+   "views": 115915,
    "pic": "https://i2.hdslb.com/bfs/archive/9104a675b9869b6d11e53eeda8ca3b1fe15c2971.jpg",
    "parts": [
     {
@@ -119,7 +119,7 @@ window.VIDEO_OP = {
    "by": "言琴音藤田",
    "date": "2026-11-01",
    "sec": 448,
-   "views": 46091,
+   "views": 46123,
    "pic": "https://i0.hdslb.com/bfs/archive/15ef35b16e8118422b0bbefc04dfd05334c7d556.jpg",
    "parts": [
     {
@@ -129,7 +129,7 @@ window.VIDEO_OP = {
     }
    ],
    "desc": "躺在床上莫名又會想人為了證明新神已至要付出多少呢到底值不值得呢\ntag点满分支四部署ban地面哨兵物伤减免",
-   "en": "[Holographic H11-1, four operators, 25] The fire rain never stops! Talulah's best showcase",
+   "en": "[HMX 11-1 R25, 4 ops] The fire rain never stops! Talulah's best showcase",
    "tags": [
     "S3"
    ]

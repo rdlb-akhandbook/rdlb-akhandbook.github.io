@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "金乌___",
    "date": "2026-11-01",
    "sec": 164,
-   "views": 1414001,
+   "views": 1414475,
    "pic": "https://i2.hdslb.com/bfs/archive/39f7c05d80378c53bdbcf9d82168fb0052177070.jpg",
    "parts": [
     {

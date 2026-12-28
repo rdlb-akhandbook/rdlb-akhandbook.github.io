@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "你灬我灬他",
    "date": "2026-11-12",
    "sec": 151,
-   "views": 130715,
+   "views": 131490,
    "pic": "https://i0.hdslb.com/bfs/archive/4974d45c6af54b902c4c9c48109ae25747e515e0.jpg",
    "parts": [
     {
@@ -31,7 +31,7 @@ window.VIDEO_OP = {
    "by": "一只铁钳号",
    "date": "2026-11-04",
    "sec": 84,
-   "views": 137469,
+   "views": 137621,
    "pic": "https://i1.hdslb.com/bfs/archive/a3bbd2d9e43fd761762a1d9dbb673e24d8e45e10.jpg",
    "parts": [
     {
@@ -53,7 +53,7 @@ window.VIDEO_OP = {
    "by": "长安不问天",
    "date": "2026-04-12",
    "sec": 127,
-   "views": 38399,
+   "views": 38431,
    "pic": "https://i0.hdslb.com/bfs/archive/d96c92eef2e90aa4c2232f55dc9877d19d4fb29c.jpg",
    "parts": [
     {

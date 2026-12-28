@@ -9,7 +9,7 @@ window.VIDEO_OP = {
    "by": "大威廉工作室",
    "date": "2026-11-02",
    "sec": 283,
-   "views": 6883,
+   "views": 6971,
    "pic": "https://i1.hdslb.com/bfs/archive/850b011e40a241936d03d3c42c39aae82d845d8e.jpg",
    "parts": [
     {
