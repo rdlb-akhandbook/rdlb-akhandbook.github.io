@@ -57,6 +57,15 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
 .top .right a:hover { color: var(--text); }
 .shelf { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 18px; }
 .shelf.two { grid-template-columns: 1fr 1fr; }   /* no Locating running or coming: two cards share the row */
+/* an announced round that has not started yet (author, 2026-12-14: "Yes, next-up card"): the same card, quieter,
+   in a narrower third column, so the two running cards keep their width and their top bars stay on one line */
+/* 350px is what the heads-up needs for its own three lines (top bar 305, tag row 345, the notice 350) and a store
+   card needs 380px with two-digit dates in its bar, so under 1200px the three cannot share a row without wrapping:
+   there the heads-up takes a row of its own, full width, and the two running cards keep theirs */
+.shelf.next3 { grid-template-columns: 1fr 1fr minmax(350px, .62fr); }
+@media (max-width: 1199px) { .shelf.next3 { grid-template-columns: 1fr 1fr; } }   /* it drops to the next row, half
+   the width: full width left a card of mostly empty space */
+.product.next { opacity: .72; }
 .product { background: var(--panel); position: relative; display: flex; flex-direction: column; }   /* no cut corner (author) */
 .product .tag { display: flex; gap: 6px; padding: 12px 14px 0; }
 .product .tag span { background: var(--gold-bg); color: var(--gold); font: 600 11px/1.6 var(--label); letter-spacing: .1em; padding: 0 7px; }
@@ -402,7 +411,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 40px 16px 72px; }
 .find .grp + .sug { border-top: 0; }
 
 @media (max-width: 900px) {
-  .shelf, .shelf.two, .cols { grid-template-columns: 1fr; }
+  .shelf, .shelf.two, .shelf.next3, .cols { grid-template-columns: 1fr; }
   .top h1 { font-size: 54px; }
   .lim { height: 190px; } .lim .nm { font-size: 26px; } .lim .title { bottom: auto; top: 46px; }
   .stat-rows { grid-template-columns: 30px minmax(102px, max-content) 1fr minmax(100px, max-content); }
@@ -465,18 +474,29 @@ const showToday = () => { const t = TODAY(); document.getElementById('today').te
 showToday();
 
 /* the store now */
-const product = (b, label) => { const p6 = pick(b, 6), p5 = pick(b, 5);
-  return `<div class="product ${label === 'KERNEL' ? 'ker' : 'std'}">
-  <div class="foot"><span>IN THE STORE</span><b>${md(b.start)} <span class="ar">▶▶</span> ${md(b.end)}</b></div><div class="tag"><span>${label} #${b.no}</span><span ${cd(b)}>${clock(b)}</span></div>
+// `next` is a round the wiki has dated but that has not started: the same card, said in the top bar and
+// marked by the chip's own "Starts in ..." (author, 2026-12-14: "Yes, next-up card")
+const product = (b, label, next) => { const p6 = pick(b, 6), p5 = pick(b, 5);
+  return `<div class="product ${label === 'KERNEL' ? 'ker' : 'std'}${next ? ' next' : ''}">
+  <div class="foot"><span>${next ? 'NEXT UP' : 'IN THE STORE'}</span><b>${md(b.start)} <span class="ar">▶▶</span> ${md(b.end)}</b></div><div class="tag"><span>${label} #${b.no}</span><span ${cd(b)}>${clock(b)}</span></div>
   <div class="pick"><div>${img(p6, 'width:132px;height:132px')}<div class="nm"><span class="${sc(p6)}">6★</span> ${esc(p6?.name)}</div></div>
   <div class="five">${img(p5, 'width:76px;height:76px')}<div class="nm"><span class="${sc(p5)}">5★</span> ${esc(p5?.name)}</div></div></div></div>`; };
-document.getElementById('shelf').classList.toggle('two', !L);
-document.getElementById('shelf').innerHTML = product(S, 'STANDARD') + product(K, 'KERNEL') + (!L ? '' :
+// the next announced Standard or Kernel round, while none is running in the third column: the Locating card has
+// the place when there is one, because it is live and this one is only a heads-up (author, 2026-12-14)
+let UPNEXT = (D.upcoming || []).filter(b => (b.series === 'standard' || b.series === 'kernel') && (b.store || []).length)
+  .sort((a, b) => startAt(a) - startAt(b))[0] || null;
+const shelfCols = () => { document.getElementById('shelf').className = 'shelf' + (L ? '' : UPNEXT ? ' next3' : ' two'); };
+shelfCols();
+document.getElementById('shelf').innerHTML = product(S, 'STANDARD') + product(K, 'KERNEL') +
+  (!L ? (UPNEXT ? product(UPNEXT, UPNEXT.series === 'kernel' ? 'KERNEL' : 'STANDARD', 1) : '') :
   `<div class="product kl"><div class="foot"><span>LOCATING</span><b>${md(L.start)} <span class="ar">▶▶</span> ${md(L.end)}</b></div><div class="tag"><span>KERNEL LOCATING #${L.no}</span><span class="g"><b class="s6">×${kl6.length} 6★</b> · <b class="s5">×${kl5.length} 5★</b></span></div>
    <span class="soon cd" data-s="${startAt(L)}" data-e="${endAt(L)}">${clock(L)}</span>
    <div class="grid6">${kl6.map(o => img(o)).join('')}</div><div class="grid5">${kl5.map(o => img(o)).join('')}</div></div>`);
 const purgeLocating = () => { if (L && Date.now() > endAt(L)) {
-  L = null; document.querySelector('.product.kl')?.remove(); document.getElementById('shelf').classList.add('two'); } };
+  L = null; document.querySelector('.product.kl')?.remove(); shelfCols(); } };
+// the next-up card goes the moment its round starts; its store card catches up at the next data refresh
+const purgeNext = () => { if (UPNEXT && Date.now() >= startAt(UPNEXT)) {
+  UPNEXT = null; document.querySelector('.product.next')?.remove(); shelfCols(); } };
 
 /* other banners now: a limited one as the two-halves box, the rest as one line */
 const src = a => a.local ? '../' + a.src : a.src;
@@ -837,7 +857,7 @@ document.getElementById('bars').innerHTML =
 })();
 
 /* every minute: the countdowns, and today's date */
-setInterval(() => { document.querySelectorAll('.cd').forEach(e => { e.textContent = clockAt(+e.dataset.s, +e.dataset.e); }); purgeLocating(); showToday(); }, 6e4);
+setInterval(() => { document.querySelectorAll('.cd').forEach(e => { e.textContent = clockAt(+e.dataset.s, +e.dataset.e); }); purgeLocating(); purgeNext(); showToday(); }, 6e4);
 // a shelf name too long for its card on one line: a pixel smaller at a time until it fits
 const fitNames = () => document.querySelectorAll('.product .nm').forEach(n => { n.style.fontSize = '';
   let s = parseFloat(getComputedStyle(n).fontSize); while (n.scrollWidth > n.clientWidth && s > 12) n.style.fontSize = (s -= 1) + 'px'; });
