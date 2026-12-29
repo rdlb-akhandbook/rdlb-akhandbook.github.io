@@ -179,7 +179,7 @@ const BG = lum('#121212');
 function ink(h) { for (let w = 0; w <= 1; w += .02) { const m = mix(h, w); if ((lum(m) + .05) / (BG + .05) >= 7) return m; } return '#fff'; }
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 // a number stays on the line with the word after it ("1 ห้อง") and the word before it ("เลเวล 3", "Rank 5"): those spaces are non-breaking
-const GLUE = ['ในฐาน', 'ไอเทม', 'อย่างน้อย', 'คราฟท์', 'เฟอร์นิเจอร์'];   // Thai words the browser must not split at a line end (author 2026-10-13: "ใน / ฐาน")
+const GLUE = ['ในฐาน', 'ไอเทม', 'อย่างน้อย', 'คราฟต์', 'เฟอร์นิเจอร์'];   // Thai words the browser must not split at a line end (author 2026-10-13: "ใน / ฐาน")
 // wrapped in no-wrap spans (invisible joiners inside Thai confused the browser's word dictionary: "ขอ | ง")
 const keep = s => GLUE.reduce((t, w) => t.split(w).join(`<span class="nw">${w}</span>`), esc(s)).replace(/(\d) (?=[\u0e00-\u0e7f<])/g, '$1\u00a0').replace(/([\u0e00-\u0e7fA-Za-z.>]) (?=\d)/g, '$1\u00a0');
 const body = t => '<p>' + t.parts.map(p => p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${keep(p.t)}</a>` : keep(p.t)).join('') + '</p>';

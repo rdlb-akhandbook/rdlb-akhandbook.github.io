@@ -11,7 +11,7 @@ window.PINBOARD = [
     "ref": "C4",
     "parts": [
      {
-      "t": "อัพเกรด Operator คนไหนก็ได้ 1 ครั้ง"
+      "t": "อัปเกรด Operator คนไหนก็ได้ 1 ครั้ง"
      }
     ],
     "reward": {
@@ -26,7 +26,7 @@ window.PINBOARD = [
     "ref": "H4",
     "parts": [
      {
-      "t": "อัพเกรด Skill ของ Operator คนไหนก็ได้ 1 ครั้ง"
+      "t": "อัปเกรด Skill ของ Operator คนไหนก็ได้ 1 ครั้ง"
      }
     ],
     "reward": {
@@ -71,7 +71,7 @@ window.PINBOARD = [
     "ref": "H5",
     "parts": [
      {
-      "t": "อัพเลเวล Operator คนไหนก็ได้ให้ถึงเลเวล 20"
+      "t": "อัปเลเวล Operator คนไหนก็ได้ให้ถึงเลเวล 20"
      }
     ],
     "reward": {
@@ -281,7 +281,7 @@ window.PINBOARD = [
     "ref": "M11",
     "parts": [
      {
-      "t": "อัพเกรด Skill ของ Operator คนไหนก็ได้ให้ถึง Rank 3"
+      "t": "อัปเกรด Skill ของ Operator คนไหนก็ได้ให้ถึง Rank 3"
      }
     ],
     "reward": {
@@ -506,7 +506,7 @@ window.PINBOARD = [
     "ref": "C20",
     "parts": [
      {
-      "t": "ได้รับของเพิ่ม 1 ชิ้นจาก byproduct ของการคราฟท์ไอเทมใน Workshop"
+      "t": "ได้รับของเพิ่ม 1 ชิ้นจาก byproduct ของการคราฟต์ไอเทมใน Workshop"
      }
     ],
     "reward": {
@@ -626,7 +626,7 @@ window.PINBOARD = [
     "ref": "H24",
     "parts": [
      {
-      "t": "อัพเกรด Skill ของ Operator คนไหนก็ได้ให้ถึง Rank 5"
+      "t": "อัปเกรด Skill ของ Operator คนไหนก็ได้ให้ถึง Rank 5"
      }
     ],
     "reward": {
@@ -750,7 +750,7 @@ window.PINBOARD = [
     "ref": "M26",
     "parts": [
      {
-      "t": "คราฟท์ "
+      "t": "คราฟต์ "
      },
      {
       "t": "Concrete Building Material",
@@ -866,7 +866,7 @@ window.PINBOARD = [
     "ref": "H30",
     "parts": [
      {
-      "t": "เพิ่มค่า Trust ของ Operator คนไหนก็ได้ให้ถึง 60%\n(ลงด่านและตั้ง Assitant ในฐานห้อง Control Center รวมถึงห้อง Activity Room ฝั่งขวาสุด)"
+      "t": "เพิ่มค่า Trust ของ Operator คนไหนก็ได้ให้ถึง 60%\n(ลงด่านและตั้ง Assistant ในฐานห้อง Control Center รวมถึงห้อง Activity Room ฝั่งขวาสุด)"
      }
     ],
     "reward": {

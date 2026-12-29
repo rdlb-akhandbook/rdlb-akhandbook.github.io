@@ -14,8 +14,8 @@ const EDITS = {
               Summer: 'ลิมิตซัมเมอร์ (ครบรอบปีเซิร์ฟ GB)' },          // sheet N6: "ลิมิตซัมเมอร์" (author 2026-10-14)
   bannerEn: { Sui: 'Festival (Sui)' },                                // sheet T5: "Sui" (author 2026-10-14)
   // A small line under a banner's name, by the sheet cell of its Thai name (author 2026-10-14; not in the sheet).
-  note: { N6: 'รีเซ็ตโบนัสแพค Originite Prime คูณสองเซิร์ฟโกลบอล',
-          W6: 'รีเซ็ตโบนัสแพค Originite Prime คูณสองเซิร์ฟจีน' },  // sheet AL6: same; Orienteering, sheet H6: "ตู้ไตร / ตู้โอเรียน / ....ตู้โอเลี้ยง" (author: meme out)
+  note: { N6: 'รีเซ็ตโบนัสแพ็ก Originite Prime คูณสองเซิร์ฟโกลบอล',
+          W6: 'รีเซ็ตโบนัสแพ็ก Originite Prime คูณสองเซิร์ฟจีน' },  // sheet AL6: same; Orienteering, sheet H6: "ตู้ไตร / ตู้โอเรียน / ....ตู้โอเลี้ยง" (author: meme out)
   // LIMITED guarantee, tightened at the author's request ("identify and reduce redundant words"). Sheet text after //.
   cell: {
     N12: 'ครบ 300 โรล รับตัวลิมิตหน้าตู้ฟรี 1 ตัว แม้สุ่มได้แล้ว (กดรับเองที่ตู้)', // author's pick of two proposals, 2026-10-11
@@ -43,8 +43,8 @@ const EDITS = {
     Z16: '',                                             // หากยังไม่ได้
     // Kernel Locating guarantee, my proposal at the author's request ("more coherent"), four lines into three
     AF13: 'เกมเลือก 6★ ฟ้า 12 ตัว + 5★ 24 ตัว',            // เกมเลือก 6★ ฟ้ามา 12 ตัว
-    AF14: 'ให้เราตั้งเป็นเรตอัพได้ ดาวละ 3 ตัว',           // และ 5★ ฟ้า 24 ตัวมาให้เราตั้ง
-    AF15: '',                                            // จะตั้งดาวละ 3 ตัวเป็นเรตอัพได้
+    AF14: 'ให้เราตั้งเป็นเรตอัปได้ ดาวละ 3 ตัว',           // และ 5★ ฟ้า 24 ตัวมาให้เราตั้ง
+    AF15: '',                                            // จะตั้งดาวละ 3 ตัวเป็นเรตอัปได้
   },
 };
 // Word fixes inside a cell that keep its bold parts (author 2026-10-12: hard pity is 99 rolls, the sheet says 90).
@@ -66,7 +66,7 @@ const ADDED = [{
     5: 'Stronghold',                                      // CN 卫戍寻访; banner art: "Stronghold Protocol Regulation"
     6: 'ตู้สตรองโฮลด์',                                     // author 2026-11-10 (CN 特选干员定向寻访)
     8: 'เซิร์ฟจีนเปิดครั้งแรก 8 Nov - 2 Dec',              // wiki.gg Headhunting/Banners/Upcoming
-    9: '6★ 10 ตัวที่เกมคัดมา (ไม่มีเรตอัพ)',
+    9: '6★ 10 ตัวที่เกมคัดมา (ไม่มีเรตอัป)',
     10: 'ออกแค่ 1 ใน 10 ตัว (แต่ออกซ้ำได้)',
     12: 'ไม่มีการันตีตัวไหน',
     20: 'ส่วนมากไม่มีโรลเปิด',                             // author 2026-11-10
