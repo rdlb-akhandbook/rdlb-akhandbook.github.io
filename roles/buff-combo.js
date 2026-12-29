@@ -39,7 +39,11 @@ const BUFF_COMBO = (() => {
     const phys = () => dc.reduce((a, [w, dv]) => a + w * Math.max(per - dv, fl * per), 0);
     const arts = () => Math.max(per * (1 - resEff / 100), fl * per);
     if (t === 'ptrue' && k === 'hit') return phys() * tk;
-    const v = k === 'hit' && t === 'weak' ? Math.max(phys(), arts()) : k === 'hit' && t === 'phys' ? phys() : k === 'hit' ? arts() : per;
+    // Weakness damage turns into the type DEF and RES let more of through, and is then worked out as that type, so the Arts
+    // amps count when it lands as Arts; they are not in the choice itself (PRTS 术语释义, ba.weaknessatk: "转换为更高一方的
+    // 伤害类型，再继续后续伤害计算"). A tie keeps the skill's own type, Arts for both skills that have it
+    if (k === 'hit' && t === 'weak') t = phys() > arts() + 1e-9 ? 'phys' : 'arts';
+    const v = k === 'hit' && t === 'phys' ? phys() : k === 'hit' ? arts() : per;
     return v * (1 - E.dr) * tk * (t === 'arts' ? (1 + s[K.arts_taken]) * (1 + s[K.arts_dealt]) * (1 + s[K.arts_up]) : 1);   // Arts amps: Arts hits only
   }
 
