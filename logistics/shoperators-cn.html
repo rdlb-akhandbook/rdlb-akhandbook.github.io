@@ -260,7 +260,7 @@ span.av { background: repeating-linear-gradient(135deg, #313236 0 6px, #202124 6
 .statgroup.loc .tier b { color: var(--text); font-weight: 600; }
 .statgroup.loc .tier small { font: 12px/1 var(--sans); letter-spacing: 0; margin-left: 8px; }
 .statgroup.loc .out .av { filter: grayscale(1); opacity: .45; }
-.statgroup.loc .pop { top: auto; bottom: calc(100% + 8px); }   /* a small pop-up opens up, never down (#28) */
+.statgroup.loc .pop { top: auto; bottom: 100%; }   /* a small pop-up opens up, never down (#28) */
 .statgroup.loc .stat .num { gap: 2px; }                        /* 58%, not 58 % */
 .statgroup.loc .nw { white-space: nowrap; }                    /* a range of rounds stays on one line */
 /* the round icons: one per round, the shown one filled in the Kernel accent; a round with nothing before it is dim */
@@ -331,9 +331,10 @@ span.av { background: repeating-linear-gradient(135deg, #313236 0 6px, #202124 6
 #stats { padding-right: 24px; }
 
 /* the popup over a row's numbers: a Step | Value table (as the EN page) */
-.pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 300px; background: #121212;
-       border: 1px solid var(--line2); padding: 10px 12px; font: 13px/1.45 var(--sans); color: var(--text);
-       box-shadow: 0 8px 24px rgba(0,0,0,.55); opacity: 0; visibility: hidden; transition: opacity .2s ease;
+/* the frame is the author's, set on a slider page (2026-12-29: "too hard to see its area, try gentle cyan frame", "top edge thicker"): sides 2px, top 7.5px, cyan at 60%, dark shadow 40px, the lightest dark tier inside */
+.pop { position: absolute; right: 0; top: 100%; z-index: 20; width: 300px; background: #313236;
+       border: 2px solid rgba(24,209,255,.6); border-top-width: 7.5px; padding: 10px 12px; font: 13px/1.45 var(--sans); color: var(--text);
+       box-shadow: 0 4px 40px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transition: opacity .2s ease;
        pointer-events: none; text-align: left; }
 .stat .num:hover .pop, .stat .num:focus .pop { opacity: 1; visibility: visible; }
 .pop .h { font: 600 11px/1.4 var(--label); letter-spacing: .14em; color: var(--gold); margin-bottom: 6px; }
@@ -342,7 +343,7 @@ span.av { background: repeating-linear-gradient(135deg, #313236 0 6px, #202124 6
 .pop td + td { text-align: right; padding-left: 10px; white-space: nowrap; }
 .pop td:first-child { color: #b7b7b7; }
 .pop tr.out td { color: var(--gold); }
-.pop .note { margin-top: 6px; color: var(--grey); font-size: 12px; }
+.pop .note { margin-top: 6px; color: #b7b7b7; font-size: 12px; }
 
 /* find one operator (as the EN page) */
 .find { position: relative; margin-bottom: 18px; }

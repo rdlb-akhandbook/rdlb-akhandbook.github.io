@@ -247,7 +247,7 @@ const UI = (() => {
       const b = f.getBoundingClientRect(), w = Math.min(420, innerWidth - 32);
       pop.style.width = w + 'px';
       pop.style.left = Math.max(16, Math.min(b.left + scrollX, scrollX + innerWidth - w - 16)) + 'px';
-      pop.style.top = (b.bottom + scrollY + 8) + 'px';
+      pop.style.top = (b.bottom + scrollY) + 'px'   // touching the figure (author, 2026-12-29: "snug");
       e.stopPropagation();
     });
     document.addEventListener('click', e => { if (!pop.contains(e.target) || e.target.closest('.stp-x')) pop.hidden = true; });
@@ -270,7 +270,7 @@ const UI = (() => {
         .replace(/\b(\d+)(st|nd|rd|th)\b/gi, (m, n, x) => `${n}<sup>${x.toLowerCase()}</sup>`);
       const b = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
       tip.style.left = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, innerWidth - w - 8)) + scrollX + 'px';
-      tip.style.top = (b.top - h - 6 >= 4 ? b.top - h - 6 : b.bottom + 6) + scrollY + 'px';
+      tip.style.top = (b.top - h >= 4 ? b.top - h : b.bottom) + scrollY + 'px';
     });
     document.addEventListener('mouseleave', hide);
     addEventListener('scroll', hide, true);

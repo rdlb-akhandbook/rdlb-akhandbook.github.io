@@ -79,10 +79,11 @@ body{font-family:"Google Sans",sans-serif;padding:48px 16px}
 /* conditions in a caption (author, 2026-10-07): who (class, faction), on kill, game mode only */
 .c-who{color:var(--gold-rule);font-weight:700}.c-kill{color:var(--orange);font-weight:700}.c-mode{color:#8ab4ff;font-weight:700}
 /* hover popup, as on the X cards: one block per source (skill, talent, trait, module stage) */
-.pop{position:absolute;z-index:20;max-width:380px;background:#121212;border:1px solid var(--band);border-top:3px solid var(--gold-rule);
+/* the frame is the author's, set on a slider page (2026-12-29: "too hard to see its area, try gentle cyan frame", "top edge thicker"): sides 2px, top 7.5px, cyan at 60%, dark shadow 40px, the lightest dark tier inside */
+.pop{position:absolute;z-index:20;max-width:380px;background:#313236;border:2px solid rgba(24,209,255,.6);border-top-width:7.5px;box-shadow:0 4px 40px rgba(0,0,0,.7);
   padding:10px 12px;font-size:13.33px;line-height:1.45;color:var(--text);pointer-events:none;opacity:0;transition:opacity .12s;text-align:left}
 .pop.on{opacity:1}.pop.pinned{pointer-events:auto}
-.pop .blk + .blk{border-top:1px solid var(--band);margin-top:10px;padding-top:10px}
+.pop .blk + .blk{border-top:1px solid #54575d;margin-top:10px;padding-top:10px}
 .pop h4{margin:0 0 4px;font-family:"Bebas Neue";font-weight:400;font-size:16px;letter-spacing:.04em;color:#fff}
 .pop p{margin:0 0 6px}.pop p:last-child{margin:0}
 .pop .v{color:var(--gold-stat);font-weight:700}.pop .rem,.pop .dim{color:var(--dim)}.pop .pot{color:var(--orange);font-weight:700}
@@ -92,7 +93,7 @@ body{font-family:"Google Sans",sans-serif;padding:48px 16px}
 .pop .spline .ic svg{width:13px;height:13px;display:block}.pop .spline .sp2{margin-left:10px}.pop .spline .spc{color:var(--sp);font-weight:700}
 .pop .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{display:inline-flex;flex-direction:column;align-items:flex-start}
-.tag .tn{background:var(--bg);color:var(--text);font-size:10.67px;line-height:1;padding:2px 4px}
+.tag .tn{color:var(--text);font-size:10.67px;line-height:1;padding:2px 4px}
 .tag .tv2{font-family:"Bebas Neue";font-size:14.67px;line-height:1;padding:3px 8px 2px}
 .tag.auto .tv2{background:var(--chip-auto);color:var(--bg)}.tag.manual .tv2{background:var(--chip-manual);color:var(--text)}
 .tag.passive .tv2{background:var(--chip-passive);color:var(--bg)}.tag.offensive .tv2{background:var(--chip-offensive);color:var(--bg)}
@@ -718,15 +719,15 @@ const SP = [
   "texts": [
    {
     "src": "PRI-Y trait",
-    "text": "攻击范围内存在元素损伤爆发的敌人时，技力自然恢复速度+0.2/秒"
+    "text": "SP recovery +0.2/s when there are enemies under the burst effect of Elemental Injury within range"
    }
   ],
   "pops": [
    {
     "html": "SP recovery +0.2/s when there are enemies under the burst effect of Elemental Injury within range",
-    "mt": true,
+    "mt": false,
     "t": "module",
-    "title": "PRI-Y · Stage 3 · 沟通小助手",
+    "title": "PRI-Y · Stage 3 · Communication Helper",
     "part": "Trait"
    }
   ]
@@ -3697,10 +3698,10 @@ function show(el) {
   const c = SP[+el.dataset.i];
   pop.innerHTML = c.pops.map(p => `<div class="blk">${block(p)}</div>`).join('');
   pop.classList.add('on');
-  // under the card, kept inside the window; above it if there is no room below
+  // touching the card (author, 2026-12-29: "pls snug the tooltip with the inquired element"), under it, kept inside the window; above it if there is no room below
   const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   const left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8));
-  const top = r.bottom + 8 + h > innerHeight && r.top - 8 - h > 0 ? r.top - 8 - h : r.bottom + 8;
+  const top = r.bottom + h > innerHeight && r.top - h > 0 ? r.top - h : r.bottom;
   pop.style.left = left + scrollX + 'px'; pop.style.top = top + scrollY + 'px';
 }
 const hide = () => { pop.classList.remove('on', 'pinned'); pinned = null; };

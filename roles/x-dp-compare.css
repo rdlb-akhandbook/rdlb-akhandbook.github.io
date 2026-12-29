@@ -40,16 +40,17 @@ h1 .s{color:var(--sail)} h1 .m{color:var(--myr)}
 /* figures that open a step table */
 [data-step]{cursor:pointer}
 [data-step]:hover .v{text-decoration:underline dotted;text-underline-offset:4px}
-.stp-pop{position:absolute;z-index:20;background:#202124;border:1px solid var(--line);border-top:2px solid var(--gold-rule);padding:12px 14px;
-  box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* the frame is the author's, set on a slider page (2026-12-29: "too hard to see its area, try gentle cyan frame", "top edge thicker"): sides 2px, top 7.5px, cyan at 60%, dark shadow 40px, the lightest dark tier inside */
+.stp-pop{position:absolute;z-index:20;background:#313236;border:2px solid rgba(24,209,255,.6);border-top-width:7.5px;padding:12px 14px;
+  box-shadow:0 4px 40px rgba(0,0,0,.7)}
 .stp-t{font:400 18px/1 "Bebas Neue";letter-spacing:.05em;color:var(--gold-rule);margin-bottom:8px}
 table.stp{width:100%;border-collapse:collapse;font-size:13px}
 .stp th{font:400 13px/1 "Bebas Neue";letter-spacing:.06em;color:var(--dim);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
 .stp th:last-child,.stp td:last-child{text-align:right}
-.stp td{padding:4px 6px;border-bottom:1px solid #3a3c40}
+.stp td{padding:4px 6px;border-bottom:1px solid #54575d}
 .stp tr:last-child td{border-bottom:0;color:var(--gold-stat)}
 .stp-n{font-size:11.5px;color:var(--dim);margin:8px 0 0;line-height:1.5}
-.stp-x{margin-top:8px;font:400 13px/1 "Bebas Neue";letter-spacing:.06em;background:var(--band);color:var(--text);border:0;padding:5px 9px;cursor:pointer}
+.stp-x{margin-top:8px;font:400 13px/1 "Bebas Neue";letter-spacing:.06em;background:#54575d;color:var(--text);border:0;padding:5px 9px;cursor:pointer}
 .notes{margin-top:26px;color:var(--dim);font-size:13px;line-height:1.6}
 .notes b{color:var(--text)}
 .ava{width:56px;height:56px;object-fit:cover;background:var(--band)}
@@ -204,7 +205,7 @@ table.stp{width:100%;border-collapse:collapse;font-size:13px}
 .teamhead .lab{font-size:13px}
 .teamhead .seg button{font-size:13px;padding:3px 7px 2px}
 /* tooltips above what they explain (author, 2026-10-24: "my mouse clogging tooltip"), in the step popup's colours */
-.tip{position:absolute;z-index:30;pointer-events:none;max-width:340px;background:#202124;border:1px solid var(--line);
-  color:var(--text);font:12px/1.35 "Google Sans",sans-serif;padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tip{position:absolute;z-index:30;pointer-events:none;max-width:340px;background:#313236;border:2px solid rgba(24,209,255,.6);border-top-width:7.5px;
+  color:var(--text);font:12px/1.35 "Google Sans",sans-serif;padding:4px 8px;box-shadow:0 4px 40px rgba(0,0,0,.7)}
 .tip[hidden]{display:none}
 .tip sup{font-size:9px;line-height:0}
